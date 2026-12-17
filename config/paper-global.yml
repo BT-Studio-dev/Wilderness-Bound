@@ -1,0 +1,60 @@
+# Paper global configuration — Wilderness-Bound (Paper 26.3)
+# Tuned for 125% CPU (1.25 vCPU), 15 GB disk, 4 GB RAM, Java + Bedrock.
+# Unlisted keys inherit Paper 26.3 defaults automatically.
+
+_version: 31
+chunk-loading-advanced:
+  auto-config-send-distance: true
+  player-max-concurrent-chunk-generates: 1
+  player-max-concurrent-chunk-loads: 3
+chunk-loading-basic:
+  player-max-chunk-generate-rate: 12.0
+  player-max-chunk-load-rate: 45.0
+  player-max-chunk-send-rate: 35.0
+chunk-system:
+  # Keep worker/IO threads to 1 each on 125% CPU so chunk gen does not starve the main tick thread.
+  io-threads: 1
+  worker-threads: 1
+collisions:
+  enable-player-collisions: true
+  send-full-pos-for-hard-colliding-entities: false
+commands:
+  server-side-dimension-suggestions: true
+  suggest-player-names-when-null-tab-completions: true
+misc:
+  compression-level: 3
+  enable-nether: true
+  max-joins-per-tick: 2
+  region-file-cache-size: 128
+  strict-advancement-dimension-check: false
+  use-alternative-luck-formula: false
+packet-limiter:
+  all-packets:
+    action: KICK
+    interval: 7.0
+    max-packet-rate: 500.0
+player-auto-save:
+  max-per-tick: 10
+  rate: -1
+proxies:
+  bungee-cord:
+    online-mode: true
+  proxy-protocol: false
+  velocity:
+    enabled: false
+    online-mode: true
+    secret: ''
+spark:
+  # Paper bundles spark; run /spark health or /spark tps to monitor CPU & RAM.
+  enable-immediately: false
+  enabled: true
+time:
+  # Keep clocks per-world so lobby/pvp can stay at noon while survival cycles day/night.
+  affects-all-worlds: false
+unsupported-settings:
+  allow-headless-pistons: false
+  allow-permanent-block-break-exploits: false
+  allow-piston-duplication: false
+  allow-unsafe-end-portal-teleportation: false
+  # Allows Floodgate's "." username prefix (and valid Xbox gamertag characters) without rejections.
+  perform-username-validation: false

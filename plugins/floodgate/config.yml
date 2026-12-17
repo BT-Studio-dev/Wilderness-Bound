@@ -1,0 +1,24 @@
+# Floodgate configuration — Wilderness-Bound
+# A private key (key.pem) is automatically generated on first boot. NEVER share or commit it.
+
+key-file-name: key.pem
+
+# Prepended to Bedrock usernames to avoid collisions with Java accounts (e.g. Steve -> .Steve).
+username-prefix: '.'
+
+# Replace spaces in Xbox gamertags with '_' so commands work smoothly.
+replace-spaces: true
+
+disconnect:
+  invalid-key: Please connect through the official Geyser
+  invalid-arguments-length: Expected {} arguments, got {}. Is Geyser up-to-date?
+
+player-link:
+  # Disabled while online-mode=false: GeyserMC docs warn that global linking returns online-mode
+  # UUIDs, which mismatch offline Java accounts and cause lost progress. Re-enable only with online-mode=true.
+  enabled: false
+  require-link: false
+  enable-own-linking: false
+  enable-global-linking: false
+
+config-version: 3

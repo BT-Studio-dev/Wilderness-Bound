@@ -1,0 +1,81 @@
+# EssentialsX configuration — Wilderness-Bound
+# Core + Chat only (Multiverse-Core owns spawning & respawning across worlds).
+# Unlisted keys inherit EssentialsX defaults automatically.
+
+ops-name-color: 'c'
+nickname-prefix: '~'
+change-displayname: true
+change-playerlist: false
+add-prefix-suffix: true
+
+teleport-cooldown: 5
+teleport-delay: 3
+teleport-invulnerability: 3
+teleport-safety: true
+force-disable-teleport-safety: false
+teleport-passenger-dismount: true
+tpa-accept-cancellation: 60
+tpa-max-requests: 5
+
+world-change-fly-reset: true
+world-change-speed-reset: true
+world-teleport-permissions: false
+per-warp-permission: false
+
+register-back-in-listener: false
+disable-item-pickup-while-afk: true
+cancel-afk-on-interact: true
+cancel-afk-on-move: true
+auto-afk: 600
+auto-afk-kick: -1
+freeze-afk-players: false
+afk-list-name: 'none'
+
+sethome-multiple:
+  default: 3
+  vip: 5
+  mvp: 8
+  staff: 10
+compass-towards-home-perm: false
+spawn-if-no-home: false
+confirm-home-overwrite: true
+
+starting-balance: 100
+currency-symbol: '$'
+max-money: 10000000
+min-money: 0
+
+# Prevent /tpr spam from triggering heavy chunk loading on 125% CPU.
+command-cooldowns:
+  tpr: 60
+  rtp: 60
+command-cooldown-persistence: true
+
+# Keep false so the server does not nag or auto-update on a pinned Paper 26.3 stack.
+update-check: false
+update-bed-at-daytime: true
+default-stack-size: -1
+oversized-stacksize: 64
+allow-bulk-buy-sell: true
+
+# Multiverse handles first-join & respawn; do not auto-give survival kit inside lobby.
+newbies:
+  announce-format: '&aWelcome &f{DISPLAYNAME} &ato &2&lWilderness-Bound&a!'
+  spawnpoint: none
+  kit: ''
+
+kits:
+  skip-used-one-time-kits-from-kit-list: true
+
+chat:
+  radius: 0
+  format: '&8[{WORLDNAME}&8] {DISPLAYNAME}&7: &f{MESSAGE}'
+  world-aliases:
+    lobby: '&bLobby'
+    survival: '&aSurvival'
+    survival_nether: '&cNether'
+    survival_the_end: '&5End'
+    pvp: '&4PvP'
+
+# Leave empty so LuckPerms controls access (e.g. essentials.nick for VIP+).
+disabled-commands: []

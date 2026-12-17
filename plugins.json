@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "minecraft_version": "26.3",
+  "java_minimum": 25,
+  "user_agent": "Wilderness-Bound/1.0 (https://github.com/BT-Studio-dev/Wilderness-Bound)",
+  "server": {
+    "name": "Paper",
+    "source": "paper-fill-v3",
+    "project": "paper",
+    "version": "26.3",
+    "channel": "STABLE",
+    "output": "server.jar",
+    "verified_reference": {
+      "build": 277,
+      "date": "2026-12-12",
+      "sha256": "7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425"
+    }
+  },
+  "plugins": [
+    {
+      "name": "Geyser-Spigot",
+      "category": "crossplay",
+      "source": "geyser-v2",
+      "project": "geyser",
+      "version": "latest",
+      "download": "spigot",
+      "output": "Geyser-Spigot.jar",
+      "optional": false,
+      "description": "Bedrock Edition crossplay bridge (NetherNet; supports Java 26.3 + current Bedrock clients)."
+    },
+    {
+      "name": "Floodgate-Spigot",
+      "category": "crossplay",
+      "source": "geyser-v2",
+      "project": "floodgate",
+      "version": "latest",
+      "download": "spigot",
+      "output": "floodgate-spigot.jar",
+      "optional": false,
+      "description": "Allows Bedrock players to join with an Xbox account without owning Java Edition."
+    },
+    {
+      "name": "ViaVersion",
+      "category": "crossplay",
+      "source": "github-release",
+      "repo": "ViaVersion/ViaVersion",
+      "asset_regex": "^ViaVersion-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "ViaVersion.jar",
+      "optional": false,
+      "description": "Allows newer Java clients (e.g. 26.4/26.4.1) and future Geyser releases to connect to Paper 26.3."
+    },
+    {
+      "name": "AuthMeReloaded",
+      "category": "security",
+      "source": "github-release",
+      "repo": "AuthMe/AuthMeReloaded",
+      "asset_regex": "^AuthMe-[0-9]+\\.[0-9]+.*-Paper\\.jar$",
+      "output": "AuthMe.jar",
+      "optional": false,
+      "description": "Password /register and /login authentication protecting offline-mode accounts (Paper build)."
+    },
+    {
+      "name": "SkinsRestorer",
+      "category": "cosmetics",
+      "source": "github-release",
+      "repo": "SkinsRestorer/SkinsRestorer",
+      "asset_regex": "^SkinsRestorer\\.jar$",
+      "output": "SkinsRestorer.jar",
+      "optional": false,
+      "description": "Restores skins for offline-mode Java accounts, adds /skin & /skins, and integrates with Floodgate."
+    },
+    {
+      "name": "LuckPerms",
+      "category": "permissions",
+      "source": "luckperms",
+      "platform": "bukkit",
+      "output": "LuckPerms-Bukkit.jar",
+      "optional": false,
+      "description": "Permissions & rank groups (pre-configured with default, vip, mod, admin in YAML storage)."
+    },
+    {
+      "name": "VaultUnlocked",
+      "category": "library",
+      "source": "github-release",
+      "repo": "TheNewEconomy/VaultUnlocked",
+      "asset_regex": "^VaultUnlocked-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "VaultUnlocked.jar",
+      "optional": false,
+      "description": "Modern drop-in Vault API linking LuckPerms prefixes/economy with EssentialsXChat."
+    },
+    {
+      "name": "PlaceholderAPI",
+      "category": "library",
+      "source": "github-release",
+      "repo": "PlaceholderAPI/PlaceholderAPI",
+      "asset_regex": "^PlaceholderAPI-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "PlaceholderAPI.jar",
+      "optional": false,
+      "description": "Placeholder bridge used by TAB and PvPManager."
+    },
+    {
+      "name": "Multiverse-Core",
+      "category": "worlds",
+      "source": "github-release",
+      "repo": "Multiverse/Multiverse-Core",
+      "asset_regex": "^multiverse-core-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "Multiverse-Core.jar",
+      "optional": false,
+      "description": "Multi-world manager (5.x) handling survival, pvp, and lobby on Paper 26.3."
+    },
+    {
+      "name": "Multiverse-Inventories",
+      "category": "worlds",
+      "source": "github-release",
+      "repo": "Multiverse/Multiverse-Inventories",
+      "asset_regex": "^multiverse-inventories-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "Multiverse-Inventories.jar",
+      "optional": false,
+      "description": "Separates inventories, ender chests, XP, health, and hunger across lobby, survival, and pvp."
+    },
+    {
+      "name": "Multiverse-Portals",
+      "category": "worlds",
+      "source": "github-release",
+      "repo": "Multiverse/Multiverse-Portals",
+      "asset_regex": "^multiverse-portals-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "Multiverse-Portals.jar",
+      "optional": false,
+      "description": "Walk-through lobby portals into survival and pvp (works seamlessly on Bedrock)."
+    },
+    {
+      "name": "VoidGen",
+      "category": "worlds",
+      "source": "github-release",
+      "repo": "NicoNekoDev/VoidGen",
+      "asset_regex": "^VoidGen-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "VoidGen.jar",
+      "optional": false,
+      "description": "Ultra-lightweight void world generator for the lobby world (maintained 26.x fork)."
+    },
+    {
+      "name": "WorldEdit",
+      "category": "protection",
+      "source": "modrinth",
+      "project": "worldedit",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "WorldEdit.jar",
+      "optional": false,
+      "description": "In-game build tools and required dependency of WorldGuard."
+    },
+    {
+      "name": "WorldGuard",
+      "category": "protection",
+      "source": "modrinth",
+      "project": "worldguard",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "WorldGuard.jar",
+      "optional": false,
+      "description": "Region protection for lobby, pvp arena, pvp safe spawn, and survival spawn."
+    },
+    {
+      "name": "GriefPrevention",
+      "category": "protection",
+      "source": "modrinth",
+      "project": "griefprevention",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "GriefPrevention.jar",
+      "optional": false,
+      "description": "Golden-shovel player land claiming, enabled only in survival."
+    },
+    {
+      "name": "PvPManager",
+      "category": "pvp",
+      "source": "github-release",
+      "repo": "ChanceSD/PvPManager",
+      "asset_regex": "^PvPManager\\.jar$",
+      "output": "PvPManager.jar",
+      "optional": false,
+      "description": "Combat tagging, kill-on-logout, anti-border-hopping, newbie protection, and /pvptoggle."
+    },
+    {
+      "name": "EssentialsX",
+      "category": "gameplay",
+      "source": "jenkins",
+      "job_url": "https://ci.ender.zone/job/EssentialsX",
+      "asset_regex": "^EssentialsX-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "EssentialsX.jar",
+      "optional": false,
+      "description": "Core commands (/home, /tpa, /tpr, /kit, /warp, /msg, moderation). Uses official CI dev build until stable 2.22.1+ ships for 26.3."
+    },
+    {
+      "name": "EssentialsXChat",
+      "category": "gameplay",
+      "source": "jenkins",
+      "job_url": "https://ci.ender.zone/job/EssentialsX",
+      "asset_regex": "^EssentialsXChat-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "EssentialsXChat.jar",
+      "optional": false,
+      "description": "Chat formatting with LuckPerms rank prefixes and world aliases."
+    },
+    {
+      "name": "TAB",
+      "category": "ui",
+      "source": "github-release",
+      "repo": "NEZNAMY/TAB",
+      "asset_regex": "^TAB\\.v[0-9]+(\\.[0-9]+)+\\.jar$",
+      "output": "TAB.jar",
+      "optional": false,
+      "description": "Lightweight async tablist, rank-sorted nametags, and PvP health-below-name."
+    },
+    {
+      "name": "Chunky",
+      "category": "performance",
+      "source": "modrinth",
+      "project": "chunky",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "Chunky.jar",
+      "optional": false,
+      "description": "Pre-generates chunks inside the 15 GB disk budget to eliminate exploration lag on 125% CPU."
+    },
+    {
+      "name": "CommandWhitelist",
+      "category": "security",
+      "source": "modrinth",
+      "project": "commandwhitelist",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "CommandWhitelist.jar",
+      "optional": false,
+      "description": "Hides and blocks admin/plugin commands and tab-completion from regular members."
+    },
+    {
+      "name": "GrimAC",
+      "category": "security",
+      "source": "modrinth",
+      "project": "grimac",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "GrimAC.jar",
+      "optional": false,
+      "description": "Async predictive anti-cheat (shades PacketEvents, auto-exempts Bedrock/Floodgate, tuned for high-ping tolerance)."
+    },
+    {
+      "name": "AntiRedstoneClock-Remastered",
+      "category": "performance",
+      "source": "github-release",
+      "repo": "OneLiteFeatherNET/AntiRedstoneClock-Remastered",
+      "asset_regex": "^AntiRedstoneClock-Remastered-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "AntiRedstoneClock-Remastered.jar",
+      "optional": false,
+      "description": "Detects and automatically breaks lag-causing redstone, observer, piston, comparator, and hopper clocks."
+    },
+    {
+      "name": "ViaBackwards",
+      "category": "crossplay",
+      "source": "github-release",
+      "repo": "ViaVersion/ViaBackwards",
+      "asset_regex": "^ViaBackwards-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "ViaBackwards.jar",
+      "optional": true,
+      "description": "Optional: allows older Java clients (below 26.3) to join."
+    },
+    {
+      "name": "ChunkyBorder",
+      "category": "worlds",
+      "source": "modrinth",
+      "project": "chunkyborder",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "ChunkyBorder.jar",
+      "optional": true,
+      "description": "Optional: custom-shaped world borders (not required for standard square borders)."
+    }
+  ]
+}

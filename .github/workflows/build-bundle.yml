@@ -1,0 +1,78 @@
+name: Build server bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      with_optional:
+        description: 'Include optional plugins (ViaBackwards, ChunkyBorder)'
+        type: boolean
+        default: false
+      create_release:
+        description: 'Also publish the zip as a GitHub Release'
+        type: boolean
+        default: false
+      release_tag:
+        description: 'Release tag (e.g. v1.0.0) when create_release is enabled'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Paper 26.3 and plugins
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x start.sh scripts/*.sh
+          if [ "${{ inputs.with_optional }}" = "true" ]; then
+            ./scripts/install.sh --with-optional
+          else
+            ./scripts/install.sh
+          fi
+
+      - name: Package zip for upload (Pterodactyl / VPS)
+        run: |
+          mkdir -p dist
+          zip -r -q dist/wilderness-bound-paper-26.3.zip \
+            server.jar \
+            eula.txt \
+            server.properties \
+            bukkit.yml \
+            spigot.yml \
+            commands.yml \
+            plugins.json \
+            start.sh \
+            start.bat \
+            README.md \
+            GUIDE.md \
+            config/ \
+            plugins/ \
+            scripts/
+          ls -lh dist/wilderness-bound-paper-26.3.zip
+          sha256sum dist/wilderness-bound-paper-26.3.zip > dist/wilderness-bound-paper-26.3.zip.sha256
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wilderness-bound-paper-26.3
+          path: dist/*
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.create_release }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG="bundle-$(date -u +%Y.%m.%d-%H%M)"
+          fi
+          gh release create "$TAG" dist/* \
+            --title "Wilderness-Bound ${TAG}" \
+            --notes "Ready-to-upload Paper 26.3 (Java + Bedrock) server bundle built from \`plugins.json\`."

@@ -1,0 +1,12 @@
+# Multiverse-Inventories world groups — Wilderness-Bound
+# - survival, survival_nether, and survival_the_end share everything (vanilla behavior).
+# - lobby and pvp each have completely separate inventories, armor, ender chests, XP, health, and hunger.
+
+groups:
+  survival:
+    worlds:
+      - survival
+      - survival_nether
+      - survival_the_end
+    shares:
+      - all

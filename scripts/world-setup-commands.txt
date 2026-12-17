@@ -1,0 +1,113 @@
+# Wilderness-Bound — First-Boot World Setup Commands (Paper 26.3 + Multiverse-Core 5)
+# Run these commands in your server console ONCE after the very first boot finishes
+# (when you see "Done (...)! For help, type "help"").
+#
+# Tip: You can also send them automatically via RCON using ./scripts/apply-world-setup.sh
+# Blank lines and lines starting with '#' are comments and should be skipped.
+# Note: Minecraft 26.3 uses snake_case gamerule names (e.g. advance_time, spawn_mobs).
+
+# --- 1. Create the ultra-lightweight Lobby world (VoidGen) ---
+mv create lobby normal --generator VoidGen --world-type flat --no-structures
+mv modify lobby set alias "&bLobby"
+mv modify lobby set gamemode adventure
+mv modify lobby set difficulty peaceful
+mv modify lobby set pvp false
+mv modify lobby set hunger false
+mv modify lobby set allow-weather false
+mv modify lobby set allow-advancement-grant false
+mv modify lobby set bed-respawn false
+mv modify lobby set anchor-respawn false
+mv modify lobby set keep-spawn-in-memory false
+mv modify lobby set respawn-world lobby
+mv gamerule set advance_time false lobby
+mv gamerule set advance_weather false lobby
+mv gamerule set spawn_mobs false lobby
+mv gamerule set spawn_monsters false lobby
+mv gamerule set spawn_wandering_traders false lobby
+mv gamerule set spawn_patrols false lobby
+mv gamerule set fire_spread_radius_around_player 0 lobby
+mv gamerule set show_advancement_messages false lobby
+mv gamerule set show_death_messages false lobby
+mv gamerule set allow_entering_nether_using_portals false lobby
+mv gamerule set command_blocks_work false lobby
+# Build a starter 9x9 platform at (0, 63, 0) so players never spawn over the void
+execute in minecraft:lobby run forceload add -16 -16 16 16
+execute in minecraft:lobby run fill -4 63 -4 4 63 4 minecraft:stone_bricks
+execute in minecraft:lobby run setblock 0 63 0 minecraft:sea_lantern
+execute in minecraft:lobby run setworldspawn 0 64 0
+execute in minecraft:lobby run time set 6000
+execute in minecraft:lobby run weather clear
+mv setspawn lobby:0.5,64,0.5,0,0
+execute in minecraft:lobby run forceload remove -16 -16 16 16
+mv worldborder center 0 0 lobby
+mv worldborder set 500 0 lobby
+
+# --- 2. Create the PvP Arena world (superflat, ready to build or fight immediately) ---
+# (Prefer a floating void arena instead? Replace --world-type flat with --generator VoidGen --world-type flat.)
+mv create pvp normal --world-type flat --no-structures
+mv modify pvp set alias "&cPvP"
+mv modify pvp set gamemode survival
+mv modify pvp set difficulty normal
+mv modify pvp set pvp true
+mv modify pvp set hunger true
+mv modify pvp set allow-weather false
+mv modify pvp set allow-advancement-grant false
+mv modify pvp set bed-respawn false
+mv modify pvp set anchor-respawn false
+mv modify pvp set keep-spawn-in-memory false
+mv modify pvp set respawn-world pvp
+mv gamerule set advance_time false pvp
+mv gamerule set advance_weather false pvp
+mv gamerule set spawn_mobs false pvp
+mv gamerule set spawn_monsters false pvp
+mv gamerule set spawn_wandering_traders false pvp
+mv gamerule set spawn_patrols false pvp
+mv gamerule set spawn_phantoms false pvp
+mv gamerule set fire_spread_radius_around_player 0 pvp
+mv gamerule set immediate_respawn true pvp
+mv gamerule set mob_griefing false pvp
+mv gamerule set tnt_explodes false pvp
+mv gamerule set allow_entering_nether_using_portals false pvp
+mv gamerule set command_blocks_work false pvp
+execute in minecraft:pvp run setworldspawn 0 -60 0
+execute in minecraft:pvp run time set 6000
+execute in minecraft:pvp run weather clear
+mv setspawn pvp:0.5,-60,0.5,0,0
+mv worldborder center 0 0 pvp
+mv worldborder set 600 0 pvp
+
+# --- 3. Configure Survival (+ Nether & End) with 15 GB disk-safe world borders ---
+mv modify survival set alias "&aSurvival"
+mv modify survival set gamemode survival
+mv modify survival set difficulty normal
+mv modify survival set pvp true
+mv modify survival set bed-respawn true
+mv modify survival set anchor-respawn true
+mv modify survival_nether set alias "&cNether"
+mv modify survival_the_end set alias "&5End"
+mv gamerule set pvp true survival
+mv gamerule set pvp true survival_nether
+mv gamerule set pvp true survival_the_end
+mv gamerule set players_sleeping_percentage 50 survival
+mv gamerule set command_blocks_work false survival
+mv gamerule set command_blocks_work false survival_nether
+mv gamerule set command_blocks_work false survival_the_end
+mv worldborder center 0 0 survival
+mv worldborder set 8000 0 survival
+mv worldborder center 0 0 survival_nether
+mv worldborder set 2000 0 survival_nether
+mv worldborder center 0 0 survival_the_end
+mv worldborder set 4000 0 survival_the_end
+
+# --- 4. Route players to Lobby on first join and every login ---
+# (Set enable-join-destination false if you prefer players to resume where they logged out.)
+mv config first-spawn-override true
+mv config first-spawn-location w:lobby
+mv config enable-join-destination true
+mv config join-destination w:lobby
+
+# --- 5. Reload WorldGuard & verify Multiverse-Inventories isolation ---
+rg reload
+mvinv reload
+mvinv list
+mvinv info survival

@@ -1,0 +1,9 @@
+# SkinsRestorer configuration — Wilderness-Bound (Paper 26.3, offline-mode + Bedrock)
+# Automatically restores skins for offline-mode Java players and provides /skin & /skins.
+# Includes native Floodgate integration for Bedrock players.
+# Unlisted keys inherit SkinsRestorer 15.x defaults automatically.
+
+commands:
+  skinChangeCooldown: 60
+  skullGetCooldown: 60
+  skinErrorCooldown: 10

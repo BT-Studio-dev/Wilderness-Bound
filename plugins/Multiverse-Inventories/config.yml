@@ -1,0 +1,27 @@
+# Multiverse-Inventories 5 configuration — Wilderness-Bound
+# Keeps lobby, survival (+ Nether/End), and pvp inventories strictly isolated.
+
+share-handling:
+  # Keep false so OPs/admins do not accidentally carry items across lobby, survival, and pvp.
+  enable-bypass-permissions: false
+  enable-gamemode-share-handling: true
+  default-ungrouped-worlds: false
+  use-optionals-for-ungrouped-worlds: false
+  active-optional-shares: []
+sharables:
+  validate-bed-anchor-respawn-location: true
+  reset-last-location-on-death: true
+  apply-last-location-for-all-teleports: false
+performance:
+  apply-playerdata-on-join: true
+  always-write-world-profile: false
+  cache:
+    player-file-cache-size: 100
+    player-file-cache-expiry: 300
+    player-profile-cache-size: 200
+    player-profile-cache-expiry: 300
+    global-profile-cache-size: 200
+    global-profile-cache-expiry: 300
+misc:
+  register-papi-hook: true
+version: 5.0

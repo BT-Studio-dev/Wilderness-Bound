@@ -1,0 +1,91 @@
+# GrimAC punishments — Wilderness-Bound (ping-safe for high-latency Java players)
+# Bedrock/Floodgate players are auto-exempted by GrimAC.
+# Staff with grim.alerts see [alert] messages; automatic tempbans trigger only on
+# blatant non-ping cheats (Reach, Hitboxes, BadPackets/Crash) to avoid false bans
+# when players spike above 500ms ping.
+
+Punishments:
+  Simulation:
+    remove-violations-after: 300
+    checks:
+      - "Simulation"
+      - "GroundSpoof"
+      - "Timer"
+      - "TimerLimit"
+      - "NoFall"
+    commands:
+      - "100:40 [alert]"
+      - "1:1 [log]"
+      - "250:0 kick %player% &cSuspicious movement detected. Check your ping or remove unfair mods."
+  Knockback:
+    remove-violations-after: 300
+    checks:
+      - "Knockback"
+      - "Explosion"
+    commands:
+      - "10:5 [alert]"
+      - "1:1 [log]"
+      - "35:0 kick %player% &cSuspicious knockback detected."
+  Post:
+    remove-violations-after: 300
+    checks:
+      - "Post"
+    commands:
+      - "20:20 [alert]"
+      - "1:1 [log]"
+  BadPackets:
+    remove-violations-after: 300
+    checks:
+      - "BadPackets"
+      - "PacketOrder"
+      - "Crash"
+    commands:
+      - "15:10 [alert]"
+      - "1:1 [log]"
+      - "40:0 kick %player% &cInvalid packets detected."
+      - "80:0 tempban %player% 1d &cCheating / exploit packets detected (GrimAC)."
+  Reach:
+    remove-violations-after: 300
+    checks:
+      - "Reach"
+    commands:
+      - "1:1 [alert]"
+      - "1:1 [log]"
+      - "15:0 kick %player% &cUnfair combat advantage detected (Reach)."
+      - "30:0 tempban %player% 1d &cCheating detected (Reach)."
+  Hitboxes:
+    remove-violations-after: 300
+    checks:
+      - "Hitboxes"
+    commands:
+      - "5:3 [alert]"
+      - "1:1 [log]"
+      - "20:0 kick %player% &cUnfair combat advantage detected (Hitboxes)."
+      - "40:0 tempban %player% 1d &cCheating detected (Hitboxes)."
+  Misc:
+    remove-violations-after: 300
+    checks:
+      - "Vehicle"
+      - "NoSlow"
+      - "Sprint"
+      - "MultiActions"
+      - "Place"
+      - "Baritone"
+      - "Break"
+      - "TransactionOrder"
+      - "Elytra"
+      - "Chat"
+      - "Exploit"
+    commands:
+      - "15:10 [alert]"
+      - "1:1 [log]"
+      - "60:0 kick %player% &cSuspicious client action detected."
+  Combat:
+    remove-violations-after: 300
+    checks:
+      - "Interact"
+      - "Aim"
+      - "FastStab"
+    commands:
+      - "20:40 [alert]"
+      - "1:1 [log]"

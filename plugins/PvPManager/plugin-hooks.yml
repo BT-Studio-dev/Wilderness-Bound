@@ -1,0 +1,6 @@
+Plugin Hooks:
+  Essentials:
+    Protect AFK: false
+  TAB:
+    Show In Tab: true
+    Show Above Player: true

@@ -1,0 +1,139 @@
+name: default
+permissions:
+- weight.10
+# Multiverse world access & switching (/lobby, /survival, /pvp, /spawn)
+- multiverse.access.lobby
+- multiverse.access.survival
+- multiverse.access.survival_nether
+- multiverse.access.survival_the_end
+- multiverse.access.pvp
+- multiverse.teleport.self.w.lobby
+- multiverse.teleport.self.w.survival
+- multiverse.teleport.self.w.pvp
+- multiverse.core.spawn.self.lobby
+- multiverse.core.spawn.self.survival
+- multiverse.core.spawn.self.pvp
+- multiverse.portal.access.*
+# EssentialsX — global utility & chat
+- essentials.help
+- essentials.motd
+- essentials.rules
+- essentials.list
+- essentials.msg
+- essentials.reply
+- essentials.ignore
+- essentials.helpop
+- essentials.kit
+- essentials.warp
+- essentials.warp.list
+- essentials.balance
+- essentials.pay
+- essentials.ping
+- essentials.playtime
+- essentials.afk
+# EssentialsX — Survival overworld only (no /sethome or /tpr in lobby or pvp)
+- essentials.sethome:
+    context:
+      world: survival
+- essentials.sethome.multiple.default:
+    context:
+      world: survival
+- essentials.delhome:
+    context:
+      world: survival
+- essentials.home:
+    context:
+      world: survival
+- essentials.tpa:
+    context:
+      world: survival
+- essentials.tpaccept:
+    context:
+      world: survival
+- essentials.tpdeny:
+    context:
+      world: survival
+- essentials.tpcancel:
+    context:
+      world: survival
+- essentials.back:
+    context:
+      world: survival
+- essentials.tpr:
+    context:
+      world: survival
+- essentials.kits.starter:
+    context:
+      world: survival
+# EssentialsX — Survival Nether & End (allow returning home / TPA, no /sethome or /tpr)
+- essentials.home:
+    context:
+      world: survival_nether
+- essentials.tpa:
+    context:
+      world: survival_nether
+- essentials.tpaccept:
+    context:
+      world: survival_nether
+- essentials.tpdeny:
+    context:
+      world: survival_nether
+- essentials.tpcancel:
+    context:
+      world: survival_nether
+- essentials.back:
+    context:
+      world: survival_nether
+- essentials.home:
+    context:
+      world: survival_the_end
+- essentials.tpa:
+    context:
+      world: survival_the_end
+- essentials.tpaccept:
+    context:
+      world: survival_the_end
+- essentials.tpdeny:
+    context:
+      world: survival_the_end
+- essentials.tpcancel:
+    context:
+      world: survival_the_end
+- essentials.back:
+    context:
+      world: survival_the_end
+# EssentialsX — Lobby (allow jumping straight to survival /home)
+- essentials.home:
+    context:
+      world: lobby
+# EssentialsX — PvP arena only (fair kit, cannot be claimed in Survival)
+- essentials.kits.pvp:
+    context:
+      world: pvp
+# PvPManager (/pvptoggle in survival; pvp world forces PvP ON via WorldGuard;
+# /newbie checktime & /newbie disable are built-in for all players with no permission node)
+- pvpmanager.command.pvp
+- pvpmanager.command.pvpstatus
+- pvpmanager.command.tag
+# GriefPrevention (active only in survival)
+- griefprevention.createclaims
+- griefprevention.claimslist
+- griefprevention.trapped
+# Defense-in-depth: hide/block plugin & version commands even if CommandWhitelist is paused
+- bukkit.command.plugins:
+    value: false
+- bukkit.command.version:
+    value: false
+- bukkit.command.help:
+    value: false
+- minecraft.command.help:
+    value: false
+- minecraft.command.me:
+    value: false
+- minecraft.command.teammsg:
+    value: false
+- paper.command.version:
+    value: false
+prefixes:
+- '&7[Member] &f':
+    priority: 10

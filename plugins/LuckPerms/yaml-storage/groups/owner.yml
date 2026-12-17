@@ -1,0 +1,9 @@
+name: owner
+permissions:
+- weight.100
+- '*'
+parents:
+- admin
+prefixes:
+- '&4&l[Owner] &f':
+    priority: 100

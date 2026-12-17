@@ -1,0 +1,88 @@
+name: Validate configuration
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Validate YAML and JSON files
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import yaml
+
+          errors = []
+          root = pathlib.Path(".")
+
+          for path in sorted(root.rglob("*.yml")) + sorted(root.rglob("*.yaml")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as f:
+                      yaml.safe_load(f)
+                  print(f"[ok] {path}")
+              except Exception as exc:
+                  errors.append(f"[fail] {path}: {exc}")
+
+          for path in sorted(root.rglob("*.json")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as f:
+                      json.load(f)
+                  print(f"[ok] {path}")
+              except Exception as exc:
+                  errors.append(f"[fail] {path}: {exc}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Check bash syntax
+        run: |
+          for f in start.sh scripts/*.sh; do
+            bash -n "$f"
+            echo "[ok] $f"
+          done
+
+      - name: Check server.properties has no removed legacy keys
+        run: |
+          if grep -Eq '^(pvp|allow-nether|enable-command-block|spawn-monsters)=' server.properties; then
+            echo "Error: server.properties contains keys removed prior to Minecraft 26.3." >&2
+            exit 1
+          fi
+          grep -q '^enforce-secure-profile=false$' server.properties
+          grep -q '^level-name=survival$' server.properties
+          grep -q '^spawn-protection=0$' server.properties
+          echo "[ok] server.properties"
+
+      - name: Check LuckPerms group YAML does not use multi-world lists on a single context node
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+          for path in sorted(pathlib.Path("plugins/LuckPerms/yaml-storage/groups").glob("*.yml")):
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              for entry in data.get("permissions", []):
+                  if isinstance(entry, dict):
+                      for _, attrs in entry.items():
+                          ctx = (attrs or {}).get("context", {})
+                          if isinstance(ctx.get("world"), list):
+                              sys.exit(f"Error: {path} uses a list for context.world (AND semantics in LuckPerms); split into separate nodes.")
+          print("[ok] LuckPerms groups")
+          PY

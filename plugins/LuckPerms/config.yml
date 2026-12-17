@@ -1,0 +1,20 @@
+# LuckPerms configuration — Wilderness-Bound
+# Uses human-readable YAML storage (plugins/LuckPerms/yaml-storage/) — no external DB required.
+
+server: global
+use-server-uuid-cache: false
+storage-method: yaml
+sync-minutes: -1
+watch-files: true
+messaging-service: none
+auto-push-updates: true
+temporary-add-behaviour: deny
+primary-group-calculation: parents-by-weight
+argument-based-command-permissions: false
+apply-wildcards: true
+apply-regex: false
+apply-shorthand: false
+log-notify: true
+auto-install-translations: true
+# Required so LuckPerms accepts Floodgate's "." prefix on Bedrock usernames (e.g. /lp user .Steve ...).
+allow-invalid-usernames: true

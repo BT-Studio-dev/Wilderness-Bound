@@ -1,0 +1,217 @@
+# PvPManager configuration — Wilderness-Bound (v4.0.30+)
+# - Disabled in `lobby` via World Exclusions.
+# - In `survival`: 10-minute newbie protection + optional /pvptoggle (players start with PvP ON).
+# - In `pvp`: WorldGuard `pvp: allow` overrides /pvptoggle and newbie protection.
+# - Combat tag blocks teleport & kit commands (whitelist mode) and kills combat loggers.
+
+General Settings:
+  Locale: EN
+  # TAB manages scoreboard teams and hooks into PvPManager (see plugin-hooks.yml).
+  Use Scoreboard Teams: false
+  World Exclusions:
+    - 'lobby'
+
+Combat Tag:
+  Enabled: true
+  Time: 15
+  Glowing: false
+  Untag On Kill: true
+  Self Tag: false
+  EnderPearl Renews Tag: true
+  WindCharge Renews Tag: true
+  Trident Renews Tag: true
+  Close Inventory On Tag: false
+  Duel Mode: false
+
+  Display:
+    Nametags:
+      Enabled: true
+      Prefix: '&4⚔ &8(&7%pvpmanager_combat_timeleft%s&8) &c'
+      Suffix: ''
+    Action Bar:
+      Enabled: true
+      Message: '&8[&c&lCOMBAT&8] &7<time>s &8• &a<barsLeft>&c<barsPassed> &8• &7%pvpmanager_current_enemy%'
+      Symbol: '|'
+      Total Bars: 20
+    Boss Bar:
+      Enabled: false
+      Message: '&8&l[&c&lCOMBAT&8&l] &e&l<time>s'
+      BarColor: RED
+      BarStyle: SOLID
+
+  Actions Blocked:
+    EnderPearls: false
+    ChorusFruits: true
+    Teleport: true
+    Unsafe Teleports: false
+    Eat: false
+    Totem of Undying: false
+    Place Blocks: false
+    Break Blocks: false
+    Open Inventory: false
+    Lunge Cooldown: 3
+    Elytra:
+      Block Gliding: true
+      Unequip On Glide Spam: true
+      Block Fireworks: true
+      Firework Power Limit: -1
+      Firework Cooldown: 3
+    Interact:
+      Enabled: false
+      List: []
+    Commands:
+      Enabled: true
+      # Whitelist mode ensures /lobby, /survival, /pvp, /spawn, /home, /tpa, /back, /kit, and /mv are all blocked in combat.
+      Whitelist: true
+      Command List:
+        - 'tell'
+        - 'msg'
+        - 'r'
+        - 'reply'
+        - 'pvptag'
+
+Combat Log Punishments:
+  Money Penalty: 0.0
+  Kill on Logout:
+    Enabled: true
+    Player Drops:
+      Inventory: true
+      Experience: true
+      Armor: true
+  # Avoid punishing players for accidental lag/Bedrock timeout kicks.
+  Punish On Kick:
+    Enabled: false
+    Match Kick Reason: false
+    Kick Reasons:
+      - 'Kicked for spamming'
+      - 'disconnect.spam'
+  Commands On Combat Log:
+    - 'announce &8[&c&lPvP&8] &e{player} &7logged out during combat and was eliminated!'
+
+PvP Toggle:
+  Default PvP: true
+  Cooldown: 30
+  NameTags:
+    Enabled: false
+    Prefix On: ''
+    Prefix Off: ''
+  PvP Disabled Money Fee: 0
+  Commands PvP On: []
+  Commands PvP Off: []
+  # Forces PvP ON inside the `pvp` world (where WorldGuard __global__ has pvp: allow).
+  WorldGuard Overrides: true
+
+Anti Border Hopping:
+  Vulnerable:
+    Enabled: true
+    Renew Combat Tag: true
+  Push Back:
+    Enabled: true
+    Force: 1.2
+    Remove Elytra: false
+
+Newbie Protection:
+  Enabled: true
+  Time: 600
+  Allow Player Disable: true
+  Block Pick Items: false
+  Block Place Blocks: false
+  Block Break Blocks: false
+  Protect From Everything: false
+  Boss Bar:
+    Enabled: true
+    Message: '&aNewbie Protection &8• &e<time> &7(/newbie disable)'
+    BarColor: GREEN
+    BarStyle: SOLID
+  Command Blacklist: []
+
+Item Cooldowns:
+  Combat:
+    ENDER_PEARL: 5
+    WIND_CHARGE: 2
+    TRIDENT: 5
+    GOLDEN_APPLE: 15
+    ENCHANTED_GOLDEN_APPLE: 60
+  Global:
+    TRIDENT: 0
+    GOLDEN_APPLE: 0
+    ENCHANTED_GOLDEN_APPLE: 30
+
+Player Kills:
+  Money Reward: 0.0
+  Money Penalty: 0.0
+  Money Steal: false
+  Exp Steal: 0.0
+  Commands On Kill:
+    Cooldown: -1
+    Commands: []
+  Commands On Respawn: []
+  WorldGuard Exclusions:
+    - 'spawn'
+  Anti Kill Abuse:
+    Enabled: true
+    Max Kills: 5
+    Time Limit: 60
+    Warn Before: true
+    Commands on Abuse:
+      - 'kick {player} &cKill farming is not allowed!'
+    Respawn Protection: 3
+
+Other Settings:
+  PvP Blood: false
+  Ignore No Damage Hits: true
+  Player Drop Mode: ALWAYS
+  # Handled by TAB belowname-objective (enabled only in `pvp` world) to avoid scoreboard conflicts.
+  Show health under name:
+    Enabled: false
+    Display Name: '&c❤'
+
+Disable On Hit:
+  Fly: true
+  Restore Fly: false
+  GameMode: true
+  Disguise: true
+  GodMode: true
+  Elytra: true
+  Invisibility: false
+
+Database:
+  Type: SQLite
+  MySQL:
+    Host: 127.0.0.1
+    Port: 3306
+    Username: root
+    Password: ''
+    Database: minecraft
+
+Placeholders:
+  Boolean Format:
+    True: '&aON'
+    False: '&cOFF'
+
+Update Check:
+  Enabled: true
+  # Keep false so the server does not silently swap JARs on a pinned Paper 26.3 setup.
+  Auto Update: false
+
+Metrics:
+  Opt-out: false
+
+Harmful Potions:
+  - SLOWNESS
+  - MINING_FATIGUE
+  - NAUSEA
+  - BLINDNESS
+  - HUNGER
+  - WEAKNESS
+  - POISON
+  - WITHER
+  - LEVITATION
+  - BAD_OMEN
+  - INFESTED
+
+Debug Mode: false
+
+# Do not edit these two values (matches PvPManager 4.0.30 schema).
+Config Version: 210
+Database Version: 1

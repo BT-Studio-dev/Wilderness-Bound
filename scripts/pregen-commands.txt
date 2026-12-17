@@ -1,0 +1,39 @@
+# Wilderness-Bound — Disk-Safe Chunk Pre-Generation (Chunky)
+# Pre-generating while the server is empty eliminates exploration lag on 125% CPU.
+# Run ONE world at a time — never run multiple Chunky tasks simultaneously on 1.25 vCPU.
+#
+# Estimated fresh disk usage (with region-file-compression=deflate):
+#   survival         radius 4000 (8000x8000) -> ~2.0 - 3.0 GB fresh (~4.5 GB max over time)
+#   survival_nether  radius 1000 (2000x2000) -> ~0.4 - 0.8 GB fresh
+#   survival_the_end radius 2000 (4000x4000) -> ~0.4 - 0.7 GB fresh
+#   Total worlds stay well inside the 15 GB disk limit.
+#
+# If you want a faster start on 1.25 vCPU, pre-generate radius 2500 first (about 1 GB)
+# and widen to 4000 later overnight.
+#
+# Useful controls:
+#   chunky pause      (pause before players join)
+#   chunky continue   (resume when server is empty)
+#   chunky progress   (check % and ETA)
+#   chunky cancel     (stop current task)
+
+# 1. Survival overworld (match the 8000x8000 world border)
+chunky world survival
+chunky shape square
+chunky center 0 0
+chunky radius 4000
+chunky start
+
+# 2. After survival finishes, pre-generate Nether (match the 2000x2000 world border)
+chunky world survival_nether
+chunky shape square
+chunky center 0 0
+chunky radius 1000
+chunky start
+
+# 3. After Nether finishes, pre-generate The End (match the 4000x4000 world border)
+chunky world survival_the_end
+chunky shape square
+chunky center 0 0
+chunky radius 2000
+chunky start

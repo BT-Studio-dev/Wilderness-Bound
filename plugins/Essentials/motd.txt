@@ -1,0 +1,11 @@
+&8&m----------------------------------------
+&2&l  Wilderness-Bound &8— &7Java & Bedrock
+&7  Welcome back, &f{PLAYER}&7!
+&7
+&a  /lobby    &8- &7Return to the Lobby hub
+&a  /survival &8- &7Play Survival (&f/kit starter&7, &f/tpr&7)
+&a  /pvp      &8- &7Enter the PvP Arena (&f/kit pvp&7)
+&a  /skin     &8- &7Change your skin (&f/skin <name>&7 or &f/skins&7)
+&7  Use a &6Golden Shovel &7to claim land in Survival.
+&7  Type &f/rules &7before playing.
+&8&m----------------------------------------

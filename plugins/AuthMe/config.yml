@@ -1,0 +1,91 @@
+# AuthMeReloaded configuration — Wilderness-Bound (Paper 26.3, offline-mode + Bedrock)
+# Unlisted keys inherit AuthMe 6.0.x defaults automatically.
+# NEVER commit plugins/AuthMe/authme.db (contains hashed player passwords).
+
+DataSource:
+  backend: SQLITE
+  caching: true
+
+settings:
+  serverName: 'Wilderness-Bound'
+  messagesLanguage: en
+  perPlayerLocale: true
+  useAsyncTasks: true
+  enablePremium: false
+  preventOtherCase: true
+  applyBlindEffect: true
+  useWelcomeMessage: false
+  broadcastWelcomeMessage: false
+  delayJoinMessage: true
+  removeUnloggedLeaveMessage: true
+  sessions:
+    # Skip re-typing /login when reconnecting from the same IP within 15 minutes.
+    enabled: true
+    timeout: 15
+  registration:
+    enabled: true
+    force: true
+    type: PASSWORD
+    secondArg: CONFIRMATION
+    forceKickAfterRegister: false
+    forceLoginAfterRegister: false
+    messageInterval: 5
+    dialog:
+      # Use classic /register & /login chat commands for consistent Java + Bedrock reliability.
+      preJoin:
+        enable: false
+      postJoin:
+        enable: false
+  restrictions:
+    allowChat: false
+    hideChat: true
+    allowCommands:
+      - '/login'
+      - '/log'
+      - '/l'
+      - '/register'
+      - '/reg'
+      - '/captcha'
+      - '/2fa'
+      - '/totp'
+    maxRegPerIp: 3
+    maxLoginPerIp: 3
+    minNicknameLength: 3
+    maxNicknameLength: 16
+    # Includes "." so Floodgate Bedrock usernames (e.g. .Steve) are accepted.
+    allowedNicknameCharacters: '[a-zA-Z0-9_.]*'
+    ForceSingleSession: true
+    kickOnWrongPassword: true
+    allowMovement: false
+    loginTimeout: 90
+    registerTimeout: 120
+    ProtectInventoryBeforeLogIn: true
+    DenyTabCompleteBeforeLogin: true
+    # Multiverse-Core owns join spawning (w:lobby); keep AuthMe aligned with Multiverse.
+    teleportUnAuthedToSpawn: true
+    ForceSpawnLocOnJoin:
+      enabled: false
+    SaveQuitLocation: false
+    spawnPriority: 'multiverse,default'
+  GameMode:
+    # Keep false so the lobby world remains in adventure mode.
+    ForceSurvivalMode: false
+  security:
+    minPasswordLength: 6
+    passwordMaxLength: 32
+    passwordHash: BCRYPT
+
+ExternalBoardOptions:
+  # Balanced cost for 125% CPU (1.25 vCPU).
+  bCryptLog2Round: 10
+
+Security:
+  tempban:
+    enableTempban: true
+    maxLoginTries: 10
+    tempbanLength: 30
+    minutesBeforeCounterReset: 60
+
+Hooks:
+  multiverse: true
+  useEssentialsMotd: true

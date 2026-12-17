@@ -1,0 +1,31 @@
+services:
+  minecraft:
+    build:
+      context: .
+      args:
+        WITH_OPTIONAL: 'false'
+    container_name: wilderness-bound
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    # Matches target server plan: 125% CPU (1.25 vCPU) & 4 GB RAM.
+    cpus: 1.25
+    mem_limit: 4g
+    environment:
+      # Set to "true" ONLY after agreeing to https://aka.ms/MinecraftEULA
+      EULA: 'false'
+      # Leaves ~1 GB headroom inside the 4 GB container for JVM/Geyser/OS overhead.
+      MIN_RAM: '3072M'
+      MAX_RAM: '3072M'
+      ALWAYS_PRETOUCH: 'false'
+      BEDROCK_PORT: '19132'
+    ports:
+      - '25565:25565/tcp'
+      # Bedrock NetherNet requires BOTH TCP (signaling) and UDP (game traffic) on a separate port.
+      - '19132:19132/tcp'
+      - '19132:19132/udp'
+    volumes:
+      - minecraft-data:/data
+
+volumes:
+  minecraft-data:
