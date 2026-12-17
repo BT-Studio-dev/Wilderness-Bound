@@ -4,33 +4,34 @@
 plugins/*.jar
 plugins/update/
 
-# Paper runtime caches & libraries
-cache/
-libraries/
-versions/
-bundler/
+# Paper runtime caches & libraries (anchored to repo root)
+/cache/
+/libraries/
+/versions/
+/bundler/
 
 # Logs, crash reports & profiler output
-logs/
-crash-reports/
-debug/
+/logs/
+/crash-reports/
+/debug/
 *.log
 *.log.gz
 
 # Backups & archives
-backups/
+/backups/
 *.tar.gz
 *.zip
 
-# World data (Paper 26.1+ stores all dimensions inside <level-name>/dimensions/)
-survival/
-survival_nether/
-survival_the_end/
-world/
-world_nether/
-world_the_end/
-lobby/
-pvp/
+# World data (anchored to repo root so plugins/WorldGuard/worlds/{lobby,pvp,survival}/ stay tracked!)
+# Note: Paper 26.1+ stores all dimensions inside /survival/dimensions/
+/survival/
+/survival_nether/
+/survival_the_end/
+/world/
+/world_nether/
+/world_the_end/
+/lobby/
+/pvp/
 
 # Generated player/operator/ban/cache state
 banned-ips.json
@@ -90,7 +91,11 @@ plugins/Multiverse-Inventories/players/
 plugins/Multiverse-Inventories/worlds/
 plugins/Multiverse-Inventories/groups/
 plugins/Multiverse-Portals/portals.yml
-plugins/WorldEdit/schematics/
+plugins/WorldEdit/schematics/*
+!plugins/WorldEdit/schematics/.gitkeep
+*.schem
+*.schematic
+*.litematic
 plugins/WorldEdit/craftscripts/
 plugins/WorldGuard/worlds/*/blacklist.txt
 plugins/WorldGuard/worlds/*/config.yml

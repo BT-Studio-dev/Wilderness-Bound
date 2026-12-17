@@ -86,7 +86,7 @@ Once the console prints `Done (...)! For help, type "help"`:
 1. Paste the non-comment lines from **`scripts/world-setup-commands.txt`** into the server console (or enable RCON temporarily and run `RCON_PASSWORD=... ./scripts/apply-world-setup.sh`).
    This creates and configures:
    - **`lobby`** — `VoidGen` void world with a starter 9×9 stone-brick platform at `(0, 64, 0)`, adventure mode, peaceful, locked noon/clear weather, no mobs/PvP/hunger/damage, `500×500` border, set as first-join & login destination.
-   - **`pvp`** — Superflat arena world (`Y = -60`), survival mode, locked noon/clear weather, no mobs/explosions/fire, `600×600` border, instant respawn, and a protected `spawn` safezone (`-6,-64,-6` to `6,320,6`).
+   - **`pvp`** — `VoidGen` void world with a starter 9×9 stone-brick platform at `(0, 64, 0)` (ready for your custom PvP Arena `.schem`), survival mode, locked noon/clear weather, `random_tick_speed 0`, no mobs/explosions/fire, `600×600` border, instant respawn, and a protected `spawn` safezone (`-6,-64,-6` to `6,320,6`).
    - **`survival`** (+ Nether & End) — Normal survival with `50%` player sleep, `8000×8000` overworld border, `2000×2000` Nether border, `4000×4000` End border.
 2. **Optional — Pre-generate chunks** (strongly recommended on 125% CPU while the server is empty):
    - Follow **`scripts/pregen-commands.txt`** (one world at a time).
@@ -103,6 +103,15 @@ Once the console prints `Done (...)! For help, type "help"`:
      ```
 4. **Optional — Build Lobby portals**:
    - With `Multiverse-Portals`, select a portal frame with `//wand` and run `/mvp create to_survival w:survival` (and `/mvp create to_pvp w:pvp`).
+5. **Custom Lobby & PvP Maps** *(pre-tuned for InsaneCraft Lobby/Hub #20 by iTzMyGreeN [CC BY-NC-ND 4.0] and PG21's 300×300 PvP Arena)*:
+   - Third-party maps are not committed to Git. Download them directly from their creators, then either upload `.schem` files to `plugins/WorldEdit/schematics/` as `lobby.schem` and `pvp.schem`, **or** bundle them with your GitHub Actions zip locally into one zip using:
+     ```bash
+     # Linux / macOS:
+     ./scripts/pack-maps.sh --bundle wilderness-bound-paper-26.3.zip --lobby lobby.zip --pvp pvp.schem
+     # Windows PowerShell:
+     powershell -ExecutionPolicy Bypass -File scripts\pack-maps.ps1 -Bundle wilderness-bound-paper-26.3.zip -Lobby lobby.zip -Pvp pvp.schem
+     ```
+   - Then follow **`scripts/paste-maps-commands.txt`** in-game (add `--world-mode` / `-WorldMode` if you prefer extracting a world folder directly into `survival/dimensions/minecraft/{lobby,pvp}/`).
 
 ---
 

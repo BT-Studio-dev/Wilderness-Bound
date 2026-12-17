@@ -216,8 +216,8 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 
 | World | Type | Border | Size on Disk (est.) | Rules |
 | --- | --- | --- | --- | --- |
-| **`lobby`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 500 × 500 | ~10–50 MB | Adventure, peaceful, no PvP/damage/hunger/mobs, locked noon/clear, build locked, everyone spawns here on join |
-| **`pvp`** | Superflat (`Y = -60`) | 600 × 600 | ~20–80 MB | Survival, PvP **always ON**, safe `spawn` box `(-6,-64,-6)` to `(6,320,6)`, instant respawn, no mobs/explosions/building |
+| **`lobby`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 500 × 500 | ~10–50 MB | Adventure, peaceful, no PvP/damage/hunger/mobs, locked noon/clear, `random_tick_speed 0`, build locked, everyone spawns here on join |
+| **`pvp`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 600 × 600 | ~10–50 MB | Survival, PvP **always ON**, safe `spawn` box `(-6,-64,-6)` to `(6,320,6)`, instant respawn, `random_tick_speed 0`, no mobs/explosions/building/leaf-decay |
 | **`survival`** | Normal (+ Nether `2000×2000`, End `4000×4000`) | 8000 × 8000 | ~2.8–6.0 GB total | Survival, normal difficulty, 50% sleep, land claims enabled, `/pvptoggle` & 10m newbie protection |
 
 ---
@@ -283,7 +283,7 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 | `plugins/Multiverse-Core/config.yml` | World defaults & join routing |
 | `plugins/Multiverse-Inventories/groups.yml` | Shared vs isolated inventories |
 | `plugins/TAB/config.yml` & `groups.yml` | Tab header/footer, rank order, PvP health |
-| `scripts/` | `install.sh`, `install.ps1`, `world-setup-commands.txt`, `pregen-commands.txt`, `backup.sh` |
+| `scripts/` | `install.sh`, `install.ps1`, `world-setup-commands.txt`, `paste-maps-commands.txt`, `pack-maps.sh`, `pack-maps.ps1`, `pregen-commands.txt`, `backup.sh` |
 
 ---
 

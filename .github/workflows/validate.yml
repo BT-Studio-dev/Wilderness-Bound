@@ -86,3 +86,15 @@ jobs:
                               sys.exit(f"Error: {path} uses a list for context.world (AND semantics in LuckPerms); split into separate nodes.")
           print("[ok] LuckPerms groups")
           PY
+
+      - name: Check WorldGuard regions and required schematics directory exist
+        run: |
+          for w in lobby pvp survival; do
+            test -f "plugins/WorldGuard/worlds/${w}/regions.yml"
+          done
+          test -f "plugins/WorldEdit/schematics/.gitkeep"
+          if grep -Eq '^(lobby|pvp|survival|world)/$' .gitignore; then
+            echo "Error: un-anchored world directory in .gitignore hides plugins/WorldGuard/worlds/*." >&2
+            exit 1
+          fi
+          echo "[ok] WorldGuard regions & .gitignore"

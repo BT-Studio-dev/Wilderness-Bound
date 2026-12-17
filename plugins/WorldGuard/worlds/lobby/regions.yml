@@ -1,0 +1,44 @@
+# WorldGuard regions file — lobby world (Wilderness-Bound)
+# Protects the entire lobby against griefing, PvP, damage, hunger, and mob spawning.
+
+regions:
+    __global__:
+        type: global
+        priority: 0
+        flags:
+            block-trampling: deny
+            build: deny
+            chest-access: deny
+            chorus-fruit-teleport: deny
+            creeper-explosion: deny
+            crop-growth: deny
+            damage-animals: deny
+            enderpearl: deny
+            entity-item-frame-destroy: deny
+            entity-painting-destroy: deny
+            fall-damage: deny
+            fire-spread: deny
+            grass-growth: deny
+            ice-form: deny
+            ice-melt: deny
+            interact: allow
+            invincible: allow
+            item-drop: deny
+            item-pickup: deny
+            lava-fire: deny
+            leaf-decay: deny
+            lighter: deny
+            mob-damage: deny
+            mob-spawning: deny
+            mycelium-spread: deny
+            natural-health-regen: allow
+            natural-hunger-drain: deny
+            other-explosion: deny
+            passthrough: deny
+            pvp: deny
+            snow-fall: deny
+            tnt: deny
+            use: allow
+            vine-growth: deny
+        owners: {}
+        members: {}

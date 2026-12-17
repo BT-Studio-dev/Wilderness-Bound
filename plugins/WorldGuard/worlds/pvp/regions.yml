@@ -1,0 +1,52 @@
+# WorldGuard regions file — pvp world (Wilderness-Bound)
+# - __global__ prevents breaking/placing the arena and protects arena foliage/decorations,
+#   while forcing pvp: allow (so PvPManager keeps PvP enabled here even if a player
+#   toggled /pvptoggle off in Survival).
+# - `spawn` is a safe platform around (0, 0). Redefine it after pasting your PvP Arena:
+#   select corners with //wand, run //expand vert (skip if players fight below), then /rg redefine spawn.
+
+regions:
+    __global__:
+        type: global
+        priority: 0
+        flags:
+            block-trampling: deny
+            build: deny
+            creeper-explosion: deny
+            crop-growth: deny
+            enderpearl: allow
+            fall-damage: allow
+            fire-spread: deny
+            grass-growth: deny
+            ice-form: deny
+            ice-melt: deny
+            interact: allow
+            item-drop: allow
+            item-pickup: allow
+            lava-fire: deny
+            leaf-decay: deny
+            lighter: deny
+            mob-damage: deny
+            mob-spawning: deny
+            natural-health-regen: allow
+            natural-hunger-drain: allow
+            other-explosion: deny
+            passthrough: deny
+            pvp: allow
+            snow-fall: deny
+            tnt: deny
+            use: allow
+            vine-growth: deny
+        owners: {}
+        members: {}
+    spawn:
+        min: {x: -6, y: -64, z: -6}
+        max: {x: 6, y: 320, z: 6}
+        type: cuboid
+        priority: 10
+        flags:
+            invincible: allow
+            item-drop: deny
+            pvp: deny
+        owners: {}
+        members: {}
