@@ -1,0 +1,34 @@
+name: builder
+permissions:
+- weight.40
+- commandwhitelist.group.builder
+# Creative & WorldEdit restricted strictly to `lobby` (never survival or pvp)
+- essentials.fly:
+    context:
+      world: lobby
+- essentials.gamemode:
+    context:
+      world: lobby
+- essentials.gamemode.creative:
+    context:
+      world: lobby
+- essentials.gamemode.survival:
+    context:
+      world: lobby
+- essentials.gamemode.adventure:
+    context:
+      world: lobby
+- worldedit.*:
+    context:
+      world: lobby
+- worldguard.region.bypass.lobby:
+    context:
+      world: lobby
+- mv.bypass.gamemode:
+    context:
+      world: lobby
+parents:
+- mvp
+prefixes:
+- '&2[Builder] &f':
+    priority: 40

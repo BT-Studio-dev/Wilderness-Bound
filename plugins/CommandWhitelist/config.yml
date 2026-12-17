@@ -1,0 +1,186 @@
+# CommandWhitelist configuration — Wilderness-Bound
+# Strictly hides and blocks all commands & tab-completion except those listed for each role.
+# - `default` applies to everyone (Members).
+# - Other groups require `commandwhitelist.group.<name>` (granted automatically in LuckPerms).
+# - `admin` and `owner` hold `*` (includes `commandwhitelist.bypass`) and see all commands.
+# Messages use MiniMessage formatting.
+
+messages:
+  prefix: '<dark_gray>[<dark_green>WB<dark_gray>] '
+  command_denied: '<red>Unknown command. Try <white>/lobby<red>, <white>/survival<red>, <white>/pvp<red>, or <white>/help<red>.'
+  subcommand_denied: '<red>You cannot use this subcommand.'
+  no_permission: '<red>You do not have permission to do this.'
+  no_such_subcommand: '<red>No subcommand by that name.'
+  config_reloaded: '<yellow>CommandWhitelist reloaded.'
+
+message_type: CHAT
+command_denied_sound:
+  enabled: false
+
+groups:
+  default:
+    commands:
+      # AuthMe (login / register)
+      - login
+      - l
+      - log
+      - register
+      - reg
+      - logout
+      - changepassword
+      - changepass
+      - cp
+      # World switching (commands.yml aliases — /mv itself stays hidden)
+      - lobby
+      - hub
+      - survival
+      - smp
+      - pvp
+      - arena
+      - spawn
+      # Info & utility
+      - help
+      - motd
+      - rules
+      - list
+      - ping
+      - playtime
+      - afk
+      - helpop
+      # Messaging
+      - msg
+      - m
+      - tell
+      - w
+      - whisper
+      - r
+      - reply
+      - ignore
+      # Money, kits & warps
+      - bal
+      - balance
+      - money
+      - pay
+      - kit
+      - kits
+      - warp
+      - warps
+      # Survival teleport & homes
+      - sethome
+      - delhome
+      - home
+      - homes
+      - tpa
+      - tpaccept
+      - tpyes
+      - tpdeny
+      - tpno
+      - tpcancel
+      - back
+      - tpr
+      - rtp
+      # PvPManager (PvP toggle & grace period)
+      - pvptoggle
+      - togglepvp
+      - pvpstatus
+      - pvptag
+      - newbie
+      - grace
+      # GriefPrevention (land claims)
+      - claim
+      - claimslist
+      - claimlist
+      - abandonclaim
+      - abandonallclaims
+      - trust
+      - untrust
+      - accesstrust
+      - containertrust
+      - permissiontrust
+      - trustlist
+      - trapped
+      - unstuck
+      - subdivideclaims
+      - basicclaims
+      - extendclaim
+      # SkinsRestorer
+      - skin
+      - skins
+    subcommands: []
+  vip:
+    commands:
+      - workbench
+      - craft
+      - wb
+      - hat
+      - nick
+    subcommands: []
+  mvp:
+    commands:
+      - enderchest
+      - ec
+      - echest
+      - disposal
+      - trash
+    subcommands: []
+  builder:
+    commands:
+      - fly
+      - gm
+      - gmc
+      - gms
+      - gamemode
+      - /wand
+      - /pos1
+      - /pos2
+      - /set
+      - /replace
+      - /copy
+      - /paste
+      - /undo
+      - /redo
+      - /stack
+      - /move
+      - /rotate
+      - /flip
+      - /walls
+      - /faces
+      - /outline
+      - /hollow
+      - /smooth
+      - /brush
+      - /expand
+      - /contract
+      - /sel
+      - /schem
+      - up
+      - thru
+    subcommands: []
+  helper:
+    commands:
+      - mute
+      - unmute
+      - kick
+      - seen
+      - tp
+      - grim
+      - grimac
+      - socialspy
+      - checkban
+    subcommands: []
+  mod:
+    commands:
+      - tempban
+      - ban
+      - unban
+      - pardon
+      - tphere
+      - vanish
+      - v
+      - invsee
+      - fly
+      - deleteclaim
+      - ignoreclaims
+      - arcm
+      - antiredstoneclock
+    subcommands: []

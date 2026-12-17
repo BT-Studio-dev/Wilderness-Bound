@@ -1,0 +1,130 @@
+# TAB configuration — Wilderness-Bound (TAB 6.x, Paper 26.3 + Bedrock)
+# Tuned for low CPU overhead (125% vCPU): no animated loops, 1-2s refresh intervals.
+
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+        - ''
+        - '&2&lWILDERNESS-BOUND'
+        - '&7Survival &8| &cPvP &8| &bLobby'
+        - ''
+      footer:
+        - ''
+        - '&7Online: &a%online% &8| &7World: %world% &8| &7Ping: &e%ping%ms'
+        - '&8/lobby  •  /survival  •  /pvp'
+        - ''
+
+tablist-name-formatting:
+  enabled: true
+  disable-condition: 'false'
+
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  invisible-nametags: false
+  sorting-types:
+    - 'GROUPS:owner,admin,mod,helper,builder,mvp,vip,default'
+    - 'PLACEHOLDER_A_TO_Z:%player%'
+  case-sensitive-sorting: false
+  can-see-friendly-invisibles: false
+  disable-condition: 'false'
+
+playerlist-objective:
+  enabled: true
+  value: '%ping%'
+  fancy-value: '&7%ping%ms'
+  title: 'Ping'
+  render-type: INTEGER
+  disable-condition: 'false'
+
+belowname-objective:
+  enabled: true
+  value: '%health%'
+  fancy-value: '&c%health% ❤'
+  fancy-value-default: '20'
+  title: '&c❤'
+  disable-condition: '%world%!=pvp'
+  view-distance: 24
+
+prevent-spectator-effect:
+  enabled: false
+
+bossbar:
+  enabled: false
+
+scoreboard:
+  enabled: false
+
+layout:
+  enabled: false
+
+ping-spoof:
+  enabled: false
+  value: 0
+
+global-playerlist:
+  enabled: false
+
+placeholders:
+  date-format: 'yyyy-MM-dd'
+  time-format: '[HH:mm]'
+  time-offset: 0
+  register-tab-expansion: false
+  locale: en-US
+
+placeholder-output-replacements:
+  '%world%':
+    lobby: '&bLobby'
+    survival: '&aSurvival'
+    survival_nether: '&cNether'
+    survival_the_end: '&5End'
+    pvp: '&4PvP'
+
+conditions: {}
+
+placeholder-refresh-intervals:
+  default-refresh-interval: 1500
+  '%player_ping%': 3000
+  '%player_health%': 250
+  '%health%': 250
+
+assign-groups-by-permissions: false
+primary-group-finding-list:
+  - owner
+  - admin
+  - mod
+  - helper
+  - builder
+  - mvp
+  - vip
+  - default
+
+permission-refresh-interval: 3000
+debug: false
+
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: ''
+  useSSL: true
+
+proxy-support:
+  enabled: false
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+config-version: 8
+
+per-world-playerlist:
+  enabled: false
+
+compensate-for-packetevents-bug: false
+use-bukkit-permissions-manager: false
+use-online-uuid-in-tablist: true

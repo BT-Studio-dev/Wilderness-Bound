@@ -1,0 +1,22 @@
+name: vip
+permissions:
+- weight.20
+- commandwhitelist.group.vip
+# Extra Survival quality-of-life (PvP arena remains strictly fair — no paid PvP kit)
+- essentials.sethome.multiple.vip:
+    context:
+      world: survival
+- essentials.kits.vip:
+    context:
+      world: survival
+- essentials.workbench:
+    context:
+      world: survival
+- essentials.hat
+- essentials.nick
+- essentials.joinfullserver
+parents:
+- default
+prefixes:
+- '&6[VIP] &f':
+    priority: 20

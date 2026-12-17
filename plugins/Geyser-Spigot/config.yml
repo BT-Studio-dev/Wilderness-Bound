@@ -1,0 +1,75 @@
+# Geyser-Spigot configuration — Wilderness-Bound (Paper 26.3 + Bedrock Crossplay)
+# Config schema version 12 (Geyser 2.12.2+). Unlisted keys inherit Geyser defaults.
+#
+# IMPORTANT (Bedrock 26.60+ / NetherNet):
+# - Bedrock clients now connect over NetherNet (RakNet-only mode was removed).
+# - Open the Bedrock port below (default 19132) for BOTH TCP (signaling) and UDP (game traffic).
+# - Because signaling uses TCP, this port MUST be different from your Java server-port (25565).
+# - On Pterodactyl/hosting panels, create an extra port allocation under Network, set `port`
+#   below to that allocation, and keep `clone-remote-port: false`.
+
+bedrock:
+  address: 0.0.0.0
+  port: 19132
+  transport: nethernet
+  clone-remote-port: false
+  signaling:
+    mode: builtin
+    # Leave empty to auto-detect via STUN, or set your public IP/domain if behind NAT.
+    advertise-addresses: []
+    stun-discovery: true
+
+java:
+  # Floodgate lets Bedrock players join with their Xbox account without owning Java Edition.
+  auth-type: floodgate
+
+motd:
+  primary-motd: Wilderness-Bound
+  secondary-motd: Survival | PvP | Lobby
+  passthrough-motd: true
+  max-players: 20
+  passthrough-player-counts: true
+  integrated-ping-passthrough: true
+  ping-passthrough-interval: 5
+
+gameplay:
+  server-name: Wilderness-Bound
+  cooldown-type: crosshair
+  command-suggestions: true
+  show-coordinates: true
+  # Disabled so Bedrock and Java players have fair bridging mechanics in PvP and Survival.
+  disable-bedrock-scaffolding: true
+  nether-roof-workaround: false
+  emotes-enabled: true
+  block-legacy-codes: true
+  unusable-space-block: minecraft:barrier
+  enable-custom-content: true
+  force-resource-packs: true
+  enable-integrated-pack: true
+  forward-player-ping: false
+  xbox-achievements-enabled: false
+  max-visible-custom-skulls: 64
+  custom-skull-render-distance: 24
+
+default-locale: system
+log-player-ip-addresses: true
+pending-authentication-timeout: 120
+notify-on-new-bedrock-update: true
+
+advanced:
+  # Keep 0 to avoid filling the 15 GB disk with cached player skins.
+  cache-images: 0
+  scoreboard-packet-threshold: 20
+  add-team-suggestions: false
+  floodgate-key-file: key.pem
+  bedrock:
+    # Low compression reduces CPU & packet latency for Bedrock players on 125% vCPU.
+    compression-level: 2
+    mtu: 1400
+    validate-bedrock-login: true
+    nethernet-debug: false
+  java:
+    use-haproxy-protocol: false
+
+debug-mode: false
+config-version: 12

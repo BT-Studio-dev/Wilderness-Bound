@@ -1,0 +1,44 @@
+# Multiverse-Core 5 configuration — Wilderness-Bound
+# Unlisted keys inherit Multiverse-Core 5 defaults automatically.
+# Note: first-spawn-override and join-destination are activated by
+# scripts/world-setup-commands.txt right after the `lobby` world is created.
+
+world:
+  auto-import-default-worlds: true
+  auto-import-3rd-party-worlds: false
+  enforce-access: true
+  enforce-gamemode: true
+  enforce-flight: true
+  gamemode-and-flight-enforce-delay: 2
+  auto-purge-entities: false
+  world-name-format:
+    nether: '%overworld%_nether'
+    end: '%overworld%_the_end'
+teleport:
+  # Require per-world teleport nodes (multiverse.teleport.self.w.<world>) so players
+  # cannot skip straight to survival_nether or survival_the_end via /mv tp.
+  use-finer-teleport-permissions: true
+  concurrent-teleport-limit: 10
+  teleport-intercept: true
+  safe-location-horizontal-search-radius: 3
+  safe-location-vertical-search-radius: 3
+spawn:
+  first-spawn-override: false
+  first-spawn-location: ''
+  enable-join-destination: false
+  join-destination: ''
+  default-respawn-in-overworld: true
+  default-respawn-within-same-world: true
+  enforce-respawn-at-world-spawn: true
+  apply-respawn-radius: false
+portal:
+  use-custom-portal-search: false
+  custom-portal-search-radius: 16
+messaging:
+  # EssentialsXChat handles chat formatting (with world aliases & LuckPerms prefixes).
+  enable-chat-prefix: false
+  register-papi-hook: true
+  warn-invalid-papi-format: false
+command:
+  show-legacy-aliases: false
+version: 5.3

@@ -1,0 +1,51 @@
+# GriefPrevention configuration — Wilderness-Bound
+# Land claims are enabled ONLY in `survival` (disabled in lobby, pvp, nether, and end).
+# Combat-log punishment is disabled here because PvPManager handles it (avoids double-punishing).
+# Unlisted keys inherit GriefPrevention 16.18.x defaults automatically.
+
+GriefPrevention:
+  Claims:
+    Mode:
+      survival: Survival
+      survival_nether: Disabled
+      survival_the_end: Disabled
+      lobby: Disabled
+      pvp: Disabled
+    PreventTheft: true
+    ProtectCreatures: true
+    InitialBlocks: 400
+    Claim Blocks Accrued Per Hour:
+      Default: 120
+    Max Accrued Claim Blocks:
+      Default: 40000
+    AbandonReturnRatio: 1.0
+    AutomaticNewPlayerClaimsRadius: 4
+    AutomaticNewPlayerClaimsRadiusMinimum: 0
+    MinimumWidth: 5
+    MinimumArea: 100
+    Expiration:
+      ChestClaimDays: 7
+      AllClaims:
+        DaysInactive: 60
+        ExceptWhenOwnerHasTotalClaimBlocks: 10000
+        ExceptWhenOwnerHasBonusClaimBlocks: 5000
+  PvP:
+    RulesEnabledInWorld:
+      survival: true
+      survival_nether: false
+      survival_the_end: false
+      lobby: false
+      pvp: false
+    ProtectFreshSpawns: false
+    PunishLogout: false
+    ProtectPlayersInLandClaims:
+      PlayerOwnedClaims: true
+      AdministrativeClaims: true
+      AdministrativeSubdivisions: true
+    AllowLavaDumpingNearOtherPlayers:
+      PvPWorlds: true
+      NonPvPWorlds: false
+    AllowFlintAndSteelNearOtherPlayers:
+      PvPWorlds: true
+      NonPvPWorlds: false
+    ProtectPetsOutsideLandClaims: false

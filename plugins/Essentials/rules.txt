@@ -1,0 +1,7 @@
+&2&lWilderness-Bound Rules
+&71. Be respectful — no harassment, hate speech, or spam.
+&72. No hacked clients, x-ray, or unfair exploits.
+&73. No griefing or stealing from other players' builds in Survival.
+&74. No combat logging — logging out while tagged kills you automatically.
+&75. No lag machines or massive chunk-loading contraptions.
+&76. PvP is always ON in &c/pvp&7; use &f/pvptoggle &7in Survival if needed.

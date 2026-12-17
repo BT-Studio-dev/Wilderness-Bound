@@ -1,0 +1,22 @@
+name: helper
+permissions:
+- weight.45
+- commandwhitelist.group.helper
+- essentials.sethome.multiple.mvp:
+    context:
+      world: survival
+- essentials.mute
+- essentials.kick
+- essentials.helpop.receive
+- essentials.seen
+- essentials.tp
+- essentials.socialspy
+- essentials.checkban
+- grim.alerts
+- grim.alerts.enable-on-join
+- grim.profile
+parents:
+- vip
+prefixes:
+- '&e[Helper] &f':
+    priority: 45

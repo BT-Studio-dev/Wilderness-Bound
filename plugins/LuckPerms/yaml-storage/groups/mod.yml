@@ -1,0 +1,30 @@
+name: mod
+permissions:
+- weight.60
+- commandwhitelist.group.mod
+- essentials.sethome.multiple.staff:
+    context:
+      world: survival
+- essentials.tempban
+- essentials.ban
+- essentials.unban
+- essentials.tphere
+- essentials.vanish
+- essentials.invsee
+- essentials.fly:
+    context:
+      world: lobby
+- griefprevention.deleteclaims
+- griefprevention.ignoreclaims
+- griefprevention.claimslistother
+- pvpmanager.command.newbie
+- grim.brand
+- grim.brand.enable-on-join
+- antiredstoneclockremastered.notify.admin
+- antiredstoneclockremastered.notify.disable.donation
+- tab.staff
+parents:
+- helper
+prefixes:
+- '&9[Mod] &f':
+    priority: 60

@@ -1,0 +1,19 @@
+name: mvp
+permissions:
+- weight.30
+- commandwhitelist.group.mvp
+# Extra Survival quality-of-life (PvP arena remains strictly fair)
+- essentials.sethome.multiple.mvp:
+    context:
+      world: survival
+- essentials.enderchest:
+    context:
+      world: survival
+- essentials.disposal:
+    context:
+      world: survival
+parents:
+- vip
+prefixes:
+- '&b[MVP] &f':
+    priority: 30

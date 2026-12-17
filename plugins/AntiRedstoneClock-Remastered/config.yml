@@ -1,0 +1,55 @@
+# AntiRedstoneClock-Remastered configuration — Wilderness-Bound
+# Automatically detects and breaks rapid redstone/observer/piston/comparator/hopper clocks
+# that cause tick lag (high MSPT) on 125% CPU. Active in survival, nether, and end.
+
+translations:
+  - 'en-US'
+
+check:
+  mode: 'dynamic'
+  redstoneAndRepeater: true
+  observer: true
+  piston: true
+  comparator: true
+  sculk: true
+  hopper: true
+  ignoredWorlds:
+    - lobby
+    - pvp
+  ignoredRegions: []
+
+clock:
+  endDelay: 300
+  maxCount: 150
+  autoBreak: true
+  notifyAdmins: true
+  notifyConsole: true
+  drop: true
+
+debug:
+  enabled: false
+  keepFiles: 3
+
+tps:
+  interval: 2
+  max: 20
+  min: 15
+
+notification:
+  # Discord disabled by default so no webhook errors are logged; add 'discord' after setting a real URL.
+  enabled:
+    - console
+    - admins
+    - sign
+  sign:
+    material: OAK_SIGN
+    front:
+      - "<red>Redstone Clocks"
+      - "<red>Are Not"
+      - "<red>Allowed"
+      - "<gray>(Anti-Lag)"
+    back:
+      - "<red>Redstone Clocks"
+      - "<red>Are Not"
+      - "<red>Allowed"
+      - "<gray>(Anti-Lag)"
