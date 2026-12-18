@@ -118,6 +118,52 @@ permissions:
 # GriefPrevention (active only in survival; /claimslist for own claims requires no permission node)
 - griefprevention.createclaims
 - griefprevention.trapped
+# QuickShop-Hikari (chest shops strictly in survival)
+- quickshop.player:
+    context:
+      world: survival
+# EconomyShopGUI (defaults to true everywhere; block in pvp & lobby to prevent
+# selling free /kit pvp gear for infinite money, buying gear mid-PvP, or losing items in lobby)
+- EconomyShopGUI.shop:
+    value: false
+    context:
+      world: pvp
+- EconomyShopGUI.sellall:
+    value: false
+    context:
+      world: pvp
+- EconomyShopGUI.sellallhand:
+    value: false
+    context:
+      world: pvp
+- EconomyShopGUI.sellallitem:
+    value: false
+    context:
+      world: pvp
+- EconomyShopGUI.sellgui:
+    value: false
+    context:
+      world: pvp
+- EconomyShopGUI.shop:
+    value: false
+    context:
+      world: lobby
+- EconomyShopGUI.sellall:
+    value: false
+    context:
+      world: lobby
+- EconomyShopGUI.sellallhand:
+    value: false
+    context:
+      world: lobby
+- EconomyShopGUI.sellallitem:
+    value: false
+    context:
+      world: lobby
+- EconomyShopGUI.sellgui:
+    value: false
+    context:
+      world: lobby
 # Defense-in-depth: hide/block plugin & version commands even if CommandWhitelist is paused
 - bukkit.command.plugins:
     value: false

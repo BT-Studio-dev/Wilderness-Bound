@@ -17,8 +17,9 @@ plugins/update/
 *.log
 *.log.gz
 
-# Backups & archives
+# Backups, staging & archives
 /backups/
+/dist/
 *.tar.gz
 *.zip
 
@@ -136,6 +137,15 @@ plugins/GrimAC/discord.yml
 plugins/GrimAC/grimac.db
 plugins/AntiRedstoneClock-Remastered/debug-logs/
 plugins/AntiRedstoneClock-Remastered/lang/
+# Optional add-on runtime state & secrets (DiscordSRV config holds your bot token!)
+plugins/DiscordSRV/
+plugins/CoreProtect/
+plugins/LibertyBans/
+plugins/QuickShop-Hikari/
+plugins/EconomyShopGUI/
+plugins/FancyNpcs/
+plugins/DecentHolograms/
+plugins/GSit/
 
 # OS & editor files
 .DS_Store

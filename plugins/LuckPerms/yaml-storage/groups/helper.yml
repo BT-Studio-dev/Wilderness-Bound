@@ -12,6 +12,23 @@ permissions:
 - essentials.tp
 - essentials.socialspy
 - essentials.seen.banreason
+# LibertyBans (prerequisite + mute/warn/kick/history for UUID targets)
+- libertybans.commands
+- libertybans.mute.do.target.uuid
+- libertybans.mute.undo.target.uuid
+- libertybans.mute.do.notify
+- libertybans.mute.undo.notify
+- libertybans.warn.do.target.uuid
+- libertybans.warn.undo.target.uuid
+- libertybans.warn.do.notify
+- libertybans.warn.undo.notify
+- libertybans.kick.do.target.uuid
+- libertybans.kick.do.notify
+- libertybans.list.history
+- libertybans.list.warns
+# CoreProtect (read-only inspection)
+- coreprotect.inspect
+- coreprotect.lookup
 - grim.alerts
 - grim.alerts.enable-on-join
 - grim.profile

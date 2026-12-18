@@ -1,6 +1,6 @@
 # Command aliases — Wilderness-Bound
 # /pvp teleports to the PvP arena world; use /pvptoggle to toggle PvP in Survival.
-# PvPManager blocks all of these aliases while a player is in combat.
+# PvPManager blocks all teleport/shop/sit commands while a player is in combat.
 
 command-block-overrides: []
 ignore-vanilla-permissions: false
@@ -21,3 +21,44 @@ aliases:
     - mv spawn
   rtp:
     - tpr
+  # Ensure /shop opens EconomyShopGUI instead of being hijacked by QuickShop-Hikari (use /qs for chest shops).
+  shop:
+    - economyshopgui:shop $1-
+  # Route punishment commands to LibertyBans so they do not conflict with EssentialsX.
+  # Remove this block if you ever uninstall LibertyBans (falls back to EssentialsX).
+  ban:
+    - libertybans ban $1-
+  tempban:
+    - libertybans ban $1-
+  unban:
+    - libertybans unban $1-
+  pardon:
+    - libertybans unban $1-
+  ipban:
+    - libertybans ipban $1-
+  unbanip:
+    - libertybans unbanip $1-
+  mute:
+    - libertybans mute $1-
+  unmute:
+    - libertybans unmute $1-
+  ipmute:
+    - libertybans ipmute $1-
+  unmuteip:
+    - libertybans unmuteip $1-
+  kick:
+    - libertybans kick $1-
+  warn:
+    - libertybans warn $1-
+  unwarn:
+    - libertybans unwarn $1-
+  warns:
+    - libertybans warns $1-
+  history:
+    - libertybans history $1-
+  alts:
+    - libertybans alts $1-
+  banlist:
+    - libertybans banlist $1-
+  mutelist:
+    - libertybans mutelist $1-

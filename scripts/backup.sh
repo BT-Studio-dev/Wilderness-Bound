@@ -6,6 +6,7 @@ set -euo pipefail
 # before running this script to ensure consistent world saves.
 #
 # On Paper 26.1+, ALL dimensions (survival, nether, end, lobby, pvp) live inside `survival/`.
+# Tip: If using CoreProtect, periodically run `co purge t:30d` to keep its database within 15 GB.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
@@ -49,6 +50,13 @@ tar -C "$ROOT_DIR" -czf "$archive" \
   --exclude='plugins/GrimAC/logs' \
   --exclude='plugins/GrimAC/grimac.db*' \
   --exclude='plugins/AntiRedstoneClock-Remastered/debug-logs' \
+  --exclude='plugins/CoreProtect/*.log' \
+  --exclude='plugins/QuickShop-Hikari/logs' \
+  --exclude='plugins/QuickShop-Hikari/cache' \
+  --exclude='plugins/EconomyShopGUI/logs' \
+  --exclude='plugins/DiscordSRV/debug*' \
+  --exclude='plugins/LibertyBans/logs' \
+  --exclude='plugins/FancyNpcs/logs' \
   --exclude='*/session.lock' \
   "${items[@]}"
 

@@ -121,5 +121,13 @@ jobs:
           cond = tab.get("belowname-objective", {}).get("disable-condition", "")
           if cond != f"%world%!={pvp_label}":
               sys.exit(f"TAB belowname disable-condition ({cond!r}) must match replaced %world% output ({pvp_label!r}).")
-          print("[ok] plugins.json, gamerules, and TAB condition")
+          for w in ("lobby", "pvp"):
+              wg = yaml.safe_load(pathlib.Path(f"plugins/WorldGuard/worlds/{w}/regions.yml").read_text(encoding="utf-8"))
+              blocked = wg["regions"]["__global__"]["flags"].get("blocked-cmds", [])
+              if any(not isinstance(c, str) or not c.startswith("/") or c != c.lower() for c in blocked):
+                  sys.exit(f"WorldGuard {w}/regions.yml blocked-cmds must be lowercase strings starting with '/'.")
+              for req in ("/shop", "/sellall", "/sellgui"):
+                  if req not in blocked:
+                      sys.exit(f"WorldGuard {w}/regions.yml must block {req} to protect isolated inventories / PvP.")
+          print("[ok] plugins.json, gamerules, TAB condition, and WorldGuard blocked-cmds")
           PY
