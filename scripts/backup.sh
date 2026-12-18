@@ -6,6 +6,7 @@ set -euo pipefail
 # before running this script to ensure consistent world saves.
 #
 # On Paper 26.1+, ALL dimensions (survival, nether, end, lobby, pvp) live inside `survival/`.
+# Tip: If using CoreProtect, periodically run `co purge t:30d` to keep its database within 15 GB.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
@@ -41,11 +42,24 @@ tar -C "$ROOT_DIR" -czf "$archive" \
   --exclude='plugins/update' \
   --exclude='plugins/spark' \
   --exclude='plugins/bStats' \
+  --exclude='plugins/FancyAnalytics' \
+  --exclude='plugins/faststats' \
   --exclude='plugins/Geyser-Spigot/cache' \
   --exclude='plugins/SkinsRestorer/cache' \
   --exclude='plugins/SkinsRestorer/skins' \
   --exclude='plugins/LuckPerms/libs' \
   --exclude='plugins/LuckPerms/yaml-storage/actions.log' \
+  --exclude='plugins/GrimAC/logs' \
+  --exclude='plugins/GrimAC/grimac.db*' \
+  --exclude='plugins/AntiRedstoneClock-Remastered/debug-logs' \
+  --exclude='plugins/CoreProtect/*.log' \
+  --exclude='plugins/QuickShop-Hikari/logs' \
+  --exclude='plugins/QuickShop-Hikari/cache' \
+  --exclude='plugins/QuickShop-Hikari/qs.log*' \
+  --exclude='plugins/EconomyShopGUI/logs' \
+  --exclude='plugins/DiscordSRV/debug*' \
+  --exclude='plugins/LibertyBans/logs' \
+  --exclude='plugins/FancyNpcs/logs' \
   --exclude='*/session.lock' \
   "${items[@]}"
 

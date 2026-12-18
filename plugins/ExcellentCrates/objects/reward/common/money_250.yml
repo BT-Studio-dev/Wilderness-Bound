@@ -1,0 +1,25 @@
+base:
+  weight: 30.0
+preview:
+  name: '<green>$250</green>'
+  lore:
+    - '<gray>Chance weight: <white>30%</white></gray>'
+  icon:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:gold_ingot"}'
+      data_version: 5023
+    amount: 1
+  use_item_data: false
+Rarity:
+  enabled: false
+  rarity_id: 'null'
+commands:
+  enabled: true
+  give_mode: NORMAL
+  iterations: 1
+  bundles:
+    b1:
+      commands:
+        - 'eco give %player_name% 250'
+      weight: 100.0

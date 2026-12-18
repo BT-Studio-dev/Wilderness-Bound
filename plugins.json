@@ -76,7 +76,7 @@
       "platform": "bukkit",
       "output": "LuckPerms-Bukkit.jar",
       "optional": false,
-      "description": "Permissions & rank groups (pre-configured with default, vip, mod, admin in YAML storage)."
+      "description": "Permissions & rank groups (pre-configured with 8 groups: default through owner, in YAML storage)."
     },
     {
       "name": "VaultUnlocked",
@@ -136,7 +136,7 @@
       "asset_regex": "^VoidGen-[0-9]+\\.[0-9]+.*\\.jar$",
       "output": "VoidGen.jar",
       "optional": false,
-      "description": "Ultra-lightweight void world generator for the lobby world (maintained 26.x fork)."
+      "description": "Ultra-lightweight void world generator for the lobby and pvp worlds (maintained 26.x fork)."
     },
     {
       "name": "WorldEdit",
@@ -261,8 +261,178 @@
       "repo": "ViaVersion/ViaBackwards",
       "asset_regex": "^ViaBackwards-[0-9]+\\.[0-9]+.*\\.jar$",
       "output": "ViaBackwards.jar",
-      "optional": true,
-      "description": "Optional: allows older Java clients (below 26.3) to join."
+      "optional": false,
+      "description": "Allows older Java clients (below 26.3) to join alongside ViaVersion."
+    },
+    {
+      "name": "EconomyShopGUI",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "economyshopgui",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "EconomyShopGUI.jar",
+      "optional": false,
+      "description": "Server /shop GUI with Bedrock form support (blocked in lobby & pvp via LuckPerms + WorldGuard)."
+    },
+    {
+      "name": "QuickShop-Hikari",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "quickshop-hikari",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "QuickShop-Hikari.jar",
+      "optional": false,
+      "description": "Player chest shops in Survival (/qs, /cshop; /shop routes to EconomyShopGUI)."
+    },
+    {
+      "name": "FancyNpcs",
+      "category": "ui",
+      "source": "modrinth",
+      "project": "fancynpcs",
+      "loaders": ["paper"],
+      "game_version": "26.3",
+      "output": "FancyNpcs.jar",
+      "optional": false,
+      "description": "Lightweight packet-based clickable NPCs for Lobby and PvP Arena."
+    },
+    {
+      "name": "DecentHolograms",
+      "category": "ui",
+      "source": "github-release",
+      "repo": "DecentSoftware-eu/DecentHolograms",
+      "asset_regex": "^DecentHolograms-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "DecentHolograms.jar",
+      "optional": false,
+      "description": "Lightweight floating hologram text signs for Lobby and PvP spawn."
+    },
+    {
+      "name": "CoreProtect",
+      "category": "protection",
+      "source": "modrinth",
+      "project": "coreprotect",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "CoreProtect.jar",
+      "optional": false,
+      "description": "Block/chest logging and grief rollback (/co i, /co rollback). Run /co purge t:30d periodically to stay within 15 GB."
+    },
+    {
+      "name": "DiscordSRV",
+      "category": "integration",
+      "source": "github-release",
+      "repo": "DiscordSRV/DiscordSRV",
+      "asset_regex": "^DiscordSRV-Build-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "DiscordSRV.jar",
+      "optional": false,
+      "description": "Bridges Minecraft chat and console with your Discord server (configure token in plugins/DiscordSRV/config.yml)."
+    },
+    {
+      "name": "GSit",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "gsit",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "GSit.jar",
+      "optional": false,
+      "description": "Adds /sit, /lay, /crawl, and stair seating (blocked in pvp via WorldGuard)."
+    },
+    {
+      "name": "LibertyBans",
+      "category": "moderation",
+      "source": "github-release",
+      "repo": "A248/LibertyBans",
+      "asset_regex": "^LibertyBans_Release-[0-9]+\\.[0-9]+.*\\.jar$",
+      "include_prerelease": true,
+      "output": "LibertyBans.jar",
+      "optional": false,
+      "description": "UUID/IP bans, mutes, warns, history, and alt detection with Floodgate support (1.2.0-M1+)."
+    },
+    {
+      "name": "PacketEvents",
+      "category": "library",
+      "source": "modrinth",
+      "project": "packetevents",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "PacketEvents.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Required by ExcellentCrates 7.4.0 backend (GrimAC relocates its own shaded copy, so no conflict); also enables QuickShop virtual display items."
+    },
+    {
+      "name": "NightCore",
+      "category": "library",
+      "source": "modrinth",
+      "project": "nightcore",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "nightcore.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Required library engine for ExcellentCrates."
+    },
+    {
+      "name": "ExcellentCrates",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "excellentcrates",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "ExcellentCrates.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Crates with in-game GUI editor (/crate editor) and virtual keys. Requires NightCore and standalone PacketEvents in v7.4.0."
+    },
+    {
+      "name": "DonutAuctionHouse",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "donut-auction",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "DonutAuctionHouse.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Player auction house (/ah) with Buy It Now, bids, shulker preview, and VaultUnlocked support (Survival only)."
+    },
+    {
+      "name": "ajLeaderboards",
+      "category": "cosmetics",
+      "source": "modrinth",
+      "project": "ajleaderboards",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "ajLeaderboards.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Lightweight top-player leaderboards for PlaceholderAPI and DecentHolograms."
+    },
+    {
+      "name": "AxTrade",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "axtrade",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "AxTrade.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Safe player-to-player trading (/trade or shift-right-click) with SQLite/H2 logs (Survival only)."
+    },
+    {
+      "name": "AxGraves",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "axgraves",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "AxGraves.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Lightweight death graves storing dropped items/XP in Survival (disabled in lobby & pvp)."
     },
     {
       "name": "ChunkyBorder",

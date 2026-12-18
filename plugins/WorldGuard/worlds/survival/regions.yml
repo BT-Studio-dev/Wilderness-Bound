@@ -1,0 +1,12 @@
+# WorldGuard regions file — survival world (Wilderness-Bound)
+# Intentionally leaves `pvp` unset so PvPManager's /pvptoggle and newbie protection work here.
+# Players protect their own bases with GriefPrevention (golden shovel).
+# After choosing your survival spawn, protect it with /rg define spawn (see README.md).
+
+regions:
+    __global__:
+        type: global
+        priority: 0
+        flags: {}
+        owners: {}
+        members: {}

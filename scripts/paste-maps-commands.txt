@@ -1,0 +1,52 @@
+# Wilderness-Bound — Custom Map Paste Commands (WorldEdit + Multiverse)
+# Configured for:
+#   - Lobby: InsaneCraft - Lobby/Hub Map #20 by iTzMyGreeN (350x350, CC BY-NC-ND 4.0)
+#   - PvP:   PvP Arena 300x300 by PG21 (300x300)
+# (Third-party maps are NOT stored in this repo — download them from their creators
+# and place them into plugins/WorldEdit/schematics/ as `lobby.schem` and `pvp.schem`,
+# or use scripts/pack-maps.sh / scripts/pack-maps.ps1 to bundle them into one zip.)
+#
+# BEFORE RUNNING (4 GB RAM / 125% CPU safety):
+#   1. Make sure the server is EMPTY (only you online as Owner).
+#   2. Temporarily set `max-tick-time=-1` in `server.properties` and restart,
+#      so Paper does not watchdog-kill the server while pasting a 350x350 schematic.
+#   3. Make sure you already ran `scripts/world-setup-commands.txt`
+#      (which already sets `random_tick_speed 0` in both `lobby` and `pvp`).
+#   4. Paste ONE map at a time and wait 30-90 seconds until WorldEdit finishes.
+#      Do NOT run //paste twice if you get disconnected — watch the console first.
+
+# --- 1. Paste the Lobby (InsaneCraft Hub #20 — 350x350) ---
+/mv tp lobby
+/mv gamerule set random_tick_speed 0 lobby
+/tp 0 64 0
+//schem load lobby.schem
+//paste -a
+# Wait until pasting finishes! Then fly to the exact center/spawn spot of the hub and run:
+/mv setspawn
+# If the hub is shifted far from (0, 0), recenter the 500x500 border around your coordinates:
+# /mv worldborder center <X> <Z> lobby
+
+# --- 2. Paste the PvP Arena (PG21 PvP Arena — 300x300) ---
+/mv tp pvp
+/mv gamerule set random_tick_speed 0 pvp
+/tp 0 64 0
+//schem load pvp.schem
+//paste -a
+# Wait until pasting finishes! Then fly to the arena's spawn platform and run:
+/mv setspawn
+# Update the WorldGuard safezone (`spawn`) around the PvP spawn platform:
+#   1. Run //wand
+#   2. Left-click corner 1 and right-click corner 2 of the spawn platform
+#   3. Run //expand vert   (SKIP this line if players fight directly underneath the platform!)
+#   4. Run /rg redefine spawn
+# If the arena is shifted far from (0, 0), recenter the 600x600 border:
+# /mv worldborder center <X> <Z> pvp
+
+# --- 3. Optional — Add walk-through portals in Lobby ---
+# Select a portal frame with //wand (left-click + right-click), then run:
+# /mvp create to_survival w:survival
+# /mvp create to_pvp w:pvp
+
+# --- 4. AFTER FINISHING ---
+#   1. Set `max-tick-time=60000` back in `server.properties` and restart.
+#   2. (Optional) Delete lobby.schem and pvp.schem from plugins/WorldEdit/schematics/ to save disk space.

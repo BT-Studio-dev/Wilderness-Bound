@@ -4,24 +4,47 @@ on:
   workflow_dispatch:
     inputs:
       with_optional:
-        description: 'Include optional plugins (ViaBackwards, ChunkyBorder)'
+        description: 'Include optional plugins (ChunkyBorder)'
         type: boolean
         default: false
       create_release:
-        description: 'Also publish the zip as a GitHub Release'
+        description: 'Also publish the zips as a GitHub Release'
         type: boolean
         default: false
       release_tag:
         description: 'Release tag (e.g. v1.0.0) when create_release is enabled'
         type: string
         default: ''
+  push:
+    branches:
+      - main
+      - 'arena/**'
+    paths:
+      - 'plugins.json'
+      - 'eula.txt'
+      - 'server.properties'
+      - 'bukkit.yml'
+      - 'spigot.yml'
+      - 'commands.yml'
+      - 'start.sh'
+      - 'start.bat'
+      - 'config/**'
+      - 'plugins/**'
+      - 'scripts/**'
+      - '.github/workflows/build-bundle.yml'
+
+concurrency:
+  group: build-bundle-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   bundle:
     runs-on: ubuntu-latest
+    outputs:
+      plugin_parts: ${{ steps.stage.outputs.plugin_parts }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,49 +53,284 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chmod +x start.sh scripts/*.sh
-          if [ "${{ inputs.with_optional }}" = "true" ]; then
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.with_optional }}" = "true" ]; then
             ./scripts/install.sh --with-optional
           else
             ./scripts/install.sh
           fi
 
-      - name: Package zip for upload (Pterodactyl / VPS)
+      - name: Verify downloaded JARs and required configs
         run: |
-          mkdir -p dist
-          zip -r -q dist/wilderness-bound-paper-26.3.zip \
-            server.jar \
-            eula.txt \
-            server.properties \
-            bukkit.yml \
-            spigot.yml \
-            commands.yml \
-            plugins.json \
-            start.sh \
-            start.bat \
-            README.md \
-            GUIDE.md \
-            config/ \
-            plugins/ \
-            scripts/
-          ls -lh dist/wilderness-bound-paper-26.3.zip
-          sha256sum dist/wilderness-bound-paper-26.3.zip > dist/wilderness-bound-paper-26.3.zip.sha256
+          python3 - <<'PY'
+          import pathlib, sys, zipfile
 
-      - name: Upload bundle artifact
+          for req in (
+              "server.jar",
+              "plugins/LibertyBans/config.yml",
+              "plugins/WorldGuard/worlds/lobby/regions.yml",
+              "plugins/WorldGuard/worlds/pvp/regions.yml",
+              "plugins/WorldGuard/worlds/survival/regions.yml",
+              "plugins/WorldEdit/schematics/.gitkeep",
+          ):
+              if not pathlib.Path(req).is_file():
+                  print(f"::error::Missing required file: {req}")
+                  sys.exit(1)
+
+          targets = [pathlib.Path("server.jar")] + sorted(pathlib.Path("plugins").glob("*.jar"))
+          if len(targets) <= 1:
+              print("::error::No plugin JARs found in plugins/")
+              sys.exit(1)
+
+          failed = []
+          for jar in targets:
+              try:
+                  with zipfile.ZipFile(jar, "r") as zf:
+                      names = zf.namelist()
+                      if not names:
+                          raise ValueError("empty archive")
+                      bad = zf.testzip()
+                      if bad is not None:
+                          raise ValueError(f"CRC mismatch on {bad}")
+                  print(f"[ok] {jar} ({jar.stat().st_size / 1048576:.2f} MiB, {len(names)} entries)")
+              except Exception as exc:
+                  print(f"::error::Invalid JAR {jar}: {exc}")
+                  failed.append(f"{jar}: {exc}")
+
+          if failed:
+              sys.exit(1)
+          print(f"::notice::Verified server.jar + {len(targets) - 1} plugin JARs cleanly.")
+          PY
+
+      - name: Stage single-zip artifacts (< 85 MiB each for web uploaders)
+        id: stage
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, sys
+
+          MAX_PART_BYTES = 80 * 1024 * 1024  # 80 MiB cap -> safely under Altare's 100 MiB web limit
+          ROOT = pathlib.Path(".")
+          DIST = ROOT / "dist"
+          if DIST.exists():
+              shutil.rmtree(DIST)
+
+          cfg_dir = DIST / "1-configs-only"
+          srv_dir = DIST / "2-server-and-configs"
+          cfg_dir.mkdir(parents=True)
+          srv_dir.mkdir(parents=True)
+
+          root_files = [
+              "eula.txt", "server.properties", "bukkit.yml", "spigot.yml",
+              "commands.yml", "plugins.json", "start.sh", "start.bat",
+              "README.md", "GUIDE.md",
+          ]
+          for name in root_files:
+              shutil.copy2(ROOT / name, cfg_dir / name)
+              shutil.copy2(ROOT / name, srv_dir / name)
+
+          for folder in ("config", "scripts"):
+              shutil.copytree(ROOT / folder, cfg_dir / folder)
+              shutil.copytree(ROOT / folder, srv_dir / folder)
+
+          # Copy plugin config folders only (no *.jar) into both 1-configs-only and 2-server-and-configs
+          ignore_jars = shutil.ignore_patterns("*.jar")
+          shutil.copytree(ROOT / "plugins", cfg_dir / "plugins", ignore=ignore_jars)
+          shutil.copytree(ROOT / "plugins", srv_dir / "plugins", ignore=ignore_jars)
+
+          # Add server.jar to 2-server-and-configs
+          shutil.copy2(ROOT / "server.jar", srv_dir / "server.jar")
+          srv_size = sum(f.stat().st_size for f in srv_dir.rglob("*") if f.is_file())
+          if srv_size > 95 * 1024 * 1024:
+              sys.exit(f"2-server-and-configs exceeds 95 MiB ({srv_size / 1048576:.1f} MiB)")
+
+          # Pack plugins/*.jar (largest-first) into <= 80 MiB folders (JARs at root so Decompress inside /plugins/ works cleanly)
+          jars = sorted((ROOT / "plugins").glob("*.jar"), key=lambda p: p.stat().st_size, reverse=True)
+          parts = []  # list of (size, [Path])
+          for jar in jars:
+              sz = jar.stat().st_size
+              if sz > 95 * 1024 * 1024:
+                  sys.exit(f"Single plugin JAR exceeds 95 MiB: {jar.name} ({sz / 1048576:.1f} MiB)")
+              placed = False
+              for i, (cur_sz, items) in enumerate(parts):
+                  if cur_sz + sz <= MAX_PART_BYTES:
+                      parts[i] = (cur_sz + sz, items + [jar])
+                      placed = True
+                      break
+              if not placed:
+                  parts.append((sz, [jar]))
+
+          if len(parts) > 4:
+              sys.exit(f"Too many plugin parts ({len(parts)} > 4); add another upload step.")
+
+          summary = [
+              "## Wilderness-Bound Server Bundle (Paper 26.3)",
+              "",
+              "Each artifact downloads as a **single `.zip` under 100 MiB** (no double-zip, ready for Altare web upload):",
+              "",
+              "| Artifact | Size | Where to decompress on Altare |",
+              "|---|---:|---|",
+              f"| `1-configs-only.zip` | {sum(f.stat().st_size for f in cfg_dir.rglob('*') if f.is_file()) / 1024:.1f} KiB | `/` *(only needed if updating configs on an existing server)* |",
+              f"| `2-server-and-configs.zip` | {srv_size / 1048576:.1f} MiB | `/` *(move old `plugins`, `config`, `server.jar`, etc. to `/old_backup` first)* |",
+          ]
+
+          for idx, (psz, items) in enumerate(parts, start=1):
+              pdir = DIST / f"plugins-part{idx}"
+              pdir.mkdir(parents=True)
+              for jar in sorted(items, key=lambda p: p.name.lower()):
+                  shutil.copy2(jar, pdir / jar.name)
+              summary.append(f"| `{idx + 2}-plugins-part{idx}.zip` | {psz / 1048576:.1f} MiB | Inside `/plugins/` ({len(items)} JARs) |")
+
+          # Also stage a small drop-in zip for existing servers containing only plugins tagged `extras-pack`
+          # plus their world-isolation config folders (decompress straight inside /plugins/ with zero overwrites).
+          manifest = json.loads((ROOT / "plugins.json").read_text(encoding="utf-8"))
+          extras_outputs = {p["output"] for p in manifest["plugins"] if p.get("bundle_tag") == "extras-pack"}
+          extras_dir = DIST / "extras-pack"
+          extras_dir.mkdir(parents=True)
+          extras_count = 0
+          for jar in sorted(jars, key=lambda p: p.name.lower()):
+              if jar.name in extras_outputs:
+                  shutil.copy2(jar, extras_dir / jar.name)
+                  extras_count += 1
+          for cfg_sub in ("DonutAuctionHouse", "AxTrade", "AxGraves", "ExcellentCrates"):
+              src_sub = ROOT / "plugins" / cfg_sub
+              if src_sub.is_dir():
+                  shutil.copytree(src_sub, extras_dir / cfg_sub)
+          extras_size = sum(f.stat().st_size for f in extras_dir.rglob("*") if f.is_file())
+          summary.append(
+              f"| `extras-pack.zip` | {extras_size / 1048576:.1f} MiB | Inside `/plugins/` ({extras_count} new JARs + safe configs — drop-in for existing servers) |"
+          )
+
+          # Standalone tiny drop-in zip with only ExcellentCrates v7 objects/ (decompress inside /plugins/ExcellentCrates/)
+          crates_src = ROOT / "plugins" / "ExcellentCrates" / "objects"
+          crates_dir = DIST / "crates-config"
+          shutil.copytree(crates_src, crates_dir / "objects")
+          crates_size = sum(f.stat().st_size for f in crates_dir.rglob("*") if f.is_file())
+          summary.append(
+              f"| `crates-config.zip` | {crates_size / 1024:.1f} KiB | Inside `/plugins/ExcellentCrates/` *(delete old `objects/` folder while server is stopped, then decompress)* |"
+          )
+
+          summary.extend(["", "### Plugin JARs included", "", "| File | Size | SHA-256 (prefix) |", "|---|---:|---|"])
+          for jar in sorted(jars, key=lambda p: p.name.lower()):
+              digest = hashlib.sha256(jar.read_bytes()).hexdigest()[:16]
+              summary.append(f"| `{jar.name}` | {jar.stat().st_size / 1048576:.2f} MiB | `{digest}` |")
+
+          text = "\n".join(summary) + "\n"
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(text)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"plugin_parts={len(parts)}\n")
+          PY
+
+      - name: Upload 1-configs-only
         uses: actions/upload-artifact@v4
         with:
-          name: wilderness-bound-paper-26.3
-          path: dist/*
-          retention-days: 14
+          name: 1-configs-only
+          path: dist/1-configs-only/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
+
+      - name: Upload 2-server-and-configs
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2-server-and-configs
+          path: dist/2-server-and-configs/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload 3-plugins-part1
+        if: ${{ fromJSON(steps.stage.outputs.plugin_parts) >= 1 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3-plugins-part1
+          path: dist/plugins-part1/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload 4-plugins-part2
+        if: ${{ fromJSON(steps.stage.outputs.plugin_parts) >= 2 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4-plugins-part2
+          path: dist/plugins-part2/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload 5-plugins-part3
+        if: ${{ fromJSON(steps.stage.outputs.plugin_parts) >= 3 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 5-plugins-part3
+          path: dist/plugins-part3/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload 6-plugins-part4
+        if: ${{ fromJSON(steps.stage.outputs.plugin_parts) >= 4 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: 6-plugins-part4
+          path: dist/plugins-part4/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload extras-pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: extras-pack
+          path: dist/extras-pack/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload crates-config
+        uses: actions/upload-artifact@v4
+        with:
+          name: crates-config
+          path: dist/crates-config/
+          compression-level: 6
+          retention-days: 7
+
+  release:
+    needs: bundle
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.create_release }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download staged artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: staged
+
+      - name: Package release zips (split + full)
+        run: |
+          set -euo pipefail
+          mkdir -p rel full
+          for dir in staged/*; do
+            name="$(basename "$dir")"
+            (cd "$dir" && zip -r -q "../../rel/${name}.zip" .)
+          done
+          cp -a staged/2-server-and-configs/. full/
+          mkdir -p full/plugins
+          for pdir in staged/*-plugins-part*; do
+            test -d "$pdir" && cp -a "$pdir"/*.jar full/plugins/
+          done
+          (cd full && zip -r -0 -q ../rel/wilderness-bound-paper-26.3.zip .)
+          (cd rel && sha256sum *.zip > SHA256SUMS.txt)
+          ls -lh rel/
 
       - name: Publish GitHub Release
-        if: ${{ inputs.create_release }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
           TAG: ${{ inputs.release_tag }}
         run: |
+          set -euo pipefail
           if [ -z "$TAG" ]; then
             TAG="bundle-$(date -u +%Y.%m.%d-%H%M)"
           fi
-          gh release create "$TAG" dist/* \
+          gh release create "$TAG" rel/* \
+            --repo "$REPO" \
             --title "Wilderness-Bound ${TAG}" \
-            --notes "Ready-to-upload Paper 26.3 (Java + Bedrock) server bundle built from \`plugins.json\`."
+            --notes "Ready-to-upload Paper 26.3 (Java + Bedrock) server bundle built from \`plugins.json\`. Includes both the full zip (\`wilderness-bound-paper-26.3.zip\`) and split zips under 100 MiB for web uploaders."

@@ -4,33 +4,35 @@
 plugins/*.jar
 plugins/update/
 
-# Paper runtime caches & libraries
-cache/
-libraries/
-versions/
-bundler/
+# Paper runtime caches & libraries (anchored to repo root)
+/cache/
+/libraries/
+/versions/
+/bundler/
 
 # Logs, crash reports & profiler output
-logs/
-crash-reports/
-debug/
+/logs/
+/crash-reports/
+/debug/
 *.log
 *.log.gz
 
-# Backups & archives
-backups/
+# Backups, staging & archives
+/backups/
+/dist/
 *.tar.gz
 *.zip
 
-# World data (Paper 26.1+ stores all dimensions inside <level-name>/dimensions/)
-survival/
-survival_nether/
-survival_the_end/
-world/
-world_nether/
-world_the_end/
-lobby/
-pvp/
+# World data (anchored to repo root so plugins/WorldGuard/worlds/{lobby,pvp,survival}/ stay tracked!)
+# Note: Paper 26.1+ stores all dimensions inside /survival/dimensions/
+/survival/
+/survival_nether/
+/survival_the_end/
+/world/
+/world_nether/
+/world_the_end/
+/lobby/
+/pvp/
 
 # Generated player/operator/ban/cache state
 banned-ips.json
@@ -90,7 +92,11 @@ plugins/Multiverse-Inventories/players/
 plugins/Multiverse-Inventories/worlds/
 plugins/Multiverse-Inventories/groups/
 plugins/Multiverse-Portals/portals.yml
-plugins/WorldEdit/schematics/
+plugins/WorldEdit/schematics/*
+!plugins/WorldEdit/schematics/.gitkeep
+*.schem
+*.schematic
+*.litematic
 plugins/WorldEdit/craftscripts/
 plugins/WorldGuard/worlds/*/blacklist.txt
 plugins/WorldGuard/worlds/*/config.yml
@@ -102,6 +108,9 @@ plugins/Chunky/tasks.yml
 plugins/bStats/
 plugins/spark/
 plugins/PluginMetrics/
+plugins/FancyAnalytics/
+plugins/faststats/
+plugins/Vault/
 plugins/ViaVersion/
 plugins/ViaBackwards/
 plugins/VoidGen/
@@ -131,6 +140,28 @@ plugins/GrimAC/discord.yml
 plugins/GrimAC/grimac.db
 plugins/AntiRedstoneClock-Remastered/debug-logs/
 plugins/AntiRedstoneClock-Remastered/lang/
+# Added plugin runtime state & secrets (DiscordSRV config holds your bot token!)
+plugins/DiscordSRV/
+plugins/CoreProtect/
+plugins/LibertyBans/*
+!plugins/LibertyBans/config.yml
+plugins/QuickShop-Hikari/
+plugins/EconomyShopGUI/
+plugins/FancyNpcs/
+plugins/DecentHolograms/
+plugins/GSit/
+# Extras pack runtime data & databases (keep only our world-isolation config.yml files tracked)
+plugins/packetevents/
+plugins/nightcore/
+plugins/ExcellentCrates/*
+!plugins/ExcellentCrates/objects/
+plugins/ajLeaderboards/
+plugins/DonutAuctionHouse/*
+!plugins/DonutAuctionHouse/config.yml
+plugins/AxTrade/*
+!plugins/AxTrade/config.yml
+plugins/AxGraves/*
+!plugins/AxGraves/config.yml
 
 # OS & editor files
 .DS_Store

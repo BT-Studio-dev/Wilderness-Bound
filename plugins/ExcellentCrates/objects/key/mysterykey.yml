@@ -1,0 +1,16 @@
+base:
+  virtual: true
+display:
+  name: '<dark_purple><bold>Mystery Key</bold></dark_purple>'
+  lore:
+    - '<gray>Opens a Mystery Vault in Lobby.</gray>'
+    - '<yellow>Virtual key — works from any world!</yellow>'
+item:
+  item:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:ominous_trial_key"}'
+      data_version: 5023
+    amount: 1
+  stackable: true
+  inherit_display_settings: true

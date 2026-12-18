@@ -11,6 +11,22 @@ permissions:
 - essentials.tphere
 - essentials.vanish
 - essentials.invsee
+# LibertyBans (bans, IP punishments, lists & alts; inherits helper nodes)
+- libertybans.ban.do.target.uuid
+- libertybans.ban.undo.target.uuid
+- libertybans.ban.do.notify
+- libertybans.ban.undo.notify
+- libertybans.ban.do.target.ip
+- libertybans.ban.undo.target.ip
+- libertybans.mute.do.target.ip
+- libertybans.mute.undo.target.ip
+- libertybans.list.banlist
+- libertybans.list.mutelist
+- libertybans.alts.command
+- libertybans.alts.autoshow
+# CoreProtect (rollback & restore)
+- coreprotect.rollback
+- coreprotect.restore
 - essentials.fly:
     context:
       world: lobby

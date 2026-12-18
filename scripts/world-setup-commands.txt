@@ -26,6 +26,7 @@ mv gamerule set spawn_monsters false lobby
 mv gamerule set spawn_wandering_traders false lobby
 mv gamerule set spawn_patrols false lobby
 mv gamerule set fire_spread_radius_around_player 0 lobby
+mv gamerule set random_tick_speed 0 lobby
 mv gamerule set show_advancement_messages false lobby
 mv gamerule set show_death_messages false lobby
 mv gamerule set allow_entering_nether_using_portals false lobby
@@ -42,9 +43,9 @@ execute in minecraft:lobby run forceload remove -16 -16 16 16
 mv worldborder center 0 0 lobby
 mv worldborder set 500 0 lobby
 
-# --- 2. Create the PvP Arena world (superflat, ready to build or fight immediately) ---
-# (Prefer a floating void arena instead? Replace --world-type flat with --generator VoidGen --world-type flat.)
-mv create pvp normal --world-type flat --no-structures
+# --- 2. Create the PvP Arena world (VoidGen — ready for floating/custom arena .schem paste) ---
+# (Prefer a flat grass ground instead? Replace `--generator VoidGen --world-type flat` with `--world-type flat`.)
+mv create pvp normal --generator VoidGen --world-type flat --no-structures
 mv modify pvp set alias "&cPvP"
 mv modify pvp set gamemode survival
 mv modify pvp set difficulty normal
@@ -64,15 +65,22 @@ mv gamerule set spawn_wandering_traders false pvp
 mv gamerule set spawn_patrols false pvp
 mv gamerule set spawn_phantoms false pvp
 mv gamerule set fire_spread_radius_around_player 0 pvp
+mv gamerule set random_tick_speed 0 pvp
+mv gamerule set show_advancement_messages false pvp
 mv gamerule set immediate_respawn true pvp
 mv gamerule set mob_griefing false pvp
 mv gamerule set tnt_explodes false pvp
 mv gamerule set allow_entering_nether_using_portals false pvp
 mv gamerule set command_blocks_work false pvp
-execute in minecraft:pvp run setworldspawn 0 -60 0
+# Build a starter 9x9 platform at (0, 63, 0) until you paste your PvP Arena schematic (scripts/paste-maps-commands.txt)
+execute in minecraft:pvp run forceload add -16 -16 16 16
+execute in minecraft:pvp run fill -4 63 -4 4 63 4 minecraft:stone_bricks
+execute in minecraft:pvp run setblock 0 63 0 minecraft:sea_lantern
+execute in minecraft:pvp run setworldspawn 0 64 0
 execute in minecraft:pvp run time set 6000
 execute in minecraft:pvp run weather clear
-mv setspawn pvp:0.5,-60,0.5,0,0
+mv setspawn pvp:0.5,64,0.5,0,0
+execute in minecraft:pvp run forceload remove -16 -16 16 16
 mv worldborder center 0 0 pvp
 mv worldborder set 600 0 pvp
 

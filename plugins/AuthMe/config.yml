@@ -59,8 +59,10 @@ settings:
     allowMovement: false
     loginTimeout: 90
     registerTimeout: 120
-    ProtectInventoryBeforeLogIn: true
-    DenyTabCompleteBeforeLogin: true
+    # Keep disabled for lean login menus and consistent Bedrock compatibility.
+    ProtectInventoryBeforeLogIn: false
+    # Disabled for the same reason; CommandWhitelist + send-namespaced: false already filter commands.
+    DenyTabCompleteBeforeLogin: false
     # Multiverse-Core owns join spawning (w:lobby); keep AuthMe aligned with Multiverse.
     teleportUnAuthedToSpawn: true
     ForceSpawnLocOnJoin:
@@ -85,6 +87,11 @@ Security:
     maxLoginTries: 10
     tempbanLength: 30
     minutesBeforeCounterReset: 60
+
+Protection:
+  geoIpDatabase:
+    # Disabled to avoid failed MaxMind downloads on startup when no license key is configured.
+    enabled: false
 
 Hooks:
   multiverse: true

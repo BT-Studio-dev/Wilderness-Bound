@@ -23,7 +23,7 @@ usage() {
 Usage: ./scripts/install.sh [options]
 
 Options:
-  --with-optional       Also download optional plugins (ViaBackwards, ChunkyBorder)
+  --with-optional       Also download optional plugins (ChunkyBorder)
   --paper-only          Download only Paper server.jar
   --plugins-only        Download only plugins (skip server.jar)
   --skip-existing       Skip files that already exist on disk
@@ -230,10 +230,15 @@ install_plugin() {
       ;;
 
     github-release)
-      local repo regex rel tag asset digest
+      local repo regex inc_pre rel tag asset digest
       repo="$(echo "$entry" | jq -r '.repo')"
       regex="$(echo "$entry" | jq -r '.asset_regex')"
-      rel="$(fetch_github_json "https://api.github.com/repos/${repo}/releases/latest")"
+      inc_pre="$(echo "$entry" | jq -r '.include_prerelease // false')"
+      if [[ "$inc_pre" == "true" ]]; then
+        rel="$(fetch_github_json "https://api.github.com/repos/${repo}/releases?per_page=10" | jq -c 'first(.[] | select(.draft == false))')"
+      else
+        rel="$(fetch_github_json "https://api.github.com/repos/${repo}/releases/latest")"
+      fi
       tag="$(echo "$rel" | jq -r '.tag_name')"
       asset="$(echo "$rel" | jq -c --arg re "$regex" 'first(.assets[] | select(.name | test($re)))')"
       if [[ -z "$asset" || "$asset" == "null" ]]; then

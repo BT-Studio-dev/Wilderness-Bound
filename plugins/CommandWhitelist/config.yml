@@ -44,6 +44,7 @@ groups:
       - rules
       - list
       - ping
+      - sb
       - playtime
       - afk
       - helpop
@@ -106,6 +107,34 @@ groups:
       # SkinsRestorer
       - skin
       - skins
+      # EconomyShopGUI (blocked in lobby & pvp via WorldGuard + LuckPerms)
+      - shop
+      - sellall
+      - sellgui
+      # QuickShop-Hikari (chest shops — survival only)
+      - qs
+      - quickshop
+      - cshop
+      - chestshop
+      # GSit (blocked in pvp via WorldGuard)
+      - sit
+      - lay
+      - crawl
+      # DiscordSRV
+      - discord
+      # ExcellentCrates v7 (admin subcommands require OP permissions)
+      - crate
+      - crates
+      - cratekey
+      # DonutAuctionHouse (blocked in lobby & pvp via WorldGuard + LuckPerms)
+      - ah
+      - auction
+      - auctionhouse
+      # AxTrade (blocked in lobby & pvp via WorldGuard + LuckPerms + config)
+      - trade
+      # AxGraves (list own Survival graves; graves disabled in lobby & pvp)
+      - grave
+      - graves
     subcommands: []
   vip:
     commands:
@@ -129,6 +158,7 @@ groups:
       - gm
       - gmc
       - gms
+      - gma
       - gamemode
       - /wand
       - /pos1
@@ -166,7 +196,14 @@ groups:
       - grim
       - grimac
       - socialspy
-      - checkban
+      # LibertyBans (warns & history)
+      - warn
+      - unwarn
+      - warns
+      - history
+      # CoreProtect (inspect & lookup only; rollback/restore restricted to mod+)
+      - co
+      - coreprotect
     subcommands: []
   mod:
     commands:
@@ -183,4 +220,12 @@ groups:
       - ignoreclaims
       - arcm
       - antiredstoneclock
+      # LibertyBans (IP punishments, lists & alts)
+      - ipban
+      - unbanip
+      - ipmute
+      - unmuteip
+      - banlist
+      - mutelist
+      - alts
     subcommands: []

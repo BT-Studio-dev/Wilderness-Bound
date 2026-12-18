@@ -19,6 +19,15 @@ player-link:
   enabled: false
   require-link: false
   enable-own-linking: false
+  allowed: true
+  link-code-timeout: 300
+  type: sqlite
   enable-global-linking: false
 
+# Required by Floodgate 2.2.x (Metrics constructor reads metrics.uuid even when disabled).
+metrics:
+  enabled: false
+  uuid: '00000000-0000-4000-8000-000000000000'
+
+debug: false
 config-version: 3

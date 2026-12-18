@@ -1,0 +1,83 @@
+base:
+  permission_required: false
+display:
+  name: '<dark_purple><bold>Mystery Vault</bold></dark_purple>'
+  lore: []
+item:
+  item:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:ender_chest"}'
+      data_version: 5023
+    amount: 1
+  item_stackable: true
+  use_display: true
+opening:
+  enabled: true
+  opening_commands: []
+hologram:
+  enabled: false
+  text:
+    - '%crate_name%'
+  offset:
+    x: 0.0
+    y: 0.7
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  settings:
+    billboard: VERTICAL
+    shadow: true
+    see_through: false
+    scale: 0.8
+    line_width: 200
+    text_opacity: 255
+    background_color:
+      red: 0
+      green: 0
+      blue: 0
+      alpha: 64
+cooldowns:
+  global:
+    enabled: false
+    mode: DAILY
+    value: 0
+  individual:
+    enabled: false
+    mode: DAILY
+    value: 0
+animation:
+  enabled: false
+  profile: none:null
+key_requirements:
+  enabled: true
+  keys:
+    mysterykey:
+      amount: 1
+preview:
+  enabled: true
+  config: inventory:default
+rewards:
+  reward_list:
+    r1:
+      reward_id: money_750
+    r2:
+      reward_id: money_2000
+    r3:
+      reward_id: bonus_rare_key
+    r4:
+      reward_id: bonus_legendary_key
+  required_rewards: 1
+selective_rewards:
+  enabled: false
+effect:
+  enabled: true
+  model:
+    type: helix
+    base_particle: minecraft:enchant
+  spawn_options:
+    count: 1
+    offsetX: 0.0
+    offsetY: 0.0
+    offsetZ: 0.0
+    speed: 0.0

@@ -1,0 +1,25 @@
+base:
+  weight: 8.0
+preview:
+  name: '<gold><bold>VIP Rank (1 Day)</bold></gold>'
+  lore:
+    - '<gray>Chance weight: <white>8%</white></gray>'
+  icon:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:nether_star"}'
+      data_version: 5023
+    amount: 1
+  use_item_data: false
+Rarity:
+  enabled: false
+  rarity_id: 'null'
+commands:
+  enabled: true
+  give_mode: NORMAL
+  iterations: 1
+  bundles:
+    b1:
+      commands:
+        - 'lp user %player_name% parent addtemp vip 1d'
+      weight: 100.0

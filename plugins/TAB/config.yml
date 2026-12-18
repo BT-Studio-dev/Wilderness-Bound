@@ -7,13 +7,13 @@ header-footer:
     default:
       header:
         - ''
-        - '&2&lWILDERNESS-BOUND'
-        - '&7Survival &8| &cPvP &8| &bLobby'
+        - '&a&lWILDERNESS-BOUND'
+        - '&aSurvival &8| &cPvP &8| &bLobby'
         - ''
       footer:
         - ''
         - '&7Online: &a%online% &8| &7World: %world% &8| &7Ping: &e%ping%ms'
-        - '&8/lobby  •  /survival  •  /pvp'
+        - '&b/lobby &8• &a/survival &8• &c/pvp'
         - ''
 
 tablist-name-formatting:
@@ -42,10 +42,11 @@ playerlist-objective:
 belowname-objective:
   enabled: true
   value: '%health%'
-  fancy-value: '&c%health% ❤'
+  fancy-value: '&c%health%'
   fancy-value-default: '20'
   title: '&c❤'
-  disable-condition: '%world%!=pvp'
+  # Must match the replaced %world% output from placeholder-output-replacements below.
+  disable-condition: '%world%!=&4PvP'
   view-distance: 24
 
 prevent-spectator-effect:
@@ -55,7 +56,41 @@ bossbar:
   enabled: false
 
 scoreboard:
-  enabled: false
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    scoreboard-1.20.3+:
+      title: '&a&lWILDERNESS-BOUND'
+      display-condition: '%player-version-id%>=765;%bedrock%=false'
+      lines:
+        - '&7%date% &8| &7%time%'
+        - ''
+        - '&7Player:||&f%player%'
+        - '&7Rank:||%group%'
+        - '&7World:||%world%'
+        - '&7Ping:||&e%ping%ms'
+        - ''
+        - '&7Online:||&a%online%'
+        - '&7Here:||&a%worldonline%'
+        - ''
+        - '&b/lobby &a/survival &c/pvp'
+    scoreboard:
+      title: '&a&lWILDERNESS-BOUND'
+      lines:
+        - '&7%date% &8| &7%time%'
+        - ''
+        - '&7Player: &f%player%'
+        - '&7Rank: %group%'
+        - '&7World: %world%'
+        - '&7Ping: &e%ping%ms'
+        - ''
+        - '&7Online: &a%online%'
+        - '&7Here: &a%worldonline%'
+        - ''
+        - '&b/lobby &a/survival &c/pvp'
 
 layout:
   enabled: false
@@ -69,7 +104,7 @@ global-playerlist:
 
 placeholders:
   date-format: 'yyyy-MM-dd'
-  time-format: '[HH:mm]'
+  time-format: 'HH:mm'
   time-offset: 0
   register-tab-expansion: false
   locale: en-US
@@ -81,13 +116,21 @@ placeholder-output-replacements:
     survival_nether: '&cNether'
     survival_the_end: '&5End'
     pvp: '&4PvP'
+  '%group%':
+    default: '&7Member'
+    vip: '&6VIP'
+    mvp: '&bMVP'
+    builder: '&2Builder'
+    helper: '&eHelper'
+    mod: '&9Mod'
+    admin: '&cAdmin'
+    owner: '&4&lOwner'
 
 conditions: {}
 
 placeholder-refresh-intervals:
   default-refresh-interval: 1500
-  '%player_ping%': 3000
-  '%player_health%': 250
+  '%ping%': 3000
   '%health%': 250
 
 assign-groups-by-permissions: false

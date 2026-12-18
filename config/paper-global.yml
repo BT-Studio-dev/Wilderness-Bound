@@ -6,11 +6,11 @@ _version: 31
 chunk-loading-advanced:
   auto-config-send-distance: true
   player-max-concurrent-chunk-generates: 1
-  player-max-concurrent-chunk-loads: 3
+  player-max-concurrent-chunk-loads: 8
 chunk-loading-basic:
-  player-max-chunk-generate-rate: 12.0
-  player-max-chunk-load-rate: 45.0
-  player-max-chunk-send-rate: 35.0
+  player-max-chunk-generate-rate: 16.0
+  player-max-chunk-load-rate: 100.0
+  player-max-chunk-send-rate: 75.0
 chunk-system:
   # Keep worker/IO threads to 1 each on 125% CPU so chunk gen does not starve the main tick thread.
   io-threads: 1

@@ -216,13 +216,13 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 
 | World | Type | Border | Size on Disk (est.) | Rules |
 | --- | --- | --- | --- | --- |
-| **`lobby`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 500 × 500 | ~10–50 MB | Adventure, peaceful, no PvP/damage/hunger/mobs, locked noon/clear, build locked, everyone spawns here on join |
-| **`pvp`** | Superflat (`Y = -60`) | 600 × 600 | ~20–80 MB | Survival, PvP **always ON**, safe `spawn` box `(-6,-64,-6)` to `(6,320,6)`, instant respawn, no mobs/explosions/building |
+| **`lobby`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 500 × 500 | ~10–50 MB | Adventure, peaceful, no PvP/damage/hunger/mobs, locked noon/clear, `random_tick_speed 0`, build locked, everyone spawns here on join |
+| **`pvp`** | Void (`VoidGen`) + 9×9 starter platform at `(0, 64, 0)` | 600 × 600 | ~10–50 MB | Survival, PvP **always ON**, safe `spawn` box `(-6,-64,-6)` to `(6,320,6)`, instant respawn, `random_tick_speed 0`, no mobs/explosions/building/leaf-decay |
 | **`survival`** | Normal (+ Nether `2000×2000`, End `4000×4000`) | 8000 × 8000 | ~2.8–6.0 GB total | Survival, normal difficulty, 50% sleep, land claims enabled, `/pvptoggle` & 10m newbie protection |
 
 ---
 
-## 7. All Plugins (23 Core + 2 Optional)
+## 7. All Plugins (32 Core + 1 Optional)
 
 ### Core (installed automatically by `scripts/install.sh`)
 1. **Geyser-Spigot** — Lets Bedrock players join Java server (NetherNet).
@@ -236,22 +236,30 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 9. **Multiverse-Core** — Manages `lobby`, `survival`, `pvp`.
 10. **Multiverse-Inventories** — Keeps inventories separate between `lobby`, `survival`, and `pvp`.
 11. **Multiverse-Portals** — Walk-through portals (`/mvp create`).
-12. **VoidGen** — Makes the empty `lobby` world.
+12. **VoidGen** — Makes the empty `lobby` and `pvp` worlds.
 13. **WorldEdit** — Building tools (`//wand`, etc.) + required by WorldGuard.
 14. **WorldGuard** — Protects `lobby` and `pvp` arena/spawn.
 15. **GriefPrevention** — Golden shovel land claiming in `survival`.
 16. **PvPManager** — Combat tag, kill-on-logout, `/pvptoggle`, newbie protection.
-17. **EssentialsX** — `/home`, `/tpa`, `/tpr`, `/kit`, `/bal`, `/pay`, `/ban`, `/mute`, `/msg`, etc.
+17. **EssentialsX** — `/home`, `/tpa`, `/tpr`, `/kit`, `/bal`, `/pay`, `/msg`, etc. *(bans/mutes/kicks route to LibertyBans via `commands.yml`)*.
 18. **EssentialsXChat** — Chat format `[World] [Role] Name: message`.
 19. **TAB** — Tab list, rank sorting, health below name in `pvp`.
 20. **Chunky** — Pre-generates world chunks to prevent exploration lag.
 21. **CommandWhitelist** — Hides/blocks plugin & admin commands from members.
 22. **GrimAC** — Anti-cheat (auto-exempts Bedrock, tuned for high ping).
 23. **AntiRedstoneClock-Remastered** — Detects & breaks lag-causing redstone clocks.
+24. **ViaBackwards** — Allows older Java versions (below 26.3) to join.
+25. **EconomyShopGUI** — Server `/shop`, `/sellall`, `/sellgui` with Bedrock forms *(blocked in `lobby` & `pvp`)*.
+26. **QuickShop-Hikari** — Player chest shops in `survival` (`/qs`, `/cshop`).
+27. **FancyNpcs** — Clickable packet-based NPCs for Lobby & PvP Arena.
+28. **DecentHolograms** — Floating text signs for Lobby & PvP spawn.
+29. **CoreProtect** — Block/chest logging & rollback (`/co i`, `/co rollback`; run `/co purge t:30d` periodically).
+30. **DiscordSRV** — Links Minecraft chat & Discord *(add your bot token in `plugins/DiscordSRV/config.yml`)*.
+31. **GSit** — `/sit`, `/lay`, `/crawl`, and stair sitting *(disabled in `pvp`)*.
+32. **LibertyBans** — UUID/IP bans, mutes, warns, history, and alt detection *(configured with `MIXED` UUID resolution for offline-mode + Floodgate)*.
 *(Plus **spark**, which is built into Paper 26.3.)*
 
 ### Optional (`./scripts/install.sh --with-optional`)
-- **ViaBackwards** — Allows older Java versions (below 26.3) to join.
 - **ChunkyBorder** — Custom-shaped (e.g. round) world borders.
 
 ---
@@ -265,7 +273,7 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 | `bukkit.yml` & `spigot.yml` | Mob limits, spawn rates, hopper speed, activation ranges, `send-namespaced: false` |
 | `config/paper-global.yml` | Chunk threads/rates, compression, packet limiter, `perform-username-validation: false` |
 | `config/paper-world-defaults.yml` | Anti-x-ray, despawn ranges, entity save caps, redstone engine, tick rates |
-| `commands.yml` | `/lobby`, `/hub`, `/survival`, `/smp`, `/pvp`, `/arena`, `/spawn` shortcuts |
+| `commands.yml` | World shortcuts (`/lobby`, `/survival`, `/pvp`, `/spawn`, `/rtp`), `/shop` → EconomyShopGUI, and 18 punishment aliases → LibertyBans |
 | `plugins.json` | Master list of Paper 26.3 and all plugin downloads |
 | `start.sh` / `start.bat` | Launch scripts (`3072M` RAM, Java 25 flags, `-Dpaper.playerconnection.keepalive=60`) |
 | `plugins/Geyser-Spigot/config.yml` | Bedrock port (`19132`), NetherNet, compression |
@@ -274,6 +282,7 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 | `plugins/SkinsRestorer/config.yml` | Skin command cooldowns |
 | `plugins/CommandWhitelist/config.yml` | Which commands each role is allowed to see & use |
 | `plugins/GrimAC/config.yml` & `punishments.yml` | Anti-cheat ping tolerance, alerts, kicks, tempbans |
+| `plugins/LibertyBans/config.yml` | `MIXED` UUID resolution so bans work accurately for offline-mode Java + Floodgate Bedrock |
 | `plugins/AntiRedstoneClock-Remastered/config.yml` | Redstone lag-clock limits & ignored worlds |
 | `plugins/LuckPerms/yaml-storage/groups/` | All 8 role files (`default`, `vip`, `mvp`, `builder`, `helper`, `mod`, `admin`, `owner`) |
 | `plugins/Essentials/` | `config.yml`, `kits.yml`, `tpr.yml`, `motd.txt`, `rules.txt` |
@@ -283,7 +292,7 @@ spark profiler start --timeout 60     # Record 60s during lag to get a report li
 | `plugins/Multiverse-Core/config.yml` | World defaults & join routing |
 | `plugins/Multiverse-Inventories/groups.yml` | Shared vs isolated inventories |
 | `plugins/TAB/config.yml` & `groups.yml` | Tab header/footer, rank order, PvP health |
-| `scripts/` | `install.sh`, `install.ps1`, `world-setup-commands.txt`, `pregen-commands.txt`, `backup.sh` |
+| `scripts/` | `install.sh`, `install.ps1`, `world-setup-commands.txt`, `paste-maps-commands.txt`, `pack-maps.sh`, `pack-maps.ps1`, `pregen-commands.txt`, `backup.sh` |
 
 ---
 

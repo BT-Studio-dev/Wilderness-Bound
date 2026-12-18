@@ -1,0 +1,16 @@
+base:
+  virtual: true
+display:
+  name: '<light_purple><bold>Rare Key</bold></light_purple>'
+  lore:
+    - '<gray>Opens the Rare Crate in Lobby.</gray>'
+    - '<yellow>Virtual key — works from any world!</yellow>'
+item:
+  item:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:trial_key"}'
+      data_version: 5023
+    amount: 1
+  stackable: true
+  inherit_display_settings: true

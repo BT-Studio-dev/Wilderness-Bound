@@ -86,3 +86,68 @@ jobs:
                               sys.exit(f"Error: {path} uses a list for context.world (AND semantics in LuckPerms); split into separate nodes.")
           print("[ok] LuckPerms groups")
           PY
+
+      - name: Check WorldGuard regions and required schematics directory exist
+        run: |
+          for w in lobby pvp survival; do
+            test -f "plugins/WorldGuard/worlds/${w}/regions.yml"
+          done
+          test -f "plugins/WorldEdit/schematics/.gitkeep"
+          if grep -Eq '^(lobby|pvp|survival|world)/$' .gitignore; then
+            echo "Error: un-anchored world directory in .gitignore hides plugins/WorldGuard/worlds/*." >&2
+            exit 1
+          fi
+          echo "[ok] WorldGuard regions & .gitignore"
+
+      - name: Check plugins.json uniqueness, gamerules, and TAB condition
+        run: |
+          if grep -Eq '^mv gamerule set [a-z]+[A-Z]' scripts/world-setup-commands.txt; then
+            echo "Error: camelCase gamerule found in scripts/world-setup-commands.txt (Paper 26.3 uses snake_case)." >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, pathlib, sys, yaml
+          manifest = json.loads(pathlib.Path("plugins.json").read_text(encoding="utf-8"))
+          names, outputs = set(), set()
+          for p in manifest["plugins"]:
+              n, o = p["name"].lower(), p["output"].lower()
+              if n in names:
+                  sys.exit(f"Duplicate plugin name in plugins.json: {p['name']}")
+              if o in outputs:
+                  sys.exit(f"Duplicate plugin output in plugins.json: {p['output']}")
+              names.add(n); outputs.add(o)
+          tab = yaml.safe_load(pathlib.Path("plugins/TAB/config.yml").read_text(encoding="utf-8"))
+          pvp_label = tab.get("placeholder-output-replacements", {}).get("%world%", {}).get("pvp", "pvp")
+          cond = tab.get("belowname-objective", {}).get("disable-condition", "")
+          if cond != f"%world%!={pvp_label}":
+              sys.exit(f"TAB belowname disable-condition ({cond!r}) must match replaced %world% output ({pvp_label!r}).")
+          for w in ("lobby", "pvp"):
+              wg = yaml.safe_load(pathlib.Path(f"plugins/WorldGuard/worlds/{w}/regions.yml").read_text(encoding="utf-8"))
+              blocked = wg["regions"]["__global__"]["flags"].get("blocked-cmds", [])
+              if any(not isinstance(c, str) or not c.startswith("/") or c != c.lower() for c in blocked):
+                  sys.exit(f"WorldGuard {w}/regions.yml blocked-cmds must be lowercase strings starting with '/'.")
+              for req in ("/shop", "/sellall", "/sellgui", "/ah", "/auction", "/trade"):
+                  if req not in blocked:
+                      sys.exit(f"WorldGuard {w}/regions.yml must block {req} to protect isolated inventories / PvP.")
+          for cfg_path, key_chain in (
+              ("plugins/AxTrade/config.yml", ("blacklisted-worlds",)),
+              ("plugins/AxGraves/config.yml", ("disabled-worlds",)),
+              ("plugins/DonutAuctionHouse/config.yml", ("restrictions", "disabled-worlds")),
+          ):
+              node = yaml.safe_load(pathlib.Path(cfg_path).read_text(encoding="utf-8"))
+              for k in key_chain:
+                  node = node.get(k, [])
+              if "lobby" not in node or "pvp" not in node:
+                  sys.exit(f"{cfg_path} ({'.'.join(key_chain)}) must exclude both 'lobby' and 'pvp'.")
+          lb = yaml.safe_load(pathlib.Path("plugins/LibertyBans/config.yml").read_text(encoding="utf-8"))
+          if lb.get("player-uuid-resolution", {}).get("server-type") != "MIXED":
+              sys.exit("plugins/LibertyBans/config.yml must set player-uuid-resolution.server-type: MIXED for offline-mode + Floodgate.")
+          builder = yaml.safe_load(pathlib.Path("plugins/LuckPerms/yaml-storage/groups/builder.yml").read_text(encoding="utf-8"))
+          if not any(isinstance(e, dict) and "mv.bypass.gamemode.lobby" in e for e in builder.get("permissions", [])):
+              sys.exit("builder.yml must grant mv.bypass.gamemode.lobby (Multiverse-Core 5 requires the world name suffix).")
+          fg = yaml.safe_load(pathlib.Path("plugins/floodgate/config.yml").read_text(encoding="utf-8"))
+          fg_metrics = fg.get("metrics") or {}
+          if not isinstance(fg_metrics.get("enabled"), bool) or not fg_metrics.get("uuid"):
+              sys.exit("plugins/floodgate/config.yml must define metrics.enabled and metrics.uuid (Floodgate 2.2.x NPE otherwise).")
+          print("[ok] plugins.json, gamerules, TAB condition, WorldGuard, LibertyBans, Floodgate, and builder permissions")
+          PY
