@@ -31,6 +31,8 @@ permissions:
 - essentials.ping
 - essentials.playtime
 - essentials.afk
+# TAB sidebar toggle (/sb — helpful on mobile Bedrock screens)
+- tab.scoreboard.toggle
 # EssentialsX — Survival overworld only (no /sethome or /tpr in lobby or pvp)
 - essentials.sethome:
     context:

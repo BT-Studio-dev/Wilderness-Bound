@@ -56,7 +56,41 @@ bossbar:
   enabled: false
 
 scoreboard:
-  enabled: false
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    scoreboard-1.20.3+:
+      title: '&2&lWILDERNESS-BOUND'
+      display-condition: '%player-version-id%>=765;%bedrock%=false'
+      lines:
+        - '&7%date%'
+        - ''
+        - '&7Player:||&f%player%'
+        - '&7Rank:||%group%'
+        - '&7World:||%world%'
+        - '&7Ping:||&e%ping%ms'
+        - ''
+        - '&7Online:||&a%online%'
+        - '&7Here:||&a%worldonline%'
+        - ''
+        - '&8/lobby  /survival  /pvp'
+    scoreboard:
+      title: '&2&lWILDERNESS-BOUND'
+      lines:
+        - '&7%date%'
+        - ''
+        - '&7Player: &f%player%'
+        - '&7Rank: %group%'
+        - '&7World: %world%'
+        - '&7Ping: &e%ping%ms'
+        - ''
+        - '&7Online: &a%online%'
+        - '&7Here: &a%worldonline%'
+        - ''
+        - '&8/lobby /survival /pvp'
 
 layout:
   enabled: false
@@ -82,6 +116,15 @@ placeholder-output-replacements:
     survival_nether: '&cNether'
     survival_the_end: '&5End'
     pvp: '&4PvP'
+  '%group%':
+    default: '&7Member'
+    vip: '&6VIP'
+    mvp: '&bMVP'
+    builder: '&2Builder'
+    helper: '&eHelper'
+    mod: '&9Mod'
+    admin: '&cAdmin'
+    owner: '&4&lOwner'
 
 conditions: {}
 
