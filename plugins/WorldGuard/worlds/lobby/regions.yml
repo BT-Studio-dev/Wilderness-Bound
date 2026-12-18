@@ -7,7 +7,7 @@ regions:
         priority: 0
         flags:
             block-trampling: deny
-            blocked-cmds: [/shop, /sellall, /sellgui, /sellhand, /qs, /quickshop, /cshop, /chestshop]
+            blocked-cmds: [/shop, /sellall, /sellgui, /sellhand, /qs, /quickshop, /cshop, /chestshop, /ah, /auction, /auctionhouse, /trade, /axtrade]
             build: deny
             chest-access: deny
             chorus-fruit-teleport: deny

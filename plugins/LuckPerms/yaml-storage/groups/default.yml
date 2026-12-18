@@ -245,6 +245,87 @@ permissions:
     value: false
     context:
       world: lobby
+# ExcellentCrates (allow players to inspect their own virtual keys and preview crates)
+- excellentcrates.command.key:
+    value: true
+- excellentcrates.command.key.show:
+    value: true
+- excellentcrates.command.preview:
+    value: true
+# DonutAuctionHouse, AxTrade & AxGraves (default true; block in pvp & lobby to protect
+# isolated inventories, prevent selling/trading /kit pvp gear, and keep PvP death drops normal)
+- donutauction.use:
+    value: false
+    context:
+      world: pvp
+- donutauction.sell:
+    value: false
+    context:
+      world: pvp
+- donutauction.sell.auction:
+    value: false
+    context:
+      world: pvp
+- donutauction.fastbuy:
+    value: false
+    context:
+      world: pvp
+- donutauction.fastsell:
+    value: false
+    context:
+      world: pvp
+- donutcore.auction.use:
+    value: false
+    context:
+      world: pvp
+- donutcore.auction.sell:
+    value: false
+    context:
+      world: pvp
+- axtrade.trade:
+    value: false
+    context:
+      world: pvp
+- axgraves.allowgraves:
+    value: false
+    context:
+      world: pvp
+- donutauction.use:
+    value: false
+    context:
+      world: lobby
+- donutauction.sell:
+    value: false
+    context:
+      world: lobby
+- donutauction.sell.auction:
+    value: false
+    context:
+      world: lobby
+- donutauction.fastbuy:
+    value: false
+    context:
+      world: lobby
+- donutauction.fastsell:
+    value: false
+    context:
+      world: lobby
+- donutcore.auction.use:
+    value: false
+    context:
+      world: lobby
+- donutcore.auction.sell:
+    value: false
+    context:
+      world: lobby
+- axtrade.trade:
+    value: false
+    context:
+      world: lobby
+- axgraves.allowgraves:
+    value: false
+    context:
+      world: lobby
 # Defense-in-depth: hide/block plugin & version commands even if CommandWhitelist is paused
 - bukkit.command.plugins:
     value: false

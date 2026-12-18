@@ -105,7 +105,7 @@ jobs:
         id: stage
         run: |
           python3 - <<'PY'
-          import hashlib, os, pathlib, shutil, sys
+          import hashlib, json, os, pathlib, shutil, sys
 
           MAX_PART_BYTES = 80 * 1024 * 1024  # 80 MiB cap -> safely under Altare's 100 MiB web limit
           ROOT = pathlib.Path(".")
@@ -179,6 +179,26 @@ jobs:
                   shutil.copy2(jar, pdir / jar.name)
               summary.append(f"| `{idx + 2}-plugins-part{idx}.zip` | {psz / 1048576:.1f} MiB | Inside `/plugins/` ({len(items)} JARs) |")
 
+          # Also stage a small drop-in zip for existing servers containing only plugins tagged `extras-pack`
+          # plus their world-isolation config folders (decompress straight inside /plugins/ with zero overwrites).
+          manifest = json.loads((ROOT / "plugins.json").read_text(encoding="utf-8"))
+          extras_outputs = {p["output"] for p in manifest["plugins"] if p.get("bundle_tag") == "extras-pack"}
+          extras_dir = DIST / "extras-pack"
+          extras_dir.mkdir(parents=True)
+          extras_count = 0
+          for jar in sorted(jars, key=lambda p: p.name.lower()):
+              if jar.name in extras_outputs:
+                  shutil.copy2(jar, extras_dir / jar.name)
+                  extras_count += 1
+          for cfg_sub in ("DonutAuctionHouse", "AxTrade", "AxGraves"):
+              src_sub = ROOT / "plugins" / cfg_sub
+              if src_sub.is_dir():
+                  shutil.copytree(src_sub, extras_dir / cfg_sub)
+          extras_size = sum(f.stat().st_size for f in extras_dir.rglob("*") if f.is_file())
+          summary.append(
+              f"| `extras-pack.zip` | {extras_size / 1048576:.1f} MiB | Inside `/plugins/` ({extras_count} new JARs + safe configs — drop-in for existing servers) |"
+          )
+
           summary.extend(["", "### Plugin JARs included", "", "| File | Size | SHA-256 (prefix) |", "|---|---:|---|"])
           for jar in sorted(jars, key=lambda p: p.name.lower()):
               digest = hashlib.sha256(jar.read_bytes()).hexdigest()[:16]
@@ -243,6 +263,14 @@ jobs:
         with:
           name: 6-plugins-part4
           path: dist/plugins-part4/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload extras-pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: extras-pack
+          path: dist/extras-pack/
           compression-level: 0
           retention-days: 7
 

@@ -122,6 +122,18 @@ groups:
       - crawl
       # DiscordSRV
       - discord
+      # ExcellentCrates (admin subcommands require OP permissions)
+      - crate
+      - crates
+      # DonutAuctionHouse (blocked in lobby & pvp via WorldGuard + LuckPerms)
+      - ah
+      - auction
+      - auctionhouse
+      # AxTrade (blocked in lobby & pvp via WorldGuard + LuckPerms + config)
+      - trade
+      # AxGraves (list own Survival graves; graves disabled in lobby & pvp)
+      - grave
+      - graves
     subcommands: []
   vip:
     commands:

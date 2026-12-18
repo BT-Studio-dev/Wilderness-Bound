@@ -351,6 +351,78 @@
       "description": "UUID/IP bans, mutes, warns, history, and alt detection with Floodgate support (1.2.0-M1+)."
     },
     {
+      "name": "NightCore",
+      "category": "library",
+      "source": "modrinth",
+      "project": "nightcore",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "nightcore.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Required library engine for ExcellentCrates (no PacketEvents needed)."
+    },
+    {
+      "name": "ExcellentCrates",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "excellentcrates",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "ExcellentCrates.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Crates with in-game GUI editor (/crate editor) and virtual keys. Uses existing DecentHolograms labels (no PacketEvents)."
+    },
+    {
+      "name": "DonutAuctionHouse",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "donut-auction",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "DonutAuctionHouse.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Player auction house (/ah) with Buy It Now, bids, shulker preview, and VaultUnlocked support (Survival only)."
+    },
+    {
+      "name": "ajLeaderboards",
+      "category": "cosmetics",
+      "source": "modrinth",
+      "project": "ajleaderboards",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "ajLeaderboards.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Lightweight top-player leaderboards for PlaceholderAPI and DecentHolograms."
+    },
+    {
+      "name": "AxTrade",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "axtrade",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "AxTrade.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Safe player-to-player trading (/trade or shift-right-click) with SQLite/H2 logs (Survival only)."
+    },
+    {
+      "name": "AxGraves",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "axgraves",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "AxGraves.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Lightweight death graves storing dropped items/XP in Survival (disabled in lobby & pvp)."
+    },
+    {
       "name": "ChunkyBorder",
       "category": "worlds",
       "source": "modrinth",

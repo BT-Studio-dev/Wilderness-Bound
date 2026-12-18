@@ -150,6 +150,16 @@ plugins/EconomyShopGUI/
 plugins/FancyNpcs/
 plugins/DecentHolograms/
 plugins/GSit/
+# Extras pack runtime data & databases (keep only our world-isolation config.yml files tracked)
+plugins/nightcore/
+plugins/ExcellentCrates/
+plugins/ajLeaderboards/
+plugins/DonutAuctionHouse/*
+!plugins/DonutAuctionHouse/config.yml
+plugins/AxTrade/*
+!plugins/AxTrade/config.yml
+plugins/AxGraves/*
+!plugins/AxGraves/config.yml
 
 # OS & editor files
 .DS_Store
