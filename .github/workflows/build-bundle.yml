@@ -61,20 +61,44 @@ jobs:
 
       - name: Verify downloaded JARs and required configs
         run: |
-          set -euo pipefail
-          test -f server.jar
-          unzip -tq server.jar
-          for w in lobby pvp survival; do
-            test -f "plugins/WorldGuard/worlds/${w}/regions.yml"
-          done
-          test -f "plugins/WorldEdit/schematics/.gitkeep"
-          jar_count=0
-          for jar in plugins/*.jar; do
-            test -f "$jar"
-            unzip -tq "$jar"
-            jar_count=$((jar_count + 1))
-          done
-          echo "Verified server.jar + ${jar_count} plugin JARs (all valid archives)."
+          python3 - <<'PY'
+          import pathlib, sys, zipfile
+
+          for req in (
+              "server.jar",
+              "plugins/WorldGuard/worlds/lobby/regions.yml",
+              "plugins/WorldGuard/worlds/pvp/regions.yml",
+              "plugins/WorldGuard/worlds/survival/regions.yml",
+              "plugins/WorldEdit/schematics/.gitkeep",
+          ):
+              if not pathlib.Path(req).is_file():
+                  print(f"::error::Missing required file: {req}")
+                  sys.exit(1)
+
+          targets = [pathlib.Path("server.jar")] + sorted(pathlib.Path("plugins").glob("*.jar"))
+          if len(targets) <= 1:
+              print("::error::No plugin JARs found in plugins/")
+              sys.exit(1)
+
+          failed = []
+          for jar in targets:
+              try:
+                  with zipfile.ZipFile(jar, "r") as zf:
+                      names = zf.namelist()
+                      if not names:
+                          raise ValueError("empty archive")
+                      bad = zf.testzip()
+                      if bad is not None:
+                          raise ValueError(f"CRC mismatch on {bad}")
+                  print(f"[ok] {jar} ({jar.stat().st_size / 1048576:.2f} MiB, {len(names)} entries)")
+              except Exception as exc:
+                  print(f"::error::Invalid JAR {jar}: {exc}")
+                  failed.append(f"{jar}: {exc}")
+
+          if failed:
+              sys.exit(1)
+          print(f"::notice::Verified server.jar + {len(targets) - 1} plugin JARs cleanly.")
+          PY
 
       - name: Stage single-zip artifacts (< 85 MiB each for web uploaders)
         id: stage
