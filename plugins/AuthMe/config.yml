@@ -61,7 +61,8 @@ settings:
     registerTimeout: 120
     # Disabled because GrimAC shades PacketEvents privately (AuthMe requires a standalone PacketEvents JAR).
     ProtectInventoryBeforeLogIn: false
-    DenyTabCompleteBeforeLogin: true
+    # Disabled for the same reason; CommandWhitelist + send-namespaced: false already filter commands.
+    DenyTabCompleteBeforeLogin: false
     # Multiverse-Core owns join spawning (w:lobby); keep AuthMe aligned with Multiverse.
     teleportUnAuthedToSpawn: true
     ForceSpawnLocOnJoin:

@@ -135,5 +135,9 @@ jobs:
           builder = yaml.safe_load(pathlib.Path("plugins/LuckPerms/yaml-storage/groups/builder.yml").read_text(encoding="utf-8"))
           if not any(isinstance(e, dict) and "mv.bypass.gamemode.lobby" in e for e in builder.get("permissions", [])):
               sys.exit("builder.yml must grant mv.bypass.gamemode.lobby (Multiverse-Core 5 requires the world name suffix).")
-          print("[ok] plugins.json, gamerules, TAB condition, WorldGuard, LibertyBans, and builder permissions")
+          fg = yaml.safe_load(pathlib.Path("plugins/floodgate/config.yml").read_text(encoding="utf-8"))
+          fg_metrics = fg.get("metrics") or {}
+          if not isinstance(fg_metrics.get("enabled"), bool) or not fg_metrics.get("uuid"):
+              sys.exit("plugins/floodgate/config.yml must define metrics.enabled and metrics.uuid (Floodgate 2.2.x NPE otherwise).")
+          print("[ok] plugins.json, gamerules, TAB condition, WorldGuard, LibertyBans, Floodgate, and builder permissions")
           PY
