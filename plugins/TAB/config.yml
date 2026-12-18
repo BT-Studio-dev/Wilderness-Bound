@@ -42,7 +42,7 @@ playerlist-objective:
 belowname-objective:
   enabled: true
   value: '%health%'
-  fancy-value: '&c%health% ❤'
+  fancy-value: '&c%health%'
   fancy-value-default: '20'
   title: '&c❤'
   # Must match the replaced %world% output from placeholder-output-replacements below.
