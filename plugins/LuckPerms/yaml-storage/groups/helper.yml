@@ -11,7 +11,7 @@ permissions:
 - essentials.seen
 - essentials.tp
 - essentials.socialspy
-- essentials.checkban
+- essentials.seen.banreason
 - grim.alerts
 - grim.alerts.enable-on-join
 - grim.profile

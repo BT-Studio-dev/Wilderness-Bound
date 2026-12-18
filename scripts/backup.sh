@@ -46,6 +46,9 @@ tar -C "$ROOT_DIR" -czf "$archive" \
   --exclude='plugins/SkinsRestorer/skins' \
   --exclude='plugins/LuckPerms/libs' \
   --exclude='plugins/LuckPerms/yaml-storage/actions.log' \
+  --exclude='plugins/GrimAC/logs' \
+  --exclude='plugins/GrimAC/grimac.db*' \
+  --exclude='plugins/AntiRedstoneClock-Remastered/debug-logs' \
   --exclude='*/session.lock' \
   "${items[@]}"
 

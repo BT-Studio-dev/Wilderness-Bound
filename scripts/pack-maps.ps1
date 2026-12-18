@@ -91,9 +91,20 @@ try {
 
     if (Test-Path $Out) { Remove-Item -Path $Out -Force }
     Write-Host "==> Creating $Out"
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $outFull = [System.IO.Path]::GetFullPath($Out)
-    [System.IO.Compression.ZipFile]::CreateFromDirectory($Stage, $outFull, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+    $stagePrefix = $Stage.TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
+    # Write forward-slash (/) entry names so Linux hosts (Altare/Pterodactyl) extract folders cleanly on PowerShell 5.1.
+    $zip = [System.IO.Compression.ZipFile]::Open($outFull, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($f in Get-ChildItem -Path $Stage -Recurse -File -Force) {
+            $entryName = $f.FullName.Substring($stagePrefix.Length).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    } finally {
+        $zip.Dispose()
+    }
     $sizeMb = [math]::Round((Get-Item $outFull).Length / 1MB, 2)
     Write-Host "Done! Saved $outFull ($sizeMb MB)"
     Write-Host 'Upload this zip to Altare -> Files (or SFTP), click Unarchive, then follow scripts/paste-maps-commands.txt.'

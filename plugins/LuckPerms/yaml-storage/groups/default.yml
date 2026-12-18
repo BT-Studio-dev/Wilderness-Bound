@@ -115,9 +115,8 @@ permissions:
 - pvpmanager.command.pvp
 - pvpmanager.command.pvpstatus
 - pvpmanager.command.tag
-# GriefPrevention (active only in survival)
+# GriefPrevention (active only in survival; /claimslist for own claims requires no permission node)
 - griefprevention.createclaims
-- griefprevention.claimslist
 - griefprevention.trapped
 # Defense-in-depth: hide/block plugin & version commands even if CommandWhitelist is paused
 - bukkit.command.plugins:

@@ -98,3 +98,28 @@ jobs:
             exit 1
           fi
           echo "[ok] WorldGuard regions & .gitignore"
+
+      - name: Check plugins.json uniqueness, gamerules, and TAB condition
+        run: |
+          if grep -Eq '^mv gamerule set [a-z]+[A-Z]' scripts/world-setup-commands.txt; then
+            echo "Error: camelCase gamerule found in scripts/world-setup-commands.txt (Paper 26.3 uses snake_case)." >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, pathlib, sys, yaml
+          manifest = json.loads(pathlib.Path("plugins.json").read_text(encoding="utf-8"))
+          names, outputs = set(), set()
+          for p in manifest["plugins"]:
+              n, o = p["name"].lower(), p["output"].lower()
+              if n in names:
+                  sys.exit(f"Duplicate plugin name in plugins.json: {p['name']}")
+              if o in outputs:
+                  sys.exit(f"Duplicate plugin output in plugins.json: {p['output']}")
+              names.add(n); outputs.add(o)
+          tab = yaml.safe_load(pathlib.Path("plugins/TAB/config.yml").read_text(encoding="utf-8"))
+          pvp_label = tab.get("placeholder-output-replacements", {}).get("%world%", {}).get("pvp", "pvp")
+          cond = tab.get("belowname-objective", {}).get("disable-condition", "")
+          if cond != f"%world%!={pvp_label}":
+              sys.exit(f"TAB belowname disable-condition ({cond!r}) must match replaced %world% output ({pvp_label!r}).")
+          print("[ok] plugins.json, gamerules, and TAB condition")
+          PY

@@ -45,7 +45,8 @@ belowname-objective:
   fancy-value: '&c%health% ❤'
   fancy-value-default: '20'
   title: '&c❤'
-  disable-condition: '%world%!=pvp'
+  # Must match the replaced %world% output from placeholder-output-replacements below.
+  disable-condition: '%world%!=&4PvP'
   view-distance: 24
 
 prevent-spectator-effect:
@@ -86,8 +87,7 @@ conditions: {}
 
 placeholder-refresh-intervals:
   default-refresh-interval: 1500
-  '%player_ping%': 3000
-  '%player_health%': 250
+  '%ping%': 3000
   '%health%': 250
 
 assign-groups-by-permissions: false

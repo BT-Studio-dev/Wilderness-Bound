@@ -14,6 +14,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# Ensure TLS 1.2 is enabled on Windows PowerShell 5.1 / Windows 7 for HTTPS API calls.
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 $RootDir = Split-Path -Parent $PSScriptRoot
 $ManifestPath = Join-Path $RootDir 'plugins.json'
@@ -119,7 +121,8 @@ if (-not $PaperOnly) {
                 $versions = Get-Json "https://api.modrinth.com/v2/project/$($p.project)/version?loaders=$qLoaders&game_versions=$qGv"
                 $chosen = $versions | Sort-Object `
                     @{ Expression = { if ($_.version_type -eq 'release') { 0 } elseif ($_.version_type -eq 'beta') { 1 } else { 2 } } }, `
-                    @{ Expression = { if ($_.loaders -contains 'paper') { 0 } elseif ($_.loaders -contains 'spigot') { 1 } else { 2 } } } |
+                    @{ Expression = { if ($_.loaders -contains 'paper') { 0 } elseif ($_.loaders -contains 'spigot') { 1 } else { 2 } } }, `
+                    @{ Expression = { -([datetime]$_.date_published).Ticks } } |
                     Select-Object -First 1
                 if (-not $chosen) { throw "No Modrinth file for $($p.project) (mc=$($p.game_version))" }
                 $file = ($chosen.files | Where-Object { $_.primary } | Select-Object -First 1)

@@ -5,8 +5,6 @@
 command-block-overrides: []
 ignore-vanilla-permissions: false
 aliases:
-  icanhasbukkit:
-    - version $1-
   lobby:
     - mv tp lobby
   hub:
@@ -21,3 +19,5 @@ aliases:
     - mv tp pvp
   spawn:
     - mv spawn
+  rtp:
+    - tpr

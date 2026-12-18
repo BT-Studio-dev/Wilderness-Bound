@@ -106,6 +106,20 @@ groups:
       # SkinsRestorer
       - skin
       - skins
+      # Optional plugins — uncomment only the ones you install:
+      # EconomyShopGUI:
+      # - shop
+      # - sellall
+      # - sellgui
+      # QuickShop-Hikari:
+      # - qs
+      # - quickshop
+      # GSit:
+      # - sit
+      # - lay
+      # - crawl
+      # DiscordSRV:
+      # - discord
     subcommands: []
   vip:
     commands:
@@ -129,6 +143,7 @@ groups:
       - gm
       - gmc
       - gms
+      - gma
       - gamemode
       - /wand
       - /pos1
@@ -166,7 +181,10 @@ groups:
       - grim
       - grimac
       - socialspy
-      - checkban
+      # Optional (LibertyBans):
+      # - checkban
+      # - checkmute
+      # - history
     subcommands: []
   mod:
     commands:
@@ -183,4 +201,10 @@ groups:
       - ignoreclaims
       - arcm
       - antiredstoneclock
+      # Optional (CoreProtect / LibertyBans):
+      # - co
+      # - coreprotect
+      # - warn
+      # - ipban
+      # - ipmute
     subcommands: []
