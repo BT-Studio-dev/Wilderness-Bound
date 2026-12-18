@@ -38,6 +38,8 @@ GriefPrevention:
       pvp: false
     ProtectFreshSpawns: false
     PunishLogout: false
+    # Set to 0 because PvPManager handles combat tagging and combat-log punishment.
+    CombatTimeoutSeconds: 0
     ProtectPlayersInLandClaims:
       PlayerOwnedClaims: true
       AdministrativeClaims: true
