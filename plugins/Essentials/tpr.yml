@@ -2,7 +2,9 @@
 # Max range defaults to half of the world's border (4000 blocks in `survival`).
 # Low cache-threshold keeps chunk-loading spikes minimal on 125% CPU.
 
-default-location: '{world}'
+# Pin default-location to 'survival' so running /rtp from lobby, pvp, or nether
+# (e.g. by staff/OP) never falls back to an unconfigured world with a 30M radius.
+default-location: 'survival'
 find-attempts: 8
 cache-threshold: 4
 locations:
