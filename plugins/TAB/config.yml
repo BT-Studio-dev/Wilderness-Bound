@@ -7,13 +7,13 @@ header-footer:
     default:
       header:
         - ''
-        - '&2&lWILDERNESS-BOUND'
-        - '&7Survival &8| &cPvP &8| &bLobby'
+        - '&a&lWILDERNESS-BOUND'
+        - '&aSurvival &8| &cPvP &8| &bLobby'
         - ''
       footer:
         - ''
         - '&7Online: &a%online% &8| &7World: %world% &8| &7Ping: &e%ping%ms'
-        - '&8/lobby  •  /survival  •  /pvp'
+        - '&b/lobby &8• &a/survival &8• &c/pvp'
         - ''
 
 tablist-name-formatting:
@@ -63,10 +63,10 @@ scoreboard:
   delay-on-join-milliseconds: 0
   scoreboards:
     scoreboard-1.20.3+:
-      title: '&2&lWILDERNESS-BOUND'
+      title: '&a&lWILDERNESS-BOUND'
       display-condition: '%player-version-id%>=765;%bedrock%=false'
       lines:
-        - '&7%date%'
+        - '&7%date% &8| &7%time%'
         - ''
         - '&7Player:||&f%player%'
         - '&7Rank:||%group%'
@@ -76,11 +76,11 @@ scoreboard:
         - '&7Online:||&a%online%'
         - '&7Here:||&a%worldonline%'
         - ''
-        - '&8/lobby  /survival  /pvp'
+        - '&b/lobby &a/survival &c/pvp'
     scoreboard:
-      title: '&2&lWILDERNESS-BOUND'
+      title: '&a&lWILDERNESS-BOUND'
       lines:
-        - '&7%date%'
+        - '&7%date% &8| &7%time%'
         - ''
         - '&7Player: &f%player%'
         - '&7Rank: %group%'
@@ -90,7 +90,7 @@ scoreboard:
         - '&7Online: &a%online%'
         - '&7Here: &a%worldonline%'
         - ''
-        - '&8/lobby /survival /pvp'
+        - '&b/lobby &a/survival &c/pvp'
 
 layout:
   enabled: false
@@ -104,7 +104,7 @@ global-playerlist:
 
 placeholders:
   date-format: 'yyyy-MM-dd'
-  time-format: '[HH:mm]'
+  time-format: 'HH:mm'
   time-offset: 0
   register-tab-expansion: false
   locale: en-US

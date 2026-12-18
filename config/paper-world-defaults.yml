@@ -12,7 +12,7 @@ anticheat:
     engine-mode: 1
     max-block-height: 64
 chunks:
-  delay-chunk-unloads-by: 3s
+  delay-chunk-unloads-by: 8s
   entity-per-chunk-save-limit:
     area_effect_cloud: 4
     arrow: 16
