@@ -190,13 +190,22 @@ jobs:
               if jar.name in extras_outputs:
                   shutil.copy2(jar, extras_dir / jar.name)
                   extras_count += 1
-          for cfg_sub in ("DonutAuctionHouse", "AxTrade", "AxGraves"):
+          for cfg_sub in ("DonutAuctionHouse", "AxTrade", "AxGraves", "ExcellentCrates"):
               src_sub = ROOT / "plugins" / cfg_sub
               if src_sub.is_dir():
                   shutil.copytree(src_sub, extras_dir / cfg_sub)
           extras_size = sum(f.stat().st_size for f in extras_dir.rglob("*") if f.is_file())
           summary.append(
               f"| `extras-pack.zip` | {extras_size / 1048576:.1f} MiB | Inside `/plugins/` ({extras_count} new JARs + safe configs — drop-in for existing servers) |"
+          )
+
+          # Standalone tiny drop-in zip with only ExcellentCrates v7 objects/ (decompress inside /plugins/ExcellentCrates/)
+          crates_src = ROOT / "plugins" / "ExcellentCrates" / "objects"
+          crates_dir = DIST / "crates-config"
+          shutil.copytree(crates_src, crates_dir / "objects")
+          crates_size = sum(f.stat().st_size for f in crates_dir.rglob("*") if f.is_file())
+          summary.append(
+              f"| `crates-config.zip` | {crates_size / 1024:.1f} KiB | Inside `/plugins/ExcellentCrates/` *(delete old `objects/` folder while server is stopped, then decompress)* |"
           )
 
           summary.extend(["", "### Plugin JARs included", "", "| File | Size | SHA-256 (prefix) |", "|---|---:|---|"])
@@ -272,6 +281,14 @@ jobs:
           name: extras-pack
           path: dist/extras-pack/
           compression-level: 0
+          retention-days: 7
+
+      - name: Upload crates-config
+        uses: actions/upload-artifact@v4
+        with:
+          name: crates-config
+          path: dist/crates-config/
+          compression-level: 6
           retention-days: 7
 
   release:

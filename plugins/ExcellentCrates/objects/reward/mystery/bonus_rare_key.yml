@@ -1,0 +1,25 @@
+base:
+  weight: 22.0
+preview:
+  name: '<light_purple>1x Rare Key</light_purple>'
+  lore:
+    - '<gray>Chance weight: <white>22%</white></gray>'
+  icon:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:trial_key"}'
+      data_version: 5023
+    amount: 1
+  use_item_data: false
+Rarity:
+  enabled: false
+  rarity_id: 'null'
+commands:
+  enabled: true
+  give_mode: NORMAL
+  iterations: 1
+  bundles:
+    b1:
+      commands:
+        - 'cratekey give %player_name% rarekey 1'
+      weight: 100.0

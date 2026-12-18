@@ -1,0 +1,25 @@
+base:
+  weight: 40.0
+preview:
+  name: '<green>$2,500</green>'
+  lore:
+    - '<gray>Chance weight: <white>40%</white></gray>'
+  icon:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:diamond"}'
+      data_version: 5023
+    amount: 1
+  use_item_data: false
+Rarity:
+  enabled: false
+  rarity_id: 'null'
+commands:
+  enabled: true
+  give_mode: NORMAL
+  iterations: 1
+  bundles:
+    b1:
+      commands:
+        - 'eco give %player_name% 2500'
+      weight: 100.0

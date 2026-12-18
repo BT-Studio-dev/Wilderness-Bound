@@ -1,0 +1,25 @@
+base:
+  weight: 8.0
+preview:
+  name: '<gold>1x Legendary Key</gold>'
+  lore:
+    - '<gray>Chance weight: <white>8%</white></gray>'
+  icon:
+    provider: vanilla
+    snbt:
+      content: '{count:1,id:"minecraft:ominous_trial_key"}'
+      data_version: 5023
+    amount: 1
+  use_item_data: false
+Rarity:
+  enabled: false
+  rarity_id: 'null'
+commands:
+  enabled: true
+  give_mode: NORMAL
+  iterations: 1
+  bundles:
+    b1:
+      commands:
+        - 'cratekey give %player_name% legendarykey 1'
+      weight: 100.0
