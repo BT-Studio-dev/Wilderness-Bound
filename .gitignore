@@ -151,6 +151,7 @@ plugins/FancyNpcs/
 plugins/DecentHolograms/
 plugins/GSit/
 # Extras pack runtime data & databases (keep only our world-isolation config.yml files tracked)
+plugins/packetevents/
 plugins/nightcore/
 plugins/ExcellentCrates/
 plugins/ajLeaderboards/

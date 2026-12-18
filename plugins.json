@@ -351,6 +351,18 @@
       "description": "UUID/IP bans, mutes, warns, history, and alt detection with Floodgate support (1.2.0-M1+)."
     },
     {
+      "name": "PacketEvents",
+      "category": "library",
+      "source": "modrinth",
+      "project": "packetevents",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "PacketEvents.jar",
+      "optional": false,
+      "bundle_tag": "extras-pack",
+      "description": "Required by ExcellentCrates 7.4.0 backend (GrimAC relocates its own shaded copy, so no conflict); also enables QuickShop virtual display items."
+    },
+    {
       "name": "NightCore",
       "category": "library",
       "source": "modrinth",
@@ -360,7 +372,7 @@
       "output": "nightcore.jar",
       "optional": false,
       "bundle_tag": "extras-pack",
-      "description": "Required library engine for ExcellentCrates (no PacketEvents needed)."
+      "description": "Required library engine for ExcellentCrates."
     },
     {
       "name": "ExcellentCrates",
@@ -372,7 +384,7 @@
       "output": "ExcellentCrates.jar",
       "optional": false,
       "bundle_tag": "extras-pack",
-      "description": "Crates with in-game GUI editor (/crate editor) and virtual keys. Uses existing DecentHolograms labels (no PacketEvents)."
+      "description": "Crates with in-game GUI editor (/crate editor) and virtual keys. Requires NightCore and standalone PacketEvents in v7.4.0."
     },
     {
       "name": "DonutAuctionHouse",
