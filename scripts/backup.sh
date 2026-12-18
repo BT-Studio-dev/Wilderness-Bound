@@ -42,6 +42,8 @@ tar -C "$ROOT_DIR" -czf "$archive" \
   --exclude='plugins/update' \
   --exclude='plugins/spark' \
   --exclude='plugins/bStats' \
+  --exclude='plugins/FancyAnalytics' \
+  --exclude='plugins/faststats' \
   --exclude='plugins/Geyser-Spigot/cache' \
   --exclude='plugins/SkinsRestorer/cache' \
   --exclude='plugins/SkinsRestorer/skins' \
@@ -53,6 +55,7 @@ tar -C "$ROOT_DIR" -czf "$archive" \
   --exclude='plugins/CoreProtect/*.log' \
   --exclude='plugins/QuickShop-Hikari/logs' \
   --exclude='plugins/QuickShop-Hikari/cache' \
+  --exclude='plugins/QuickShop-Hikari/qs.log*' \
   --exclude='plugins/EconomyShopGUI/logs' \
   --exclude='plugins/DiscordSRV/debug*' \
   --exclude='plugins/LibertyBans/logs' \

@@ -66,6 +66,7 @@ jobs:
 
           for req in (
               "server.jar",
+              "plugins/LibertyBans/config.yml",
               "plugins/WorldGuard/worlds/lobby/regions.yml",
               "plugins/WorldGuard/worlds/pvp/regions.yml",
               "plugins/WorldGuard/worlds/survival/regions.yml",

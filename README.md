@@ -6,11 +6,11 @@ Ready-to-deploy **Paper 26.3** Minecraft server configuration with **Java + Bedr
 | --- | --- | --- |
 | **CPU** | **125%** (1.25 vCPU) | `io-threads: 1`, `worker-threads: 1`, `netty-threads: 2`, `simulation-distance=3`, `player-max-chunk-generate-rate: 12`, `ALTERNATE_CURRENT` redstone + `AntiRedstoneClock-Remastered`, tight mob/activation/despawn limits |
 | **RAM** | **4 GB** (4096 MB) | `-Xms3072M -Xmx3072M` (~1 GB headroom for metaspace, Netty, Geyser & OS/OOM safety), Java 25 `-XX:+UseCompactObjectHeaders`, `view-distance=5`, `delay-chunk-unloads-by: 3s`, `region-file-cache-size: 128` |
-| **Disk** | **15 GB** | `region-file-compression=deflate`, void `lobby`, superflat `pvp`, bounded worlds (~4–7.5 GB live total, leaving ~7.5–11 GB headroom for backups & logs) |
+| **Disk** | **15 GB** | `region-file-compression=deflate`, void `lobby` & `pvp` (VoidGen), bounded worlds (~4–7.5 GB live total, leaving ~7.5–11 GB headroom for backups & logs) |
 | **Java** | **Java 25 (LTS)** | Required by Paper 26.3 (`ghcr.io/pterodactyl/yolks:java_25` or Eclipse Temurin 25) |
 | **Players** | Up to **20** | Comfortably fits 4 GB RAM & 1.25 vCPU with Geyser active (for ≤10 players you may raise `view-distance=7`, `simulation-distance=5`) |
 
-> **New to this server?** Open **[`GUIDE.md`](GUIDE.md)** for the complete all-in-one notebook (step-by-step setup, how to check everything works, every command, all 8 roles, all 23 plugins, every file, and quick fixes).
+> **New to this server?** Open **[`GUIDE.md`](GUIDE.md)** for the complete all-in-one notebook (step-by-step setup, how to check everything works, every command, all 8 roles, all 32 plugins, every file, and quick fixes).
 
 > **Why are `.jar` files not committed to Git?**
 > Server and plugin binaries (`server.jar`, `plugins/*.jar`) are kept out of Git and fetched directly from official upstream APIs (PaperMC Fill v3, GeyserMC v2, GitHub Releases, Modrinth, LuckPerms, EssentialsX CI) with checksum verification via `scripts/install.sh` / `scripts/install.ps1`, Docker, or the one-click **Build server bundle** GitHub Action.
@@ -22,8 +22,8 @@ Ready-to-deploy **Paper 26.3** Minecraft server configuration with **Java + Bedr
 ### Option A — Pterodactyl / Game Panel (Recommended)
 
 1. **Build a ready-to-upload zip** (no terminal needed):
-   - Open the **Actions** tab in GitHub → **Build server bundle** → **Run workflow**.
-   - Download the `wilderness-bound-paper-26.3` zip artifact, upload it to your panel's **File Manager**, and click **Unarchive**.
+   - Open the **Actions** tab in GitHub → **Build server bundle** → latest green run (or click **Run workflow**).
+   - Download the split single-`.zip` artifacts (each **< 100 MiB**): extract `2-server-and-configs.zip` into `/` and `3-plugins-part1.zip`..`5-plugins-part3.zip` inside `/plugins/` *(for config-only updates on an existing server, download only `1-configs-only.zip` and overwrite via SFTP)*.
    - *(Alternatively, run `./scripts/install.sh` on a PC/VPS and upload the resulting folder via SFTP.)*
 2. **Select Java 25**:
    - Under **Startup → Docker Image**, choose **Java 25** (`ghcr.io/pterodactyl/yolks:java_25`).
@@ -46,7 +46,7 @@ Requirements: **Java 25**, `curl`, `jq`.
 
 ```bash
 chmod +x start.sh scripts/*.sh
-./scripts/install.sh              # Add --with-optional for ViaBackwards, GrimAC, ChunkyBorder
+./scripts/install.sh              # Add --with-optional for ChunkyBorder
 nano eula.txt                     # Set eula=true
 ./start.sh
 ```
@@ -138,17 +138,18 @@ Once the console prints `Done (...)! For help, type "help"`:
 
 ## 4. Plugins Included
 
-All plugins are defined in **`plugins.json`** (23 core + 2 optional; **spark** is built into Paper 26.3):
+All plugins are defined in **`plugins.json`** (32 core + 1 optional; **spark** is built into Paper 26.3):
 
-- **Crossplay**: `Geyser-Spigot`, `Floodgate-Spigot`, `ViaVersion` *(lets Java 26.4/26.4.1 launcher clients join Paper 26.3)*
+- **Crossplay**: `Geyser-Spigot`, `Floodgate-Spigot`, `ViaVersion` *(newer Java clients)*, `ViaBackwards` *(older Java clients)*
 - **Offline Auth & Skins**: `AuthMeReloaded` *(Paper build — `/register` & `/login` with BCrypt, SQLite, 15m same-IP session)*, `SkinsRestorer` *(restores offline skins, `/skin` & `/skins`, native Floodgate hook)*
-- **Anti-Cheat, Anti-Clock & Command Hiding**: `GrimAC` *(async movement/combat anti-cheat, auto-exempts Bedrock/Floodgate, tuned for high-ping tolerance)*, `AntiRedstoneClock-Remastered` *(stops laggy redstone/observer/piston/comparator/hopper clocks in survival)*, `CommandWhitelist` *(hides & blocks admin/plugin commands and tab-completion from members)*
+- **Anti-Cheat, Moderation & Command Hiding**: `GrimAC` *(async movement/combat anti-cheat, auto-exempts Bedrock/Floodgate, tuned for high-ping tolerance)*, `LibertyBans` *(UUID/IP bans, mutes, warns, history, alt detection; `MIXED` UUID resolution for offline-mode + Floodgate)*, `CoreProtect` *(block/chest inspect & rollback; run `/co purge t:30d` periodically)*, `AntiRedstoneClock-Remastered` *(stops laggy redstone/observer/piston/comparator/hopper clocks in survival)*, `CommandWhitelist` *(hides & blocks admin/plugin commands and tab-completion from members)*
 - **Worlds**: `Multiverse-Core` 5, `Multiverse-Inventories` 5, `Multiverse-Portals` 5, `VoidGen`
 - **Permissions & APIs**: `LuckPerms` (YAML storage), `VaultUnlocked`, `PlaceholderAPI`
 - **Protection**: `WorldEdit`, `WorldGuard`, `GriefPrevention` *(enabled only in `survival`)*
-- **Gameplay & PvP**: `PvPManager`, `EssentialsX`, `EssentialsXChat` *(no `EssentialsXSpawn` — Multiverse-Core owns spawning/respawning)*
-- **UI & Performance**: `TAB`, `Chunky`, plus built-in `spark`
-- **Optional** (`--with-optional`): `ViaBackwards` (older Java clients), `ChunkyBorder`
+- **Economy**: `EconomyShopGUI` *(`/shop` GUI with Bedrock forms; blocked in `lobby` & `pvp`)*, `QuickShop-Hikari` *(player chest shops in `survival`)*
+- **Gameplay, PvP & Social**: `PvPManager`, `EssentialsX`, `EssentialsXChat` *(no `EssentialsXSpawn` — Multiverse-Core owns spawning/respawning)*, `GSit` *(`/sit`, `/lay`, `/crawl`; blocked in `pvp`)*, `DiscordSRV` *(Minecraft ↔ Discord chat bridge)*
+- **UI & Performance**: `TAB`, `FancyNpcs` *(clickable NPCs)*, `DecentHolograms` *(floating text signs)*, `Chunky`, plus built-in `spark`
+- **Optional** (`--with-optional`): `ChunkyBorder`
 
 ---
 

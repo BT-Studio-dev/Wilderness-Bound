@@ -11,7 +11,7 @@ regions:
         priority: 0
         flags:
             block-trampling: deny
-            blocked-cmds: [/shop, /sellall, /sellgui, /sellhand, /qs, /quickshop, /cshop, /chestshop, /sit, /lay, /crawl, /gsit, /glay, /gcrawl]
+            blocked-cmds: [/shop, /sellall, /sellgui, /sellhand, /qs, /quickshop, /cshop, /chestshop, /sit, /gsit, /lay, /glay, /layback, /glayback, /legsup, /glegsup, /bellyflop, /gbellyflop, /spin, /gspin, /crawl, /gcrawl]
             build: deny
             creeper-explosion: deny
             crop-growth: deny

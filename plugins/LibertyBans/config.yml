@@ -1,0 +1,12 @@
+# LibertyBans configuration — Wilderness-Bound (offline-mode Java + Floodgate Bedrock)
+# Unlisted keys inherit LibertyBans 1.2.x defaults automatically when the server loads this file.
+#
+# IMPORTANT: `MIXED` is required when combining `online-mode=false` with Floodgate:
+#   - `ONLINE` (default) queries Mojang's web API for offline Java players and bans the wrong UUID.
+#   - `OFFLINE` hashes `.BedrockName` as an offline UUID instead of using Floodgate's XUID.
+#   - `MIXED` resolves online/Floodgate players directly and previously-seen players from
+#     LibertyBans' own database without ever querying Mojang's web API.
+# (Run `/libertybans reload` after editing, or restart the server.)
+
+player-uuid-resolution:
+  server-type: MIXED

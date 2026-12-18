@@ -24,7 +24,7 @@ permissions:
 - worldguard.region.bypass.lobby:
     context:
       world: lobby
-- mv.bypass.gamemode:
+- mv.bypass.gamemode.lobby:
     context:
       world: lobby
 parents:

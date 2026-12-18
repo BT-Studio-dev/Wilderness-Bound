@@ -118,10 +118,89 @@ permissions:
 # GriefPrevention (active only in survival; /claimslist for own claims requires no permission node)
 - griefprevention.createclaims
 - griefprevention.trapped
-# QuickShop-Hikari (chest shops strictly in survival)
+# QuickShop-Hikari (chest shops strictly in survival; negate default-true nodes in pvp & lobby
+# so players cannot interact with shops or teleport via /qs browse outside survival)
 - quickshop.player:
     context:
       world: survival
+- quickshop.use:
+    value: false
+    context:
+      world: pvp
+- quickshop.browse.teleport:
+    value: false
+    context:
+      world: pvp
+- quickshop.find:
+    value: false
+    context:
+      world: pvp
+- quickshop.preview:
+    value: false
+    context:
+      world: pvp
+- quickshop.fetchmessage:
+    value: false
+    context:
+      world: pvp
+- quickshop.use:
+    value: false
+    context:
+      world: lobby
+- quickshop.browse.teleport:
+    value: false
+    context:
+      world: lobby
+- quickshop.find:
+    value: false
+    context:
+      world: lobby
+- quickshop.preview:
+    value: false
+    context:
+      world: lobby
+- quickshop.fetchmessage:
+    value: false
+    context:
+      world: lobby
+# GSit (all click/pose/crawl nodes default to true; disable in pvp so players cannot
+# double-sneak to shrink their hitbox, click-sit on stairs, or ride opponents during fights)
+- GSit.Sit:
+    value: false
+    context:
+      world: pvp
+- GSit.SitClick:
+    value: false
+    context:
+      world: pvp
+- GSit.PlayerSit:
+    value: false
+    context:
+      world: pvp
+- GSit.Lay:
+    value: false
+    context:
+      world: pvp
+- GSit.LegsUp:
+    value: false
+    context:
+      world: pvp
+- GSit.BellyFlop:
+    value: false
+    context:
+      world: pvp
+- GSit.Spin:
+    value: false
+    context:
+      world: pvp
+- GSit.Crawl:
+    value: false
+    context:
+      world: pvp
+- GSit.CrawlSneak:
+    value: false
+    context:
+      world: pvp
 # EconomyShopGUI (defaults to true everywhere; block in pvp & lobby to prevent
 # selling free /kit pvp gear for infinite money, buying gear mid-PvP, or losing items in lobby)
 - EconomyShopGUI.shop:

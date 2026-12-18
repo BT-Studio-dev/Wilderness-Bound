@@ -129,5 +129,11 @@ jobs:
               for req in ("/shop", "/sellall", "/sellgui"):
                   if req not in blocked:
                       sys.exit(f"WorldGuard {w}/regions.yml must block {req} to protect isolated inventories / PvP.")
-          print("[ok] plugins.json, gamerules, TAB condition, and WorldGuard blocked-cmds")
+          lb = yaml.safe_load(pathlib.Path("plugins/LibertyBans/config.yml").read_text(encoding="utf-8"))
+          if lb.get("player-uuid-resolution", {}).get("server-type") != "MIXED":
+              sys.exit("plugins/LibertyBans/config.yml must set player-uuid-resolution.server-type: MIXED for offline-mode + Floodgate.")
+          builder = yaml.safe_load(pathlib.Path("plugins/LuckPerms/yaml-storage/groups/builder.yml").read_text(encoding="utf-8"))
+          if not any(isinstance(e, dict) and "mv.bypass.gamemode.lobby" in e for e in builder.get("permissions", [])):
+              sys.exit("builder.yml must grant mv.bypass.gamemode.lobby (Multiverse-Core 5 requires the world name suffix).")
+          print("[ok] plugins.json, gamerules, TAB condition, WorldGuard, LibertyBans, and builder permissions")
           PY
