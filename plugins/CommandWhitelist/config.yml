@@ -122,9 +122,10 @@ groups:
       - crawl
       # DiscordSRV
       - discord
-      # ExcellentCrates (admin subcommands require OP permissions)
+      # ExcellentCrates v7 (admin subcommands require OP permissions)
       - crate
       - crates
+      - cratekey
       # DonutAuctionHouse (blocked in lobby & pvp via WorldGuard + LuckPerms)
       - ah
       - auction

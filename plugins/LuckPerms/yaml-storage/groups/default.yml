@@ -245,12 +245,16 @@ permissions:
     value: false
     context:
       world: lobby
-# ExcellentCrates (allow players to inspect their own virtual keys and preview crates)
-- excellentcrates.command.key:
+# ExcellentCrates v7 (allow players to check/redeem virtual keys and preview crates)
+- excellentcrates.crates.command.root:
     value: true
-- excellentcrates.command.key.show:
+- excellentcrates.crates.command.preview:
     value: true
-- excellentcrates.command.preview:
+- excellentcrates.keys.command.root:
+    value: true
+- excellentcrates.keys.command.balance:
+    value: true
+- excellentcrates.keys.command.redeem:
     value: true
 # DonutAuctionHouse, AxTrade & AxGraves (default true; block in pvp & lobby to protect
 # isolated inventories, prevent selling/trading /kit pvp gear, and keep PvP death drops normal)
