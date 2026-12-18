@@ -59,7 +59,7 @@ settings:
     allowMovement: false
     loginTimeout: 90
     registerTimeout: 120
-    # Disabled because GrimAC shades PacketEvents privately (AuthMe requires a standalone PacketEvents JAR).
+    # Keep disabled for lean login menus and consistent Bedrock compatibility.
     ProtectInventoryBeforeLogIn: false
     # Disabled for the same reason; CommandWhitelist + send-namespaced: false already filter commands.
     DenyTabCompleteBeforeLogin: false
