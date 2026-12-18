@@ -104,7 +104,12 @@ if (-not $PaperOnly) {
                 Write-Host "  version $($meta.version)"
             }
             'github-release' {
-                $rel = Get-Json "https://api.github.com/repos/$($p.repo)/releases/latest" -GitHub
+                $incPre = $p.PSObject.Properties['include_prerelease'] -and [bool]$p.include_prerelease
+                if ($incPre) {
+                    $rel = (Get-Json "https://api.github.com/repos/$($p.repo)/releases?per_page=10" -GitHub) | Where-Object { -not $_.draft } | Select-Object -First 1
+                } else {
+                    $rel = Get-Json "https://api.github.com/repos/$($p.repo)/releases/latest" -GitHub
+                }
                 $asset = $rel.assets | Where-Object { $_.name -match $p.asset_regex } | Select-Object -First 1
                 if (-not $asset) { throw "No asset matching /$($p.asset_regex)/ in $($p.repo)@$($rel.tag_name)" }
                 $url = $asset.browser_download_url

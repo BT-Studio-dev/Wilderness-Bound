@@ -261,8 +261,94 @@
       "repo": "ViaVersion/ViaBackwards",
       "asset_regex": "^ViaBackwards-[0-9]+\\.[0-9]+.*\\.jar$",
       "output": "ViaBackwards.jar",
-      "optional": true,
-      "description": "Optional: allows older Java clients (below 26.3) to join."
+      "optional": false,
+      "description": "Allows older Java clients (below 26.3) to join alongside ViaVersion."
+    },
+    {
+      "name": "EconomyShopGUI",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "economyshopgui",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "EconomyShopGUI.jar",
+      "optional": false,
+      "description": "Server /shop GUI with Bedrock form support (blocked in lobby & pvp via LuckPerms + WorldGuard)."
+    },
+    {
+      "name": "QuickShop-Hikari",
+      "category": "economy",
+      "source": "modrinth",
+      "project": "quickshop-hikari",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "QuickShop-Hikari.jar",
+      "optional": false,
+      "description": "Player chest shops in Survival (/qs, /cshop; /shop routes to EconomyShopGUI)."
+    },
+    {
+      "name": "FancyNpcs",
+      "category": "ui",
+      "source": "modrinth",
+      "project": "fancynpcs",
+      "loaders": ["paper"],
+      "game_version": "26.3",
+      "output": "FancyNpcs.jar",
+      "optional": false,
+      "description": "Lightweight packet-based clickable NPCs for Lobby and PvP Arena."
+    },
+    {
+      "name": "DecentHolograms",
+      "category": "ui",
+      "source": "github-release",
+      "repo": "DecentSoftware-eu/DecentHolograms",
+      "asset_regex": "^DecentHolograms-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "DecentHolograms.jar",
+      "optional": false,
+      "description": "Lightweight floating hologram text signs for Lobby and PvP spawn."
+    },
+    {
+      "name": "CoreProtect",
+      "category": "protection",
+      "source": "modrinth",
+      "project": "coreprotect",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "CoreProtect.jar",
+      "optional": false,
+      "description": "Block/chest logging and grief rollback (/co i, /co rollback). Run /co purge t:30d periodically to stay within 15 GB."
+    },
+    {
+      "name": "DiscordSRV",
+      "category": "integration",
+      "source": "github-release",
+      "repo": "DiscordSRV/DiscordSRV",
+      "asset_regex": "^DiscordSRV-Build-[0-9]+\\.[0-9]+.*\\.jar$",
+      "output": "DiscordSRV.jar",
+      "optional": false,
+      "description": "Bridges Minecraft chat and console with your Discord server (configure token in plugins/DiscordSRV/config.yml)."
+    },
+    {
+      "name": "GSit",
+      "category": "gameplay",
+      "source": "modrinth",
+      "project": "gsit",
+      "loaders": ["paper", "spigot", "bukkit"],
+      "game_version": "26.3",
+      "output": "GSit.jar",
+      "optional": false,
+      "description": "Adds /sit, /lay, /crawl, and stair seating (blocked in pvp via WorldGuard)."
+    },
+    {
+      "name": "LibertyBans",
+      "category": "moderation",
+      "source": "github-release",
+      "repo": "A248/LibertyBans",
+      "asset_regex": "^LibertyBans_Release-[0-9]+\\.[0-9]+.*\\.jar$",
+      "include_prerelease": true,
+      "output": "LibertyBans.jar",
+      "optional": false,
+      "description": "UUID/IP bans, mutes, warns, history, and alt detection with Floodgate support (1.2.0-M1+)."
     },
     {
       "name": "ChunkyBorder",

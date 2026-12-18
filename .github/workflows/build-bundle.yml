@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       with_optional:
-        description: 'Include optional plugins (ViaBackwards, ChunkyBorder)'
+        description: 'Include optional plugins (ChunkyBorder)'
         type: boolean
         default: false
       create_release:
