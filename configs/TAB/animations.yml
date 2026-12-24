@@ -3,26 +3,14 @@
 #  Smooth RGB gradients + animated divider bar + rotating info
 # ==========================================================
 
-# --- Video 1: Animated Scoreboard Logo (Emerald -> Mint -> Gold) ---
+# --- Video 1: Compact Non-Clipping Animated Scoreboard Title ---
 scoreboard_logo:
-  interval: 90
+  interval: 150
   texts:
-    - "&#14532D&lᴡ&#1C7B43&lɪ&#25A35A&lʟ&#2ECC71&lᴅ&#4AD284&lᴇ&#65D997&lʀ&#82E0AA&lɴ&#9DCF83&lᴇ&#B8BF5D&ls&#D4AF37&ls&#9CB84A&l &#65C25D&lʙ&#2ECC71&lᴏ&#25A35A&lᴜ&#1C7B43&lɴ&#14532D&lᴅ"
-    - "&#1C7842&lᴡ&#24A158&lɪ&#2DC96F&lʟ&#48D282&lᴅ&#64D895&lᴇ&#80DFA8&lʀ&#9BD086&lɴ&#B6C05F&lᴇ&#D2B039&ls&#A0B849&ls&#68C15C&l &#31CB6F&lʙ&#25A65B&lᴏ&#1D7D45&lᴜ&#14552E&lɴ&#1C7842&lᴅ"
-    - "&#249E57&lᴡ&#2CC66E&lɪ&#46D181&lʟ&#62D894&lᴅ&#7EDFA7&lᴇ&#99D188&lʀ&#B5C162&lɴ&#D0B13B&lᴇ&#A3B747&ls&#6CC15B&ls&#34CA6E&l &#26A85D&lʙ&#1D8046&lᴏ&#15582F&lᴜ&#1B7640&lɴ&#249E57&lᴅ"
-    - "&#2CC46C&lᴡ&#44D180&lɪ&#60D893&lʟ&#7CDEA6&lᴅ&#98D28A&lᴇ&#B3C264&lʀ&#CEB23E&lɴ&#A7B646&lᴇ&#6FC05A&ls&#38CA6D&ls&#26AB5E&l &#1E8247&lʙ&#155A31&lᴏ&#1B733F&lᴜ&#239C56&lɴ&#2CC46C&lᴅ"
-    - "&#43D17F&lᴡ&#5FD792&lɪ&#7ADEA5&lʟ&#96D38D&lᴅ&#B1C366&lᴇ&#CDB340&lʀ&#AAB645&lɴ&#73BF58&lᴇ&#3BC96C&ls&#27AD60&ls&#1E8549&l &#165D32&lʙ&#1A713E&lᴏ&#239954&lᴜ&#2BC16B&lɴ&#43D17F&lᴅ"
-    - "&#5DD791&lᴡ&#79DDA4&lɪ&#94D48F&lʟ&#B0C469&lᴅ&#CBB442&lᴇ&#ADB544&lʀ&#76BF57&lɴ&#3FC86A&lᴇ&#28B061&ls&#1F874A&ls&#165F34&l &#196E3C&lʙ&#229753&lᴏ&#2BBF69&lᴜ&#41D07E&lɴ&#5DD791&lᴅ"
-    - "&#77DDA2&lᴡ&#93D592&lɪ&#AEC56B&lʟ&#C9B545&lᴅ&#B1B543&lᴇ&#7ABE56&lʀ&#42C869&lɴ&#28B262&lᴇ&#1F8A4C&ls&#176235&ls&#196C3B&l &#229451&lʙ&#2ABC68&lᴏ&#3FD07C&lᴜ&#5BD68F&lɴ&#77DDA2&lᴅ"
-    - "&#91D694&lᴡ&#ACC66E&lɪ&#C8B647&lʟ&#B4B441&lᴅ&#7DBE55&lᴇ&#46C768&lʀ&#29B564&lɴ&#208C4D&lᴇ&#176436&ls&#186939&ls&#219250&l &#2ABA67&lʙ&#3DCF7B&lᴏ&#59D68E&lᴜ&#75DDA1&lɴ&#91D694&lᴅ"
-    - "&#ABC770&lᴡ&#C6B74A&lɪ&#B8B340&lʟ&#81BD54&lᴅ&#49C767&lᴇ&#29B765&lʀ&#218F4F&lɴ&#186738&lᴇ&#186738&ls&#218F4F&ls&#29B765&l &#3CCF7A&lʙ&#58D68D&lᴏ&#74DCA0&lᴜ&#8FD796&lɴ&#ABC770&lᴅ"
-    - "&#C4B84C&lᴡ&#BBB33F&lɪ&#84BC52&lʟ&#4DC666&lᴅ&#2ABA67&lᴇ&#219250&lʀ&#186939&lɴ&#176436&lᴇ&#208C4D&ls&#29B564&ls&#3ACE79&l &#56D58C&lʙ&#72DC9F&lᴏ&#8DD899&lᴜ&#A9C872&lɴ&#C4B84C&lᴅ"
-    - "&#BFB23E&lᴡ&#87BC51&lɪ&#50C564&lʟ&#2ABC68&lᴅ&#229451&lᴇ&#196C3B&lʀ&#176235&lɴ&#1F8A4C&lᴇ&#28B262&ls&#38CE78&ls&#54D58B&l &#70DB9E&lʙ&#8CD99B&lᴏ&#A7C975&lᴜ&#C2B94E&lɴ&#BFB23E&lᴅ"
-    - "&#8BBB50&lᴡ&#54C563&lɪ&#2BBF69&lʟ&#229753&lᴅ&#196E3C&lᴇ&#165F34&lʀ&#1F874A&lɴ&#28B061&lᴇ&#36CE76&ls&#52D489&ls&#6EDB9C&l &#8ADA9E&lʙ&#A5CA77&lᴏ&#C1BA51&lᴜ&#C2B23D&lɴ&#8BBB50&lᴅ"
-    - "&#57C462&lᴡ&#2BC16B&lɪ&#239954&lʟ&#1A713E&lᴅ&#165D32&lᴇ&#1E8549&lʀ&#27AD5F&lɴ&#35CD75&lᴇ&#50D488&ls&#6DDB9B&ls&#88DBA0&l &#A4CB7A&lʙ&#BFBB53&lᴏ&#C6B13B&lᴜ&#8EBB4F&lɴ&#57C462&lᴅ"
-    - "&#2CC46C&lᴡ&#239C56&lɪ&#1B733F&lʟ&#155A31&lᴅ&#1E8247&lᴇ&#26AB5E&lʀ&#33CD74&lɴ&#4FD387&lᴇ&#6BDA9A&ls&#87DCA2&ls&#A2CC7C&l &#BDBC56&lʙ&#C9B03A&lᴏ&#92BA4D&lᴜ&#5AC461&lɴ&#2CC46C&lᴅ"
-    - "&#249E57&lᴡ&#1B7640&lɪ&#15582F&lʟ&#1D8046&lᴅ&#26A85D&lᴇ&#31CC73&lʀ&#4DD386&lɴ&#69DA99&lᴇ&#85DDA5&ls&#A0CD7E&ls&#BCBD58&l &#CDB039&lʙ&#95B94C&lᴏ&#5EC360&lᴜ&#2CC66E&lɴ&#249E57&lᴅ"
-    - "&#1C7842&lᴡ&#14552E&lɪ&#1D7D45&lʟ&#25A65B&lᴅ&#2FCC72&lᴇ&#4BD385&lʀ&#67D998&lɴ&#83DEA7&lᴇ&#9FCE81&ls&#BABE5A&ls&#D0AF38&l &#99B94B&lʙ&#61C25E&lᴏ&#2DC96F&lᴜ&#24A158&lɴ&#1C7842&lᴅ"
+    - "&#2ECC71&lWILDERNESS BOUND"
+    - "&#4AD284&lWILDERNESS BOUND"
+    - "&#D4AF37&lWILDERNESS BOUND"
+    - "&#82E0AA&lWILDERNESS BOUND"
 
 # --- Video 4: Animated Tablist Logo (Emerald -> Lime -> Gold Shimmer) ---
 tab_logo:
@@ -56,14 +44,14 @@ bar:
     - "#1B4332&m                                &r"
     - "&8&m                                &r"
 
-# --- Video 1: Rotating Server Info Line (interval 3000ms) ---
+# --- Video 1: Rotating Server Info Line (interval 3000ms, no duplicate WORLD line!) ---
 server_info:
   interval: 3000
   texts:
     - "&7PLAY &8» &fplay.wildernessbound.gg"
     - "&7DISCORD &8» &fdiscord.gg/wildernessbound"
     - "&7STORE &8» &fstore.wildernessbound.gg"
-    - "&7WORLD &8» &a%world%"
+    - "&7EDITION &8» &aPaper 26.3"
 
 # --- Video 4: Rotating Tablist Top Info (100% built-in TAB placeholders!) ---
 top_info:

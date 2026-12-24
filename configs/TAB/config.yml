@@ -1,10 +1,11 @@
 # ==========================================================
 #  Wilderness Bound — TAB 6.3.0 Configuration (Paper 26.3 / Java 25)
 #  100% verified against NEZNAMY/TAB 6.3.0 source + api.extendedclip.com!
-#  FIXED RED-ARROW BUGS:
-#   1. Tablist line 2: "WORLD: %world%" (built-in TAB placeholder — NO %server_name%!)
-#   2. Scoreboard line 2: "&7%date% &8| &f%time%" (built-in TAB — NO /localtime_time_simple_date_format_E/!)
-#   3. Zero broken %luckperms_prefix%, %localtime_time_...%, %statistic_time_played_hours%
+#  FINAL CLEAN FIX:
+#   1. Tablist: "WORLD: %world%" (built-in TAB — zero PAPI needed!)
+#   2. Scoreboard line 2: "&7%date% &8| &f%time%" (built-in TAB — zero PAPI needed!)
+#   3. RANK: %luckperms-prefix% with assign-groups-by-permissions: false (reads LuckPerms directly!)
+#   4. Compact non-clipping title & zero duplicate lines!
 # ==========================================================
 
 # ----------------------------------------------------------
@@ -87,8 +88,7 @@ bossbar:
 
 # ----------------------------------------------------------
 # VIDEO 1: Animated Gradient SCOREBOARD (TAB 6.3.0)
-# Uses 100% built-in %date%, %time%, %world%, %luckperms-prefix%!
-# Clean & compact — matches your in-game HUD with zero broken text!
+# Compact, clean, non-clipping on all window sizes!
 # ----------------------------------------------------------
 scoreboard:
   enabled: true
@@ -103,7 +103,7 @@ scoreboard:
       lines:
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&7RANK: &r%luckperms-prefix%"
+        - "&7RANK: %luckperms-prefix%"
         - "&7WORLD: &#2ECC71%world%"
         - "&r"
         - "&#2ECC71&lSTATS"
@@ -119,7 +119,7 @@ scoreboard:
       lines:
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&7RANK: &r%luckperms-prefix%"
+        - "&7RANK: %luckperms-prefix%"
         - "&7WORLD: &#2ECC71%world%"
         - "&r"
         - "&#2ECC71&lSERVER"
@@ -180,7 +180,8 @@ placeholder-refresh-intervals:
   "%statistic_deaths%": 3000
   "%online%": 1000
 
-assign-groups-by-permissions: true
+# Read primary group directly from LuckPerms (no extra tab.group.* permission errors!)
+assign-groups-by-permissions: false
 primary-group-finding-list:
   - owner
   - admin
