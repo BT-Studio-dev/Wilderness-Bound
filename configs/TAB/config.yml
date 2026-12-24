@@ -1,11 +1,10 @@
 # ==========================================================
 #  Wilderness Bound — TAB 6.3.0 Configuration (Paper 26.3 / Java 25)
 #  100% verified against NEZNAMY/TAB 6.3.0 source + api.extendedclip.com!
-#  FIXED ALL SCREENSHOT BUGS:
-#   1. Uses built-in %luckperms-prefix% (HYPHEN!) — works even BEFORE PAPI eCloud!
-#   2. Uses built-in %date% & %time% — NO broken %localtime_time_simple_date_format_E%!
-#   3. Uses valid %statistic_days_played% & %statistic_hours_played% (NOT time_played_hours!)
-#   4. Uses built-in %world% (NOT %world_name% or %server_name%!)
+#  FIXED RED-ARROW BUGS:
+#   1. Tablist line 2: "WORLD: %world%" (built-in TAB placeholder — NO %server_name%!)
+#   2. Scoreboard line 2: "&7%date% &8| &f%time%" (built-in TAB — NO /localtime_time_simple_date_format_E/!)
+#   3. Zero broken %luckperms_prefix%, %localtime_time_...%, %statistic_time_played_hours%
 # ==========================================================
 
 # ----------------------------------------------------------
@@ -19,24 +18,23 @@ header-footer:
       header:
         - "&8&m                                        &r"
         - "%animation:tab_logo%"
-        - "&a&lLOBBY HUB &8» &7%animation:top_info%"
+        - "&7WORLD: &#2ECC71%world%"
         - "&r"
       footer:
         - "&r"
-        - "&7ᴜꜱᴇ ᴛʜᴇ &aɴᴀᴠɪɢᴀᴛᴏʀ ᴄᴏᴍᴘᴀꜱꜱ &7ᴏʀ &aɴᴀᴠɪɢᴀᴛᴏʀ"
-        - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
-        - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
+        - "&7WEBSTORE: %animation:webstore_link%"
+        - "&7DISCORD: %animation:discord_link%"
         - "&8&m                                        &r"
     default:
       header:
         - "&8&m                                        &r"
         - "%animation:tab_logo%"
-        - "%animation:top_info%"
+        - "&7WORLD: &#2ECC71%world%"
         - "&r"
       footer:
         - "&r"
-        - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
-        - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
+        - "&7WEBSTORE: %animation:webstore_link%"
+        - "&7DISCORD: %animation:discord_link%"
         - "&8&m                                        &r"
 
 tablist-name-formatting:
@@ -89,8 +87,8 @@ bossbar:
 
 # ----------------------------------------------------------
 # VIDEO 1: Animated Gradient SCOREBOARD (TAB 6.3.0)
-# Uses TAB built-in %date%, %time%, %world%, %player%, %ping%,
-# and built-in %luckperms-prefix% (HYPHEN — zero PAPI eCloud needed!)
+# Uses 100% built-in %date%, %time%, %world%, %luckperms-prefix%!
+# Clean & compact — matches your in-game HUD with zero broken text!
 # ----------------------------------------------------------
 scoreboard:
   enabled: true
@@ -103,42 +101,33 @@ scoreboard:
       title: "%animation:scoreboard_logo%"
       display-condition: "%world%!=world_lobby"
       lines:
-        - "%animation:bar%"
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&#2ECC71&l%player%"
-        - "&8┃ &7ᴡᴏʀʟᴅ &8: &#2ECC71%world%"
-        - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
-        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms-prefix%"
+        - "&f&l%luckperms-prefix%"
+        - "&7WORLD: &#2ECC71%world%"
         - "&r"
-        - "&#2ECC71&lꜱᴛᴀᴛꜱ"
-        - "&8┃ &7⚔ ᴋɪʟʟꜱ &8: &#FF5555%statistic_player_kills%"
-        - "&8┃ &7☠ ᴅᴇᴀᴛʜꜱ &8: &#C678DD%statistic_deaths%"
-        - "&8┃ &7⌚ ᴘʟᴀʏᴛɪᴍᴇ &8: &#D4AF37%statistic_days_played%ᴅ %statistic_hours_played%ʜ"
-        - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&#2ECC71&lSTATS"
+        - "&8» &f⚔ &7KILLS: &#FF5555%statistic_player_kills%"
+        - "&8» &f☠ &7DEATHS: &#C678DD%statistic_deaths%"
+        - "&8» &f⌚ &7PLAYTIME: &#D4AF37%statistic_days_played%d %statistic_hours_played%h"
+        - "&8» &f✦ &7BALANCE: &#2ECC71$%vault_eco_balance_fixed%"
         - "&r"
         - "%animation:server_info%"
-        - "%animation:bar%"
     wilderness_lobby:
       title: "%animation:scoreboard_logo%"
       display-condition: "%world%=world_lobby"
       lines:
-        - "%animation:bar%"
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&#2ECC71&l%player%"
-        - "&8┃ &7ᴡᴏʀʟᴅ &8: &#2ECC71%world%"
-        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms-prefix%"
-        - "&8┃ &7ᴛᴀɢ &8: &r%supremetags_tag%"
+        - "&f&l%luckperms-prefix%"
+        - "&7WORLD: &#2ECC71%world%"
         - "&r"
-        - "&#2ECC71&lꜱᴇʀᴠᴇʀ"
-        - "&8┃ &7ᴏɴʟɪɴᴇ &8: &#2ECC71%online%&8/&7100"
-        - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
-        - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&#2ECC71&lSERVER"
+        - "&8» &7ONLINE: &#2ECC71%online%&8/&7100"
+        - "&8» &7PING: &#2ECC71%ping%ms"
+        - "&8» &f✦ &7BALANCE: &#2ECC71$%vault_eco_balance_fixed%"
         - "&r"
-        - "&7ᴘʟᴀʏ &8: &#2ECC71/navigator"
-        - "%animation:server_info%"
-        - "%animation:bar%"
+        - "&7PLAY &8» &#2ECC71/navigator"
 
 layout:
   enabled: false
@@ -166,7 +155,7 @@ global-playerlist:
 # Placeholders, Replacements & Refresh Intervals (EXACT TAB 6.3.0 keys!)
 # ----------------------------------------------------------
 placeholders:
-  date-format: "dd.MM.yyyy"
+  date-format: "dd/MM/yyyy"
   time-format: "HH:mm"
   time-offset: 0
   register-tab-expansion: false
@@ -191,7 +180,6 @@ placeholder-refresh-intervals:
   "%statistic_deaths%": 3000
   "%online%": 1000
 
-# EXACT TAB 6.3.0 PLURAL KEY: assign-groups-by-permissions!
 assign-groups-by-permissions: true
 primary-group-finding-list:
   - owner
