@@ -1,21 +1,32 @@
 # ==========================================================
-#  Wilderness Bound — Paste & Protect lobby.schem (Paper 26.3)
-#  Requires: WorldEdit 7.4.7, WorldGuard 7.0.22, HLobbySpawn 1.0.0,
+#  Wilderness Bound — Create, Paste & Protect lobby.schem (Paper 26.3)
+#  Requires: Multiverse-Core 5.9.0 (for /mv create),
+#            WorldEdit 7.4.7, WorldGuard 7.0.22, HLobbySpawn 1.0.0,
 #            Essentials 2.22.1, FancyNpcs 2.13.0
 #
 #  BEFORE running these:
-#   1. Rename 'lobby.scheme' -> 'lobby.schem'
-#   2. Upload it to: /plugins/WorldEdit/schematics/lobby.schem
-#   3. Run in console: /worldedit reload
+#   1. Install multiverse-core-5.9.0.jar into /plugins/ and restart
+#   2. Rename 'lobby.scheme' -> 'lobby.schem'
+#   3. Upload it to: /plugins/WorldEdit/schematics/lobby.schem
+#   4. Run in console: /worldedit reload
 # ==========================================================
 
-# --- STEP 1: Run IN-GAME as OP (Creative) where you want the Lobby pasted ---
+# --- STEP 0: Create your dedicated Lobby world named 'world_lobby' (Server Console) ---
+mv create world_lobby normal -t flat -s 0
+mv modify set gamemode adventure world_lobby
+mv modify set difficulty peaceful world_lobby
+mv modify set pvp false world_lobby
+mv modify set monsters false world_lobby
+
+# --- STEP 1: Teleport into 'world_lobby' and paste lobby.schem (IN-GAME as OP) ---
+/tp <YourName> world_lobby 0 100 0
 //schem load lobby
 //paste -a
 
 # --- STEP 2: Stand on your lobby spawn block facing forward, then run: ---
-hlobbyspawn setspawn
 setworldspawn
+mv setspawn
+hlobbyspawn setspawn
 lobby setspawn
 
 # --- STEP 3: Protect the whole lobby with WorldGuard (run in Server Console!) ---

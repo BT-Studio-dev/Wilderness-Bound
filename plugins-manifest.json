@@ -238,6 +238,24 @@
         "configDir": "configs/DeluxeMenus",
         "mc26_3Verified": true,
         "purpose": "Lobby Navigator GUI, Player Profile GUI & Staff Moderation Panel"
+      },
+      {
+        "name": "Multiverse-Core",
+        "provider": "github",
+        "repo": "Multiverse/Multiverse-Core",
+        "directJar": "https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0/multiverse-core-5.9.0.jar",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Create & manage separate Lobby world via /mv create world_lobby normal -t flat (v5.9.0, Dec 2026, Paper 26.3)"
+      },
+      {
+        "name": "Multiverse-Inventories",
+        "provider": "github",
+        "repo": "Multiverse/Multiverse-Inventories",
+        "directJar": "https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Separate Survival vs Lobby inventories & gamemodes cleanly (v5.3.7, Dec 2026, Paper 26.3)"
       }
     ],
     "player_tags": [

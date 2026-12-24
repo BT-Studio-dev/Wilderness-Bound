@@ -13,6 +13,10 @@ StopESP.jar                  https://github.com/TejasLamba2006/StopESP/releases/
 packetevents-spigot.jar      https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
 orebfuscator-bukkit.jar      https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar
 
+# --- Lobby World Creation (/mv create) & Separate World Inventories ---
+multiverse-core.jar          https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0/multiverse-core-5.9.0.jar
+multiverse-inventories.jar   https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar
+
 # --- Anti-Chesting-Hacker / Anti-XRay ---
 AntiXRAY.jar                 https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar
 
