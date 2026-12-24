@@ -1,0 +1,196 @@
+# ============================================================
+#  Wilderness Bound - main configuration
+#  Paper 26.3+ | Java + Bedrock (Geyser/Floodgate)
+# ============================================================
+
+server-name: "Wilderness Bound"
+
+# ------------------------------------------------------------
+# TAB LIST  (emoji-safe: everything is rendered as Adventure
+# components, so hearts / emoji never break the tab list)
+# ------------------------------------------------------------
+tab:
+  enabled: true
+  update-seconds: 2
+  header: "<gradient:#43a047:#a5d6a7>◆ Wilderness Bound ◆</gradient>\n<gray>Java + Bedrock - lobby / survival / pvp / duel / one block</gray>"
+  footer: "<gray>TPS <tps> | your ping <ping> ms</gray>"
+  show-health: true
+  # every role gets an emoji so "tab is emoji for all"
+  role-emojis:
+    player: "🔹"
+    helper: "🍀"
+    moderator: "⚔"
+    admin: "⭐"
+  role-colors:
+    player: "#9e9e9e"
+    helper: "#66bb6a"
+    moderator: "#26c6da"
+    admin: "#ffb300"
+
+# ------------------------------------------------------------
+# ROLES
+# Only these roles exist: player, helper, moderator, admin.
+# There is deliberately NO "owner" role and NO "ban" role.
+# Ban power comes from the permission `wildernessbound.ban`
+# (give it to moderator+ with LuckPerms).
+# ------------------------------------------------------------
+roles:
+  default: player
+
+# ------------------------------------------------------------
+# ECOOMY / SHOP
+# Uses Vault if present (EssentialsX economy), otherwise the
+# built-in balance storage.
+# ------------------------------------------------------------
+economy:
+  currency-symbol: "$"
+  starting-balance: 100.0
+
+shop:
+  title: "<bold><gold>Wilderness Shop</gold></bold>"
+  items:
+    - { slot: 10, material: STONE,          price: 4,    name: "<white>Stone" }
+    - { slot: 11, material: COBBLESTONE,    price: 2,    name: "<white>Cobblestone" }
+    - { slot: 12, material: OAK_LOG,        price: 8,    name: "<white>Oak Log" }
+    - { slot: 13, material: GLASS,          price: 6,    name: "<white>Glass" }
+    - { slot: 14, material: IRON_INGOT,     price: 30,   name: "<white>Iron Ingot" }
+    - { slot: 15, material: GOLD_INGOT,     price: 60,   name: "<yellow>Gold Ingot" }
+    - { slot: 16, material: DIAMOND,        price: 500,  name: "<aqua>Diamond" }
+    - { slot: 20, material: BREAD,          price: 6,    name: "<gold>Bread" }
+    - { slot: 21, material: COOKED_BEEF,    price: 8,    name: "<gold>Cooked Beef" }
+    - { slot: 22, material: GOLDEN_APPLE,   price: 250,  name: "<light_purple>Golden Apple" }
+    - { slot: 24, material: ARROW,          price: 3,    name: "<gray>Arrow" }
+    - { slot: 25, material: BOW,            price: 90,   name: "<brown>Bow" }
+    - { slot: 26, material: IRON_SWORD,     price: 180,  name: "<white>Iron Sword" }
+    - { slot: 30, material: DIAMOND_SWORD,  price: 900,  name: "<aqua>Diamond Sword" }
+    - { slot: 31, material: SHIELD,         price: 120,  name: "<white>Shield" }
+    - { slot: 32, material: COBBLESTONE_PICKAXE, price: 70, name: "<white>Stone Pickaxe" }
+    - { slot: 33, material: IRON_PICKAXE,   price: 250,  name: "<white>Iron Pickaxe" }
+    - { slot: 34, material: DIAMOND_PICKAXE, price: 1200, name: "<aqua>Diamond Pickaxe" }
+    - { slot: 49, material: LADDER,         price: 5,    name: "<yellow>Ladder" }
+  # /sell prices (per single item) for materials in your hand
+  sell:
+    COBBLESTONE: 1
+    STONE: 2
+    OAK_LOG: 4
+    IRON_INGOT: 18
+    GOLD_INGOT: 35
+    DIAMOND: 300
+    COAL: 8
+    IRON_ORE: 12
+    GOLD_ORE: 25
+    DIAMOND_ORE: 200
+    WHEAT: 3
+    ROTTEN_FLESH: 1
+    BONE: 4
+
+# ------------------------------------------------------------
+# GAME MODES  (/play <mode>)
+# ------------------------------------------------------------
+modes:
+  lobby:
+    world: "wb_lobby"
+    gamemode: "ADVENTURE"
+  survival:
+    world: "wb_survival"
+    gamemode: "SURVIVAL"
+  pvp:
+    world: "wb_pvp"
+    gamemode: "SURVIVAL"
+  duel:
+    world: "wb_duel"
+    gamemode: "SURVIVAL"
+  oneblock:
+    world: "wb_oneblock"
+    gamemode: "SURVIVAL"
+
+# ------------------------------------------------------------
+# DUELS
+# ------------------------------------------------------------
+duel:
+  reward: 50.0
+  kit:
+    - IRON_SWORD
+    - IRON_HELMET
+    - IRON_CHESTPLATE
+    - IRON_LEGGINGS
+    - IRON_BOOTS
+    - "COOKED_BEEF:16"
+
+# ------------------------------------------------------------
+# ONE BLOCK
+# ------------------------------------------------------------
+oneblock:
+  center: { x: 0, y: 64, z: 0 }
+  tier:
+    - DIRT
+    - GRASS_BLOCK
+    - STONE
+    - COBBLESTONE
+    - OAK_LOG
+    - OAK_PLANKS
+    - IRON_ORE
+    - COAL_ORE
+    - GOLD_ORE
+    - DIAMOND_ORE
+    - LAPIS_ORE
+    - REDSTONE_ORE
+    - DIAMOND_BLOCK
+    - EMERALD_BLOCK
+  reward-chance: 0.25
+  rewards:
+    - "BREAD:4"
+    - "GOLDEN_APPLE:1"
+    - "IRON_INGOT:2"
+    - "EMERALD:1"
+    - "APPLE:3"
+
+# ------------------------------------------------------------
+# RULES  (shown with /rules and on first join)
+# ------------------------------------------------------------
+rules:
+  - "<red>❌ <bold>No X-Ray</bold> <gray>- ore vision, cavefinder or x-ray packs = ban.</gray>"
+  - "<red>❌ <bold>No Cheating</bold> <gray>- no reach, kill aura, fly, speed or auto-clicker.</gray>"
+  - "<red>❌ <bold>No Hacking</bold> <gray>- no hacked clients, exploits or macros.</gray>"
+  - "<red>❌ <bold>No Griefing</bold> <gray>- never destroy builds you do not own.</gray>"
+  - "<yellow>⚠ <bold>Play fair</bold> <gray>- no spam, scam, bug abuse or teaming in duels.</gray>"
+  - "<green>✔ <bold>Have fun</bold> <gray>- Java and Bedrock players share one world!</gray>"
+
+# ------------------------------------------------------------
+# BANS  (staff: /ban <player> <reason> [days])
+# days: 0 = permanent
+# ------------------------------------------------------------
+bans:
+  presets:
+    xray:
+      days: 14
+      message: "<red>You are banned from <gold>Wilderness Bound</gold>: <bold>X-Ray</bold>."
+    cheating:
+      days: 30
+      message: "<red>You are banned from <gold>Wilderness Bound</gold>: <bold>Cheating</bold>."
+    hacking:
+      days: 0
+      message: "<red>You are banned from <gold>Wilderness Bound</gold>: <bold>Hacking / hacked client</bold>."
+    griefing:
+      days: 7
+      message: "<red>You are banned from <gold>Wilderness Bound</gold>: <bold>Griefing</bold>."
+    spam:
+      days: 1
+      message: "<red>You are banned from <gold>Wilderness Bound</gold>: <bold>Spam</bold>."
+
+# ------------------------------------------------------------
+# BACKUPS  ("all save update")
+# ------------------------------------------------------------
+backup:
+  enabled: true
+  interval-minutes: 30
+  keep: 12
+  worlds:
+    - world
+    - world_nether
+    - world_the_end
+    - wb_lobby
+    - wb_survival
+    - wb_pvp
+    - wb_duel
+    - wb_oneblock

@@ -1,0 +1,87 @@
+name: WildernessBound
+version: 1.0.0
+main: net.wildernessbound.WildernessBoundPlugin
+api-version: '1.21'
+description: Wilderness Bound - lobby, survival, PvP, duels, one block, roles, tab emoji, shop, rules and performance tools.
+author: Wilderness Bound
+website: https://github.com/BT-Studio-dev/Wilderness-Bound
+
+commands:
+  play:
+    description: Join a game mode (lobby, survival, pvp, duel, oneblock)
+    usage: /play <lobby|survival|pvp|duel|oneblock>
+    aliases: [mode, lobby]
+    permission: wildernessbound.play
+  shop:
+    description: Open the server shop
+    usage: /shop
+    aliases: [store]
+  sell:
+    description: Sell the item in your hand for money
+    usage: /sell
+  balance:
+    description: Show your money balance
+    usage: /balance [player]
+    aliases: [bal, money]
+  pay:
+    description: Pay money to another player
+    usage: /pay <player> <amount>
+  role:
+    description: Manage player roles (player, helper, moderator, admin)
+    usage: /role <set|get|list> [player] [role]
+  hide:
+    description: Hide your role in the tab list
+    usage: /hide [player]
+  unhide:
+    description: Show a hidden role in the tab list again
+    usage: /unhide [player]
+  rules:
+    description: Read the server rules (no xray, no cheating, no hacking)
+    usage: /rules
+  ban:
+    description: Ban a player with a rule reason (staff only)
+    usage: /ban <player> <xray|cheating|hacking|griefing|spam> [days]
+  unban:
+    description: Remove a ban (staff only)
+    usage: /unban <player>
+  tps:
+    description: Show server TPS and tick time
+    usage: /tps
+    aliases: [ms, tick]
+  ping:
+    description: Show your connection ping in ms
+    usage: /ping [player]
+  duel:
+    description: Challenge another player to a duel
+    usage: /duel <player|accept|deny>
+    aliases: [duels]
+  wbackup:
+    description: Create a backup of all worlds now
+    usage: /wbackup
+    aliases: [backup]
+
+permissions:
+  wildernessbound.play:
+    description: Use /play to change game mode
+    default: true
+  wildernessbound.ban:
+    description: Ban players for xray / cheating / hacking
+    default: op
+  wildernessbound.unban:
+    description: Unban players
+    default: op
+  wildernessbound.role.manage:
+    description: Change other players' roles
+    default: op
+  wildernessbound.hide.other:
+    description: Hide other players' roles in tab
+    default: op
+  wildernessbound.ping.other:
+    description: See other players' ping
+    default: op
+  wildernessbound.backup:
+    description: Create manual backups
+    default: op
+  wildernessbound.duel:
+    description: Challenge players to duels
+    default: true
