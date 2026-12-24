@@ -138,7 +138,7 @@ Worlds and per-mode inventories are created automatically on first start.
 | **WorldEdit** | 7.4.6 | building utility | https://enginehub.org/worldedit |
 | **WorldGuard** | 7.0.20 | region protection | https://enginehub.org/worldguard |
 | **GriefPrevention** | 16.18.8 | land claims, very simple | https://github.com/GriefPrevention/GriefPrevention |
-| **CoreProtect** | 25.0 | block logging / rollback (check 26.3 compat) | https://github.com/PlayPro/CoreProtect |
+| **CoreProtect** | 25.0 (CE) | block logging / rollback — **download from Modrinth** (GitHub releases have no jar files) | https://modrinth.com/plugin/coreprotect |
 | **Chunky** | 1.5.3 | pre-generate chunks (fixes lag) | https://github.com/pop4959/Chunky |
 | **BlueMap** | 5.31 | 3D web map | https://github.com/BlueMap-Minecraft/BlueMap |
 | **spark** | latest | profiler for TPS/ping/ms issues | https://spark.lucko.me/ |
