@@ -131,22 +131,22 @@ Worlds and per-mode inventories are created automatically on first start.
 | Plugin | Version | Why | Download |
 |---|---|---|---|
 | **LuckPerms** | 5.5.88 (5.5.71+) | permissions/roles backbone | https://luckperms.net/download |
-| **EssentialsX** | 2.22.0 (dev build for 26.3) | homes, warps, kits, /msg | https://essentialsx.net/downloads |
+| **EssentialsX** | 2.22.1 | homes, warps, kits, /msg | https://essentialsx.net/downloads |
 | **TAB** | 6.3+ (v6) | tablist header/footer, **sidebar scoreboard**, role sorting, nametags — configs ready in `configs/TAB/` | https://github.com/NEZNAMY/TAB/releases |
 | **PlaceholderAPI** | latest | placeholders for TAB (wallet balance, hearts bar, stats) | https://www.spigotmc.org/resources/placeholderapi.6245/ |
 | **LPC** | 1.7.10–1.21.x | LuckPerms chat formatting (optional alternative chat style) | https://www.spigotmc.org/resources/lpc-chat-formatter-1-7-10-1-20.68965/ |
 | **WorldEdit** | 7.4.6 | building utility | https://enginehub.org/worldedit |
 | **WorldGuard** | 7.0.20 | region protection | https://enginehub.org/worldguard |
-| **GriefPrevention** | 16.18.7 | land claims, very simple | https://github.com/TeamHypocrisy/GriefPrevention |
-| **CoreProtect** | 24.1 | block logging / rollback (check 26.3 compat) | https://github.com/PlayPro/CoreProtect |
+| **GriefPrevention** | 16.18.8 | land claims, very simple | https://github.com/GriefPrevention/GriefPrevention |
+| **CoreProtect** | 25.0 | block logging / rollback (check 26.3 compat) | https://github.com/PlayPro/CoreProtect |
 | **Chunky** | 1.5.3 | pre-generate chunks (fixes lag) | https://github.com/pop4959/Chunky |
-| **BlueMap** | 5.29 | 3D web map | https://github.com/BlueMap-Minecraft/BlueMap |
+| **BlueMap** | 5.31 | 3D web map | https://github.com/BlueMap-Minecraft/BlueMap |
 | **spark** | latest | profiler for TPS/ping/ms issues | https://spark.lucko.me/ |
 | **Vault** | latest | economy/permission bridge (my plugin auto-detects it) | https://github.com/MilkBowl/Vault |
 | **Geyser** | build 1273+ | **Bedrock crossplay** (Java 26.3 + Bedrock 26.30–26.52) | https://geysermc.org/download |
 | **Floodgate** | latest | Bedrock players join without a Java account | https://geysermc.org/download |
-| **SkinsRestorer** | latest (1.8–1.21.x listed) | `/skin` for **offline-mode** servers | https://github.com/SkinsRestorer/SkinsRestorer |
-| **AuthMe** | latest | offline **login/password** protection | https://github.com/AuthMe/AuthMe |
+| **SkinsRestorer** | 15.12.7 | `/skin` for **offline-mode** servers | https://github.com/SkinsRestorer/SkinsRestorer |
+| **AuthMe** | 6.1.0 (Paper jar) | offline **login/password** protection | https://github.com/AuthMe/AuthMe |
 
 Install by dropping the jars into `plugins/` and restarting.
 
