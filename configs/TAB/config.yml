@@ -103,7 +103,7 @@ scoreboard:
       lines:
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&f&l%luckperms-prefix%"
+        - "&7RANK: &r%luckperms-prefix%"
         - "&7WORLD: &#2ECC71%world%"
         - "&r"
         - "&#2ECC71&lSTATS"
@@ -119,7 +119,7 @@ scoreboard:
       lines:
         - "&7%date% &8| &f%time%"
         - "&r"
-        - "&f&l%luckperms-prefix%"
+        - "&7RANK: &r%luckperms-prefix%"
         - "&7WORLD: &#2ECC71%world%"
         - "&r"
         - "&#2ECC71&lSERVER"
