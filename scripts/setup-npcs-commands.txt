@@ -1,21 +1,18 @@
 # ==========================================================
-#  Wilderness Bound — FancyNpcs Setup Commands (Paper 26.3)
-#  Alternative / interactive in-console setup for all 4 Lobby NPCs!
-#  Tip: Stand in world_lobby at your desired NPC spot and run these in Console.
-#  Note: FancyNpcs also loads pre-configured NPCs from plugins/FancyNpcs/npcs.yml!
+#  Wilderness Bound — FancyNpcs 2.13.0 Setup Commands (Paper 26.3)
+#  Interactive in-console setup for all 4 Lobby NPCs!
+#  Note: Stand in world_lobby facing the direction you want the NPC to face!
 # ==========================================================
 
 npc create lobby_survival
 npc lobby_survival type PLAYER
-npc lobby_survival skin MHF_Wilderness
+npc lobby_survival skin MHF_Alex
 npc lobby_survival displayName "&#2ECC71&lPLAY SURVIVAL"
 npc lobby_survival glowing true
 npc lobby_survival glowColor GREEN
-npc lobby_survival lookAtPlayer true
+npc lobby_survival turnToPlayer true
 npc lobby_survival showInTab false
-npc lobby_survival addMessage ""
-npc lobby_survival addMessage "&#2ECC71🌿 &lEntering the Wilderness Survival World..."
-npc lobby_survival addMessage ""
+npc lobby_survival addAction player_command "warp survival"
 
 npc create lobby_shopkeeper
 npc lobby_shopkeeper type PLAYER
@@ -23,17 +20,19 @@ npc lobby_shopkeeper skin MHF_Villager
 npc lobby_shopkeeper displayName "&#D4AF37&lMONEY SHOP"
 npc lobby_shopkeeper glowing true
 npc lobby_shopkeeper glowColor GOLD
-npc lobby_shopkeeper lookAtPlayer true
+npc lobby_shopkeeper turnToPlayer true
 npc lobby_shopkeeper showInTab false
+npc lobby_shopkeeper addAction player_command "shop"
 
 npc create lobby_tags
 npc lobby_tags type PLAYER
-npc lobby_tags skin MHF_Alex
+npc lobby_tags skin MHF_Steve
 npc lobby_tags displayName "&#27AE60&lPLAYER TAGS"
 npc lobby_tags glowing true
 npc lobby_tags glowColor GREEN
-npc lobby_tags lookAtPlayer true
+npc lobby_tags turnToPlayer true
 npc lobby_tags showInTab false
+npc lobby_tags addAction player_command "tags"
 
 npc create lobby_guide
 npc lobby_guide type PLAYER
@@ -41,7 +40,8 @@ npc lobby_guide skin MHF_Librarian
 npc lobby_guide displayName "&#3498DB&lSERVER GUIDE"
 npc lobby_guide glowing true
 npc lobby_guide glowColor AQUA
-npc lobby_guide lookAtPlayer true
+npc lobby_guide turnToPlayer true
 npc lobby_guide showInTab false
+npc lobby_guide addAction player_command "navigator"
 
 npc reload

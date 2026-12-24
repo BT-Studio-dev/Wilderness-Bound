@@ -15,8 +15,8 @@ Turn-key **Minecraft Paper 26.3 (*Wilderness Bound*)** server repository built w
 | **NPCs (`npcs`)** | **FancyNpcs** (native Paper 26.3 packets, glowing, look-at-player, skins) + 4 Lobby NPCs | `configs/FancyNpcs/`, `scripts/setup-npcs-commands.txt` |
 | **Lobby (`lobby`)** | **HLobbySpawn** + **WorldGuard** + **DeluxeMenus** + custom **WildernessBoundCore** Lobby Guard (preserves survival inventory!) & Hub Hotbar | `configs/HLobbySpawn/`, `configs/DeluxeMenus/`, `configs/WorldGuard/`, `configs/WildernessBoundCore/` |
 | **Tab (`tab`) + All 5 YouTube Tutorials** | **TAB** (`config.yml`, `groups.yml`, `animations.yml`, `messages.yml`) + **PlaceholderAPI** + **LuckPerms** + **LPC** + **SupremeTags** + **NBT-API** + Rank Icons Resource Pack | `configs/TAB/`, `configs/LPC/`, `configs/SupremeTags/`, `resource-pack/` |
-| **Money Shop (`money shop`)** | **Vault** / **VaultUnlocked** + **OpenEco** (Paper 26.3 economy) + **EconomyShopGUI** (5 themed buy/sell categories + NPC shopkeeper) + **EssentialsX** | `configs/OpenEco/`, `configs/EconomyShopGUI/`, `configs/Essentials/` |
-| **Ban (`ban`)** | **LibertyBans** (Paper 26.3 native `/ban`, `/tempban`, `/ipban`, `/mute`, `/warn`, `/alts`, alt IP-ban blocking) + **CoreProtect** (DuckDB v25.0) + **AuthMe** | `configs/LibertyBans/`, `configs/CoreProtect/`, `configs/AuthMe/` |
+| **Money Shop (`money shop`)** | **Vault** / **VaultUnlocked** + **OpenEco** (Paper 26.3 economy) + **EconomyShopGUI** (5 themed buy/sell categories + NPC shopkeeper) + **EssentialsX** | `configs/openeco/`, `configs/EconomyShopGUI/`, `configs/Essentials/` |
+| **Ban (`ban`)** | **LibertyBans** (Paper 26.3 native `/ban`, `/tempban`, `/ipban`, `/mute`, `/warn`, `/alts`, alt IP-ban blocking) + **CoreProtect** (SQLite v25.0) + **AuthMe** | `configs/LibertyBans/`, `configs/CoreProtect/`, `configs/AuthMe/` |
 | **Chesting Hacker (`chesting hacker`)** | **6-Layer Defense**: Paper Anti-XRay (`engine-mode: 2`) + **RaycastedAntiESP** + **StopESP** (+ **ProtocolLib**) + **AntiXRAY (Ghost-Ore 26.3)** + **GrimAC** + **CoreProtect** + custom **WildernessBoundCore `ChestGuard`** (ChestStealer detector, illegal chest reach/LoS blocker, hidden **ChestESP Honeypot Decoy Traps** & LibertyBans auto-ban!) | `configs/GrimAC/`, `configs/RaycastedAntiESP/`, `configs/StopESP/`, `configs/ProtocolLib/`, `configs/AntiXRAY/`, `plugins-src/WildernessBoundCore/` |
 
 ---
@@ -47,11 +47,18 @@ Turn-key **Minecraft Paper 26.3 (*Wilderness Bound*)** server repository built w
 powershell -ExecutionPolicy Bypass -File scripts\download-plugins.ps1
 
 # 2. Copy all 32 pre-built Wilderness Bound config folders into plugins\
-xcopy /E /I configs\* plugins\
+powershell -ExecutionPolicy Bypass -File scripts\apply-configs.ps1
 
 # 3. Start the server (Java 25 required)
 start.bat
 ```
+
+### ⚡ Already Have Your Server Running? Drop In All 32 Fixed Plugin Configs!
+Every single one of your **32 installed live plugins** has been verified and fixed for its exact installed version (matching Linux folder names in `/plugins/`):
+- **Direct Plugin Configs ZIP (just unzip into `/plugins/`!)**:
+  `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/wilderness-bound-plugin-configs.zip`
+- **Full Repository ZIP**:
+  `https://github.com/BT-Studio-dev/Wilderness-Bound/archive/refs/heads/arena/3e7a7c63-wilderness-bound.zip`
 
 ### Docker Compose (One Command)
 ```bash
@@ -66,9 +73,9 @@ Every single linked tutorial is already configured for **Wilderness Bound** (see
 
 1. **[Animated Scoreboard (`uC8HJOiiQDY`)](https://www.youtube.com/watch?v=uC8HJOiiQDY)** — `configs/TAB/config.yml`, `animations.yml` & `messages.yml`: Animated emerald-to-gold small-font title (`ᴡɪʟᴅᴇʀɴᴇss ʙᴏᴜɴᴅ`), animated strikethrough divider bar (`%animation:bar%`), local time/day (`%localtime_time%`), bold emerald player name, ping, rank prefix, Unicode kills (`⚔`), deaths (`☠`), playtime, balance (`$%vault_eco_balance_fixed%`), rotating server info (`%animation:server_info%`), and custom `/sb` toggle messages.
 2. **[Rank Icons (`SwdAWUE18c4`)](https://www.youtube.com/watch?v=SwdAWUE18c4)** — Free Nautical-style Resource Pack (`resource-pack/wilderness-bound-ranks.zip`, Minecraft 26.3 format `97.1`, glyphs `\uE001`–`\uE008`) + LuckPerms rank prefixes + `configs/LPC/config.yml` chat formatting (plus optional native Unicode fallback and ItemsAdder upgrade guide in `docs/YOUTUBE-SETUP.md`).
-3. **[Player Tags (`kAjdRzWNcPc`)](https://www.youtube.com/watch?v=kAjdRzWNcPc)** — **SupremeTags** (now 100% free!) + **NBT-API** + `configs/SupremeTags/config.yml` (`none-output: " "` so no double spaces!) & `tags.yml` (`Wanderer`, `Woodsman`, `Ranger`, `Hunter`, `Miner`, buyable `Trailblazer`, animated `Wildfire`, `Founder`) wired into both **LPC** chat and **TAB** tablist/nametags via `%supremetags_tag%`.
+3. **[Player Tags (`kAjdRzWNcPc`)](https://www.youtube.com/watch?v=kAjdRzWNcPc)** — **SupremeTags 3.0.4** (free) + **NBT-API 2.16.0** + `configs/SupremeTags/config.yml` (`settings.auto-apply.displayname: false` & `tab: false` so tags never duplicate with LPC/TAB!) + `categories.yml` + `tags/default.yml` (MiniMessage gradients & Vault prices: `Wanderer`, `Woodsman`, `Ranger`, `Hunter`, `Miner`, buyable `Trailblazer`, animated `Wildfire`, `Founder`) wired into both **LPC 3.7.2** chat and **TAB 6.3.0** tablist/nametags via `%supremetags_tag%`.
 4. **[Animated Tablist (`HDxpVD3MRwk`)](https://www.youtube.com/watch?v=HDxpVD3MRwk)** — `configs/TAB/config.yml` & `animations.yml`: Sleek small-font animated RGB gradient header/footer, rotating top info (`%animation:top_info%` cycling ping / online players / world), animated gradient Web Store & Discord links (with plain `/` slash fix!), and Lobby-specific tablist layout.
-5. **[Sort Tablist by Rank (`Q3MmPoklnQI`)](https://www.youtube.com/watch?v=Q3MmPoklnQI)** — `assign-groups-by-permission: true`, `primary-group-finding-list: [owner, admin, moderator, helper, builder, vip, explorer, default]`, `sorting-types: [GROUPS, TAB_COMPLETION, ALPHABETICAL]`, plus `tab.group.<rank>` AND `tab.group.* false` applied automatically by `scripts/setup-luckperms-commands.txt`.
+5. **[Sort Tablist by Rank (`Q3MmPoklnQI`)](https://www.youtube.com/watch?v=Q3MmPoklnQI)** — `assign-groups-by-permissions: true` (exact TAB 6.3.0 key!), `primary-group-finding-list: [owner, admin, moderator, helper, builder, vip, explorer, default]`, `sorting-types: [GROUPS:owner,admin,moderator,helper,builder,vip,explorer,default, PLACEHOLDER_A_TO_Z:%player%]` under `scoreboard-teams:`, plus `tab.group.<rank>` AND `tab.group.* false` applied automatically by `scripts/setup-luckperms-commands.txt`.
 
 ---
 

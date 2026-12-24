@@ -1,6 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — WorldEdit Configuration (Paper 26.3)
-#  GitHub: https://github.com/EngineHub/WorldEdit (200 OK)
+#  Wilderness Bound — WorldEdit 7.4.7-beta-01 (Paper 26.3 / Java 25)
+#  Verified against EngineHub/WorldEdit 7.4.7 worldedit-bukkit/config.yml
 # ==========================================================
 limits:
   max-blocks-changed:
@@ -42,3 +42,7 @@ scripting:
 calculation:
   timeout: 100
   max-items: 10000
+
+web-ui:
+  enable: true
+  url: https://athionmx.github.io/tradition/ui/

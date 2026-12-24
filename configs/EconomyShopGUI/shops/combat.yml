@@ -1,45 +1,48 @@
 # ==========================================================
-#  Wilderness Bound — Shop Category: Combat & Armor
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Shop: Combat & Armor
+#  Verified exact v7.4.0 schema (lowercase page1 + items!)
 # ==========================================================
 pages:
-  Page_1:
-    Items:
-      Iron_Sword:
+  page1:
+    gui-rows: 3
+    title: "&#2ECC71&lWilderness Shop &8| &fCombat & Armor"
+    items:
+      iron_sword:
         material: IRON_SWORD
         buy: 65.0
         sell: 18.0
         slot: 10
-      Diamond_Sword:
+      diamond_sword:
         material: DIAMOND_SWORD
         buy: 240.0
         sell: 70.0
         slot: 11
-      Bow:
+      bow:
         material: BOW
         buy: 55.0
         sell: 15.0
         slot: 12
-      Arrow:
+      arrow:
         material: ARROW
         buy: 4.0
         sell: 1.0
         slot: 13
-      Shield:
+      shield:
         material: SHIELD
         buy: 45.0
         sell: 12.0
         slot: 14
-      Iron_Chestplate:
+      iron_chestplate:
         material: IRON_CHESTPLATE
         buy: 140.0
         sell: 40.0
         slot: 15
-      Diamond_Chestplate:
+      diamond_chestplate:
         material: DIAMOND_CHESTPLATE
         buy: 380.0
         sell: 110.0
         slot: 16
-      Golden_Apple:
+      golden_apple:
         material: GOLDEN_APPLE
         buy: 120.0
         sell: 35.0

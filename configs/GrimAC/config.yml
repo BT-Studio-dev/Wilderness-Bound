@@ -1,9 +1,7 @@
 # ==========================================================
-#  Wilderness Bound — GrimAC Configuration (Paper 26.3)
-#  #1 Open-Source Predictive Packet Anticheat (Reach, KillAura,
-#  Hitboxes, Speed, Fly, Timer, Scaffold, BadPackets)
-#  GitHub: https://github.com/GrimAnticheat/Grim (200 OK)
-#  Punishments are configured in plugins/GrimAC/punishments.yml
+#  Wilderness Bound — GrimAC 2.3.75-eb5671f (Paper 26.3 / Java 25)
+#  Verified against GrimAnticheat/Grim 2.3.75 config/en.yml
+#  Punishments configured in plugins/GrimAC/punishments.yml
 # ==========================================================
 alerts:
   print-to-console: true
@@ -26,6 +24,20 @@ client-brand:
     - "^labymod$"
   disconnect-blacklisted-forge-versions: true
 
+spectators:
+  hide-regardless: false
+  allowed-worlds:
+    - ""
+
+max-transaction-time: 60
+disable-pong-cancelling: false
+disable-default-resync-handler: false
+cancel-duplicate-packet: true
+ignore-duplicate-packet-rotation: false
+
+Simulation:
+  setback-decay-multiplier: 0.999
+
 messages:
   alerts:
     enabled: true
@@ -33,6 +45,7 @@ messages:
     hover:
       - "&7Check: &f%check_name%"
       - "&7Description: &f%description%"
+      - "&7Verbose: &f%verbose%"
       - "&7Client Version: &f%player_version%"
       - "&7Brand: &f%brand%"
       - "&7Ping: &a%ping%ms"

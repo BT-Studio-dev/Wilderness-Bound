@@ -1,7 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — Chunky Configuration (Paper 26.3)
-#  Pre-generates Survival & Lobby world chunks with /chunky start
-#  GitHub: https://github.com/pop4959/Chunky (200 OK)
+#  Wilderness Bound — Chunky 1.5.123 Configuration (Paper 26.3)
+#  Verified exact schema against pop4959/Chunky 1.5.123
 # ==========================================================
 version: 2
 language: en

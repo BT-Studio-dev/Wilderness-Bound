@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # ==========================================================
 #  Wilderness Bound — Automated Post-Boot Setup via RCON
-#  Run this AFTER starting the server once with ./start.sh!
+#  Run this AFTER applying configs & starting Paper 26.3!
 #  Automatically configures:
 #   1. PlaceholderAPI eCloud expansions (Vault, LuckPerms, Statistic, Server, LocalTime, Player)
-#   2. LuckPerms Ranks + Rank Icons (Video 2) + TAB Group Sorting (Video 5)
-#   3. WorldGuard Lobby Protection & Warps
-#   4. FancyNpcs Lobby NPCs (Survival, Shopkeeper, Tags, Guide)
+#   2. LuckPerms Ranks + Rank Icons + LPC 3.7.2 Colors + TAB 6.3.0 Sorting
+#   3. WorldGuard Lobby Protection & Survival Warps
+#   4. FancyNpcs 2.13.0 Lobby NPCs (Survival, Shopkeeper, Tags, Guide)
+#   5. Reloads ALL plugins cleanly!
 # ==========================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -39,35 +40,39 @@ PY
 
 echo "[Wilderness Bound] Running Post-Boot Setup via RCON (${RCON_HOST}:${RCON_PORT})..."
 
-echo "  -> Installing PlaceholderAPI eCloud expansions (Videos 1, 2, 3, 4)..."
+echo "  -> Installing PlaceholderAPI 2.12.3 eCloud expansions (Videos 1, 2, 3, 4)..."
 for exp in Vault LuckPerms Statistic Server LocalTime Player; do
   send_rcon "papi ecloud download ${exp}"
 done
 send_rcon "papi reload"
 
-echo "  -> Applying LuckPerms Ranks, Rank Icons (Video 2) & TAB Sorting (Video 5)..."
+echo "  -> Applying LuckPerms 5.5.98 Ranks, Rank Icons, LPC Colors & TAB Sorting..."
 while IFS= read -r line || [ -n "$line" ]; do
   [[ -z "$line" || "$line" =~ ^# ]] && continue
   send_rcon "$line"
 done < scripts/setup-luckperms-commands.txt
 
-echo "  -> Applying Lobby World & WorldGuard protections..."
+echo "  -> Applying Lobby World & WorldGuard 7.0.22 protections..."
 while IFS= read -r line || [ -n "$line" ]; do
   [[ -z "$line" || "$line" =~ ^# ]] && continue
   send_rcon "$line"
 done < scripts/setup-lobby-commands.txt
 
-echo "  -> Spawning Wilderness Bound Lobby NPCs (FancyNpcs)..."
+echo "  -> Spawning Wilderness Bound Lobby NPCs (FancyNpcs 2.13.0)..."
 while IFS= read -r line || [ -n "$line" ]; do
   [[ -z "$line" || "$line" =~ ^# ]] && continue
   send_rcon "$line"
 done < scripts/setup-npcs-commands.txt
 
-echo "  -> Reloading TAB, LPC, SupremeTags, DeluxeMenus & WildernessBoundCore..."
-send_rcon "tab reload"
+echo "  -> Reloading ALL Wilderness Bound plugins..."
 send_rcon "lpc reload"
+send_rcon "tab reload"
 send_rcon "tags reload"
 send_rcon "dm reload"
+send_rcon "esgreload"
+send_rcon "hls reload"
+send_rcon "grim reload"
+send_rcon "libertybans reload"
 send_rcon "wb reload"
 
 echo "[Wilderness Bound] Post-Boot Setup Complete! Join your server and type /op YourName."

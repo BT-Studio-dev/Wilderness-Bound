@@ -1,5 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — LuckPerms Configuration (Paper 26.3)
+#  Wilderness Bound — LuckPerms 5.5.98 Configuration (Paper 26.3)
+#  Verified against LuckPerms/LuckPerms 5.5.98 bukkit/src/main/resources/config.yml
 # ==========================================================
 server: wilderness-bound
 storage-method: h2

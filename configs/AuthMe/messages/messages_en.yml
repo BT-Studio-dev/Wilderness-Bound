@@ -1,19 +1,48 @@
 # ==========================================================
-#  Wilderness Bound — AuthMe Reloaded English Messages
-#  Loaded from plugins/AuthMe/messages/messages_en.yml
+#  Wilderness Bound — AuthMe Reloaded 6.1.0 English Messages
+#  Verified exact key structure against AuthMe/AuthMeReloaded 6.1.0
+#  Placeholders: %nl% = newline, %username% = player name
 # ==========================================================
-language: en
+registration:
+  register_request: '%nl%&#2ECC71&l🌿 WELCOME TO WILDERNESS BOUND!%nl%&7Please register using: &a/register <password> <password>%nl%'
+  command_usage: '&cUsage: /register <password> <password>'
+  reg_only: '&4Only registered users can join Wilderness Bound! Please register first.'
+  kicked_admin_registered: '&aAn admin registered your account. Please log in again.'
+  success: '&#2ECC71🌿 &aSuccessfully registered! Welcome to Wilderness Bound!'
+  disabled: '&cIn-game registration is currently disabled!'
+  name_taken: '&cThis username is already registered!'
+
+password:
+  match_error: '&cPasswords did not match. Please try again!'
+  name_in_password: '&cYou cannot use your username as your password.'
+  unsafe_password: '&cPlease choose a stronger password.'
+  forbidden_characters: '&4Illegal password characters. Allowed: %valid_chars'
+  wrong_length: '&cPassword is too short or too long! Please try again.'
 
 login:
-  - ""
-  - "&#2ECC71&l🌿 WILDERNESS BOUND LOGIN"
-  - "&7Please log in using: &a/login <password>"
-  - ""
+  command_usage: '&cUsage: /login <password>'
+  wrong_password: '&cWrong password! Please try again.'
+  success: '&#2ECC71🌿 &7Successfully logged in. Welcome back to &aWilderness Bound&7, &f%username%&7!'
+  login_request: '%nl%&#2ECC71&l🌿 WILDERNESS BOUND LOGIN%nl%&7Please log in using: &a/login <password>%nl%'
+  timeout_error: '&4Login timed out. Please reconnect to Wilderness Bound!'
 
-registration:
-  - ""
-  - "&#2ECC71&l🌿 WELCOME TO WILDERNESS BOUND!"
-  - "&7Please register using: &a/register <password> <password>"
-  - ""
+error:
+  unregistered_user: '&cThis account is not registered yet! Use &a/register <password> <password>'
+  denied_command: '&cPlease log in first using &a/login <password>'
+  denied_chat: '&cPlease log in first before chatting!'
+  not_logged_in: '&cYou are not logged in!'
+  tempban_max_logins: '&cYou have been temporarily banned for too many failed login attempts.'
+  max_registration: '&cMaximum registrations reached for your IP (%reg_count/%max_acc)!'
+  no_permission: '&cYou do not have permission to perform this action!'
+  unexpected_error: '&cAn unexpected error occurred. Please contact an administrator.'
+  logged_in: '&cYou are already logged in!'
 
-welcome: "&#2ECC71🌿 &7Successfully logged in. Welcome back to &aWilderness Bound&7!"
+session:
+  invalid_session: '&cYour IP changed or session expired. Please log in again.'
+  valid_session: '&#2ECC71🌿 &aLogged in via session. Welcome back, &f%username%&a!'
+
+misc:
+  password_changed: '&#2ECC71Password changed successfully!'
+  logout: '&7Logged out successfully.'
+  reload: '&#2ECC71AuthMe configuration reloaded!'
+  usage_change_password: '&cUsage: /changepassword <oldPassword> <newPassword>'

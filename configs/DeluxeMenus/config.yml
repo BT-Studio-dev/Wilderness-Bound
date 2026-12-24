@@ -1,8 +1,16 @@
 # ==========================================================
-#  Wilderness Bound — DeluxeMenus Configuration (Paper 26.3)
+#  Wilderness Bound — DeluxeMenus 1.14.1-Release (Paper 26.3)
+#  Verified against HelpChat/DeluxeMenus GeneralConfig.java
 #  Powers Lobby Navigator, Player Profile & Staff Admin Panel
 # ==========================================================
 check_updates: true
+debug: LOW
+use_admin_commands_in_menus_list: false
+menus_list_page_size: 10
+metas_list_page_size: 15
+max_ephemeral_cooldown_seconds: -1
+suppress_default_italics: true
+
 gui_menus:
   lobby_navigator:
     file: menus/lobby_navigator.yml

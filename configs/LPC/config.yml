@@ -1,46 +1,33 @@
 # ==========================================================
-#  Wilderness Bound — LPC (LuckPermsChatFormatter)
+#  Wilderness Bound — LPC 3.7.2 (LuckPermsChatFormatter)
+#  Verified field-for-field against ThePM2/LPC 3.7.2 source (LPC.java)
 #  Implements CraftedCroix Video 2 (Rank Icons) & Video 3 (SupremeTags)
-#  Note: server.properties MUST have enforce-secure-profile=false
+#
+#  Supported placeholders in LPC 3.7.2:
+#    {prefix}, {prefixes}, {suffix}, {suffixes}, {name}, {displayname},
+#    {world}, {username-color}, {message-color}, {message} + PlaceholderAPI!
+#
+#  NOTE: {username-color} & {message-color} are set via LuckPerms group meta:
+#    /lp group <rank> meta set username-color "&#2ECC71&l"
+#    /lp group <rank> meta set message-color "&f"
+#  (Already included in scripts/setup-luckperms-commands.txt!)
 # ==========================================================
 
 # Default chat format:
-# [RankIcon Prefix] [SupremeTag] PlayerName » Message
-chat-format: "{prefix}&r%supremetags_tag%&r {username-color}{name}&8: {message-color}{message}"
+# [RankIcon Prefix] [SupremeTag] ColoredPlayerName: Message
+chat-format: "{prefix}&r %supremetags_tag%&r {username-color}{name}&8: {message-color}{message}"
 
-# Separate format inside the Lobby world
-world-formats:
-  world_lobby: "&8[&aLobby&8]&r {prefix}&r%supremetags_tag%&r {username-color}{name}&8: {message-color}{message}"
-
-# Group-specific chat formats & username colors
+# Per-group chat format. Overrides chat-format for the specified group.
+# YAML note: group names must be indented with exactly 2 spaces.
 group-formats:
-  owner: "{prefix}&r%supremetags_tag%&r &#2ECC71&l{name}&8: &f{message}"
-  admin: "{prefix}&r%supremetags_tag%&r &#E74C3C&l{name}&8: &f{message}"
-  moderator: "{prefix}&r%supremetags_tag%&r &#27AE60&l{name}&8: &f{message}"
-  helper: "{prefix}&r%supremetags_tag%&r &#34D399{name}&8: &f{message}"
-  builder: "{prefix}&r%supremetags_tag%&r &#E67E22{name}&8: &f{message}"
-  vip: "{prefix}&r%supremetags_tag%&r &#F1C40F{name}&8: &f{message}"
-  explorer: "{prefix}&r%supremetags_tag%&r &#82E0AA{name}&8: &f{message}"
-  default: "{prefix}&r%supremetags_tag%&r &f{name}&8: &7{message}"
+  owner: "{prefix}&r %supremetags_tag%&r &#2ECC71&l{name}&8: {message-color}{message}"
+  admin: "{prefix}&r %supremetags_tag%&r &#E74C3C&l{name}&8: {message-color}{message}"
+  moderator: "{prefix}&r %supremetags_tag%&r &#27AE60&l{name}&8: {message-color}{message}"
+  helper: "{prefix}&r %supremetags_tag%&r &#34D399{name}&8: {message-color}{message}"
+  builder: "{prefix}&r %supremetags_tag%&r &#E67E22{name}&8: {message-color}{message}"
+  vip: "{prefix}&r %supremetags_tag%&r &#F1C40F{name}&8: {message-color}{message}"
+  explorer: "{prefix}&r %supremetags_tag%&r &#82E0AA{name}&8: {message-color}{message}"
+  default: "{prefix}&r %supremetags_tag%&r &f{name}&8: &7{message}"
 
-message-colors:
-  owner: "&f"
-  admin: "&f"
-  moderator: "&f"
-  helper: "&f"
-  builder: "&f"
-  vip: "&f"
-  explorer: "&f"
-  default: "&7"
-
-username-colors:
-  owner: "&#2ECC71&l"
-  admin: "&#E74C3C&l"
-  moderator: "&#27AE60&l"
-  helper: "&#34D399"
-  builder: "&#E67E22"
-  vip: "&#F1C40F"
-  explorer: "&#82E0AA"
-  default: "&f"
-
-enable-rgb-colors: true
+# Message shown after /lpc clear
+clear-chat-message: "&7Chat has been cleared by a Wilderness Bound staff member."

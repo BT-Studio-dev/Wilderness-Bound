@@ -1,45 +1,48 @@
 # ==========================================================
-#  Wilderness Bound — Shop Category: Ores & Minerals
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Shop: Ores & Minerals
+#  Verified exact v7.4.0 schema (lowercase page1 + items!)
 # ==========================================================
 pages:
-  Page_1:
-    Items:
-      Coal:
+  page1:
+    gui-rows: 3
+    title: "&#2ECC71&lWilderness Shop &8| &fOres & Minerals"
+    items:
+      coal:
         material: COAL
         buy: 12.0
         sell: 4.0
         slot: 10
-      Raw_Iron:
+      raw_iron:
         material: RAW_IRON
         buy: 22.0
         sell: 8.0
         slot: 11
-      Iron_Ingot:
+      iron_ingot:
         material: IRON_INGOT
         buy: 26.0
         sell: 9.0
         slot: 12
-      Raw_Gold:
+      raw_gold:
         material: RAW_GOLD
         buy: 35.0
         sell: 12.0
         slot: 13
-      Gold_Ingot:
+      gold_ingot:
         material: GOLD_INGOT
         buy: 42.0
         sell: 15.0
         slot: 14
-      Emerald:
+      emerald:
         material: EMERALD
         buy: 85.0
         sell: 30.0
         slot: 15
-      Diamond:
+      diamond:
         material: DIAMOND
         buy: 160.0
         sell: 55.0
         slot: 16
-      Ancient_Debris:
+      ancient_debris:
         material: ANCIENT_DEBRIS
         buy: 450.0
         sell: 150.0

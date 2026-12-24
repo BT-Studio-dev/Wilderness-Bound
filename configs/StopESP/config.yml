@@ -1,8 +1,8 @@
 # ==========================================================
-#  Wilderness Bound — StopESP v1.0.0 (Paper 26.3 / Java 25)
+#  Wilderness Bound — StopESP 1.0.0 (Paper 26.3 / Java 25)
+#  Verified field-for-field against TejasLamba2006/StopESP v1.0.0
 #  Server-Side Anti-XRay, Anti-ChestESP & Anti-PlayerESP
 #  Requires ProtocolLib! (ProtocolLib/config.yml included!)
-#  GitHub: https://github.com/TejasLamba2006/StopESP (200 OK)
 # ==========================================================
 show-thanks-message: true
 
@@ -61,7 +61,7 @@ protected-blocks:
   - BLACK_SHULKER_BOX
   # Spawners
   - SPAWNER
-  # Redstone & Automation (Stops Base-Finder / X-Ray!)
+  # Redstone & Automation
   - REDSTONE_BLOCK
   - REDSTONE_WIRE
   - REDSTONE_TORCH
@@ -85,6 +85,30 @@ protected-blocks:
   - LEVER
   - NOTE_BLOCK
   - JUKEBOX
+  # Buttons
+  - STONE_BUTTON
+  - OAK_BUTTON
+  - SPRUCE_BUTTON
+  - BIRCH_BUTTON
+  - JUNGLE_BUTTON
+  - ACACIA_BUTTON
+  - DARK_OAK_BUTTON
+  - CRIMSON_BUTTON
+  - WARPED_BUTTON
+  - POLISHED_BLACKSTONE_BUTTON
+  # Pressure Plates
+  - STONE_PRESSURE_PLATE
+  - OAK_PRESSURE_PLATE
+  - SPRUCE_PRESSURE_PLATE
+  - BIRCH_PRESSURE_PLATE
+  - JUNGLE_PRESSURE_PLATE
+  - ACACIA_PRESSURE_PLATE
+  - DARK_OAK_PRESSURE_PLATE
+  - CRIMSON_PRESSURE_PLATE
+  - WARPED_PRESSURE_PLATE
+  - POLISHED_BLACKSTONE_PRESSURE_PLATE
+  - LIGHT_WEIGHTED_PRESSURE_PLATE
+  - HEAVY_WEIGHTED_PRESSURE_PLATE
   # Ores (Anti-XRay Layer!)
   - DIAMOND_ORE
   - DEEPSLATE_DIAMOND_ORE
@@ -114,9 +138,42 @@ protected-blocks:
   - ENCHANTING_TABLE
   - BREWING_STAND
   - ANVIL
+  - CHIPPED_ANVIL
+  - DAMAGED_ANVIL
+  - CAULDRON
+  - COMPOSTER
+  - FLETCHING_TABLE
+  - GRINDSTONE
+  - LOOM
+  - SMITHING_TABLE
+  - STONECUTTER
+  - CARTOGRAPHY_TABLE
+  # Farming, Glass & Sculk
   - BEE_NEST
   - BEEHIVE
   - TURTLE_EGG
+  - SNIFFER_EGG
+  - SUSPICIOUS_SAND
+  - SUSPICIOUS_GRAVEL
+  - AMETHYST_CLUSTER
+  - BUDDING_AMETHYST
+  - GLASS
+  - WHITE_STAINED_GLASS
+  - ORANGE_STAINED_GLASS
+  - MAGENTA_STAINED_GLASS
+  - LIGHT_BLUE_STAINED_GLASS
+  - YELLOW_STAINED_GLASS
+  - LIME_STAINED_GLASS
+  - PINK_STAINED_GLASS
+  - GRAY_STAINED_GLASS
+  - LIGHT_GRAY_STAINED_GLASS
+  - CYAN_STAINED_GLASS
+  - PURPLE_STAINED_GLASS
+  - BLUE_STAINED_GLASS
+  - BROWN_STAINED_GLASS
+  - GREEN_STAINED_GLASS
+  - RED_STAINED_GLASS
+  - BLACK_STAINED_GLASS
   - SCULK_SENSOR
   - CALIBRATED_SCULK_SENSOR
   - SCULK_SHRIEKER

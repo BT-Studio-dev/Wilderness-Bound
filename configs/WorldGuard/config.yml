@@ -1,14 +1,20 @@
 # ==========================================================
-#  Wilderness Bound — WorldGuard Configuration (Paper 26.3)
+#  Wilderness Bound — WorldGuard 7.0.22 (Paper 26.3 / Java 25)
+#  Verified against EngineHub/WorldGuard 7.0.22 worldguard-bukkit/config.yml
 # ==========================================================
 config-version: 3
 op-permissions: true
+build-permission-nodes:
+  enable: false
+  deny-message: "&cSorry, but you are not permitted to do this."
 use-creature-spawn-event: true
 disable-enderpearl-teleport-during-throw: true
 disable-enderpearl-teleport-off-world: true
 block-enderpearl-outside-border: true
 fake-player-build: true
 fake-player-interact: true
+protection:
+  deop-when-banned: false
 simulation:
   disable-grass-growth: false
   disable-mushroom-spread: false

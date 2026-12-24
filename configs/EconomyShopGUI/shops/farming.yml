@@ -1,45 +1,48 @@
 # ==========================================================
-#  Wilderness Bound — Shop Category: Farming & Drops
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Shop: Farming & Drops
+#  Verified exact v7.4.0 schema (lowercase page1 + items!)
 # ==========================================================
 pages:
-  Page_1:
-    Items:
-      Wheat:
+  page1:
+    gui-rows: 3
+    title: "&#2ECC71&lWilderness Shop &8| &fFarming & Drops"
+    items:
+      wheat:
         material: WHEAT
         buy: 8.0
         sell: 3.0
         slot: 10
-      Carrot:
+      carrot:
         material: CARROT
         buy: 8.0
         sell: 3.0
         slot: 11
-      Potato:
+      potato:
         material: POTATO
         buy: 8.0
         sell: 3.0
         slot: 12
-      Golden_Carrot:
+      golden_carrot:
         material: GOLDEN_CARROT
         buy: 28.0
         sell: 9.0
         slot: 13
-      Cooked_Beef:
+      cooked_beef:
         material: COOKED_BEEF
         buy: 10.0
         sell: 3.5
         slot: 14
-      Leather:
+      leather:
         material: LEATHER
         buy: 15.0
         sell: 5.0
         slot: 15
-      Bone:
+      bone:
         material: BONE
         buy: 8.0
         sell: 2.5
         slot: 16
-      Gunpowder:
+      gunpowder:
         material: GUNPOWDER
         buy: 18.0
         sell: 6.0

@@ -62,7 +62,7 @@
         "provider": "geysermc",
         "downloadUrl": "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot",
         "githubRepo": "GeyserMC/Floodgate",
-        "configDir": "configs/Floodgate",
+        "configDir": "configs/floodgate",
         "mc26_3Verified": true,
         "purpose": "Bedrock player authentication & prefix bridge for Geyser"
       },
@@ -71,7 +71,7 @@
         "provider": "geysermc",
         "downloadUrl": "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot",
         "githubRepo": "GeyserMC/Geyser",
-        "configDir": "configs/Geyser",
+        "configDir": "configs/Geyser-Spigot",
         "mc26_3Verified": true,
         "purpose": "Bedrock Edition crossplay on port 19132 (2.12.0+ required for Paper 26.3)"
       },
@@ -172,7 +172,7 @@
         "provider": "github",
         "repo": "retrooper/packetevents",
         "directJar": "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar",
-        "configDir": "configs/PacketEvents",
+        "configDir": "configs/packetevents",
         "mc26_3Verified": true,
         "purpose": "Packet protocol library (v2.15.1 for 26.3) required by GrimAC & RaycastedAntiESP"
       },
@@ -265,7 +265,7 @@
         "slug": "openeco",
         "githubRepo": "Alexteens24/OpenEco",
         "directJar": "https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar",
-        "configDir": "configs/OpenEco",
+        "configDir": "configs/openeco",
         "mc26_3Verified": true,
         "purpose": "Fast Apache-2.0 Paper 26.3 Vault/VaultUnlocked multi-currency economy"
       },

@@ -1,8 +1,7 @@
 # ==========================================================
 #  Wilderness Bound — AntiXRAY 2.1.0 (Paper 26.3 / Java 25)
 #  Ghost-Ore Decoy Veins & Fake Amethyst Geodes (Zero Dependencies!)
-#  GitHub: https://github.com/henriquescrrrr/carrageis-antixray (200 OK)
-#  Modrinth: https://modrinth.com/project/AQCgejcI
+#  Verified exact schema against henriquescrrrr/carrageis-antixray v2.1.0
 # ==========================================================
 locale: en_US
 
@@ -11,8 +10,8 @@ general:
   debug: false
 
 radius:
-  mode: "CHUNKS"
-  chunks: 4
+  mode: "CHUNKS"               # CHUNKS or BLOCKS
+  chunks: 4                    # 4 chunks = 9x9 = 81 chunks around player
   blocks: 64
 
 updates:
@@ -27,7 +26,7 @@ visibility:
   consider-leaves-exposed: false
 
 randomization:
-  seed-mode: "PER_PLAYER"
+  seed-mode: "PER_PLAYER"     # PER_PLAYER gives unique decoys per player
   per-player-salt: true
 
 overworld:
@@ -102,10 +101,10 @@ overworld:
       min-y: -16
       max-y: 320
   placement:
-    mode: "VEINS"
+    mode: "VEINS"              # DENSITY, PERCENT, or VEINS
     density-per-chunk: 800
     percent: 8.0
-    veins-per-chunk: 45
+    veins-per-chunk: 60
   fake-geodes:
     enabled: true
     chance-per-chunk: 0.10
@@ -155,11 +154,11 @@ nether:
 
 worlds:
   enabled-worlds:
-    - world
-    - world_nether
+    - "world"
+    - "world_nether"
   disabled-worlds:
-    - world_the_end
-    - world_lobby
+    - "world_the_end"
+    - "world_lobby"
 
 permissions:
   bypass: "antixray.bypass"

@@ -1,0 +1,209 @@
+# ==========================================================
+#  Wilderness Bound — SupremeTags 3.0.4 Tags (MiniMessage!)
+#  Verified field-for-field against ScapeCodes/SupremeTags 3.0.4 tags/default.yml
+#  NOTE: SupremeTags 3.0.4 uses MiniMessage (<reset><#2ECC71>, <gradient:...>)
+#        and per-tag economy: { enabled, type: VAULT, amount }!
+# ==========================================================
+tags:
+  wanderer:
+    tag:
+      - '<reset><dark_gray>[<gradient:#2ECC71:#82E0AA><bold>Wanderer</bold></gradient><dark_gray>]'
+    permission: 'supremetags.tag.wanderer'
+    groups: []
+    description:
+      - '<reset><gray>A humble traveler of the Wilderness.'
+    category: 'default'
+    order: 1
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'OAK_SAPLING'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'common'
+    economy:
+      enabled: false
+      type: VAULT
+      amount: 0
+
+  woodsman:
+    tag:
+      - '<reset><dark_gray>[<gradient:#1E8449:#2ECC71>🌲 Woodsman</gradient><dark_gray>]'
+    permission: 'supremetags.tag.woodsman'
+    groups: []
+    description:
+      - '<reset><gray>Guardian of the deep spruce forest.'
+    category: 'default'
+    order: 2
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'SPRUCE_LOG'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'common'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 150
+
+  ranger:
+    tag:
+      - '<reset><dark_gray>[<gradient:#27AE60:#82E0AA>🏹 Ranger</gradient><dark_gray>]'
+    permission: 'supremetags.tag.ranger'
+    groups: []
+    description:
+      - '<reset><gray>Swift scout of the untamed hills.'
+    category: 'default'
+    order: 3
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'BOW'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'common'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 250
+
+  hunter:
+    tag:
+      - '<reset><dark_gray>[<gradient:#E67E22:#F5B041>⚔ Hunter</gradient><dark_gray>]'
+    permission: 'supremetags.tag.hunter'
+    groups: []
+    description:
+      - '<reset><gray>Fearless tracker of night beasts.'
+    category: 'default'
+    order: 4
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'IRON_SWORD'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'uncommon'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 300
+
+  miner:
+    tag:
+      - '<reset><dark_gray>[<gradient:#95A5A6:#D5DBDB>⛏ Miner</gradient><dark_gray>]'
+    permission: 'supremetags.tag.miner'
+    groups: []
+    description:
+      - '<reset><gray>Delver of deep caverns and emerald veins.'
+    category: 'default'
+    order: 5
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'IRON_PICKAXE'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'uncommon'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 300
+
+  trailblazer:
+    tag:
+      - '<reset><dark_gray>[<gradient:#D4AF37:#F9E79F><bold>✦ Trailblazer</bold></gradient><dark_gray>]'
+    permission: 'supremetags.tag.trailblazer'
+    groups:
+      - vip
+      - admin
+      - owner
+    description:
+      - '<reset><gold>A golden pioneer of Wilderness Bound.'
+    category: 'premium'
+    order: 6
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'EMERALD'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'rare'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 750
+
+  wildfire:
+    animated-tag-speed: 10
+    tag:
+      - '<reset><dark_gray>[<gradient:#FF6B35:#F7C548><bold>🔥 Wildfire</bold></gradient><dark_gray>]'
+      - '<reset><dark_gray>[<gradient:#F7C548:#2ECC71><bold>🔥 Wildfire</bold></gradient><dark_gray>]'
+      - '<reset><dark_gray>[<gradient:#2ECC71:#82E0AA><bold>🔥 Wildfire</bold></gradient><dark_gray>]'
+      - '<reset><dark_gray>[<gradient:#82E0AA:#FF6B35><bold>🔥 Wildfire</bold></gradient><dark_gray>]'
+    permission: 'supremetags.tag.wildfire'
+    groups:
+      - vip
+      - admin
+      - owner
+    description:
+      - '<reset><red>Animated glowing flame of the wild.'
+    category: 'premium'
+    order: 7
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'BLAZE_POWDER'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'epic'
+    economy:
+      enabled: true
+      type: VAULT
+      amount: 1200
+
+  founder:
+    tag:
+      - '<reset><dark_gray>[<gradient:#2ECC71:#D4AF37><bold>👑 Founder</bold></gradient><dark_gray>]'
+    permission: 'supremetags.tag.founder'
+    groups:
+      - owner
+    description:
+      - '<reset><green>The founder of Wilderness Bound.'
+    category: 'staff'
+    order: 8
+    withdrawable: false
+    displayname: '<reset><gray>Tag: %tag%'
+    custom-model-data: 0
+    display-item: 'NETHER_STAR'
+    name-wrapper:
+      enabled: false
+      format: '%player_name%'
+    variants: []
+    effects: []
+    rarity: 'legendary'
+    economy:
+      enabled: false
+      type: VAULT
+      amount: 0

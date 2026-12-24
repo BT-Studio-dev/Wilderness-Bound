@@ -1,11 +1,12 @@
 # ==========================================================
-#  Wilderness Bound — Pre-configured Lobby NPCs (FancyNpcs 26.3)
-#  (In addition, run scripts/setup-npcs-commands.txt in console!)
+#  Wilderness Bound — FancyNpcs 2.13.0 NPCs Config (Paper 26.3)
+#  Lobby NPCs: Survival, Money Shop, Player Tags & Server Guide
+#  Tip: You can also spawn/move them in-game with scripts/setup-npcs-commands.txt
 # ==========================================================
 npcs:
   lobby_survival:
     name: "lobby_survival"
-    display-name: "&#2ECC71&lPLAY SURVIVAL"
+    displayName: "&#2ECC71&lPLAY SURVIVAL"
     world: "world_lobby"
     location:
       x: 3.5
@@ -13,26 +14,32 @@ npcs:
       z: 3.5
       yaw: -135.0
       pitch: 0.0
-    type: "PLAYER"
-    skin: "MHF_Wilderness"
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Alex"
     glowing: true
-    glow-color: "GREEN"
-    look-at-player: true
-    show-in-tab: false
+    glowColor: "GREEN"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
     attributes:
-      show_in_tab: false
-      show_layer: true
-    interaction:
-      player-commands:
-        - "warp survival"
-      messages:
-        - ""
-        - "&#2ECC71🌿 &lEntering the Wilderness Survival World..."
-        - ""
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "warp survival"
+        messages:
+          - ""
+          - "&#2ECC71🌿 &lEntering the Wilderness Survival World..."
+          - ""
+        thought: ""
 
   lobby_shopkeeper:
     name: "lobby_shopkeeper"
-    display-name: "&#D4AF37&lMONEY SHOP"
+    displayName: "&#D4AF37&lMONEY SHOP"
     world: "world_lobby"
     location:
       x: -3.5
@@ -40,24 +47,30 @@ npcs:
       z: 3.5
       yaw: 135.0
       pitch: 0.0
-    type: "PLAYER"
-    skin: "MHF_Villager"
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Villager"
     glowing: true
-    glow-color: "GOLD"
-    look-at-player: true
-    show-in-tab: false
+    glowColor: "GOLD"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
     attributes:
-      show_in_tab: false
-      show_layer: true
-    interaction:
-      player-commands:
-        - "shop"
-      messages:
-        - "&#D4AF37✦ &7Welcome to the &6Wilderness Bound Market&7!"
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "shop"
+        messages:
+          - "&#D4AF37✦ &7Welcome to the &6Wilderness Bound Market&7!"
+        thought: ""
 
   lobby_tags:
     name: "lobby_tags"
-    display-name: "&#27AE60&lPLAYER TAGS"
+    displayName: "&#27AE60&lPLAYER TAGS"
     world: "world_lobby"
     location:
       x: 3.5
@@ -65,22 +78,29 @@ npcs:
       z: -3.5
       yaw: -45.0
       pitch: 0.0
-    type: "PLAYER"
-    skin: "MHF_Alex"
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Steve"
     glowing: true
-    glow-color: "GREEN"
-    look-at-player: true
-    show-in-tab: false
+    glowColor: "GREEN"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
     attributes:
-      show_in_tab: false
-      show_layer: true
-    interaction:
-      player-commands:
-        - "tags"
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "tags"
+        messages: []
+        thought: ""
 
   lobby_guide:
     name: "lobby_guide"
-    display-name: "&#3498DB&lSERVER GUIDE"
+    displayName: "&#3498DB&lSERVER GUIDE"
     world: "world_lobby"
     location:
       x: -3.5
@@ -88,22 +108,30 @@ npcs:
       z: -3.5
       yaw: 45.0
       pitch: 0.0
-    type: "PLAYER"
-    skin: "MHF_Librarian"
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Librarian"
     glowing: true
-    glow-color: "AQUA"
-    look-at-player: true
-    show-in-tab: false
+    glowColor: "AQUA"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
     attributes:
-      show_in_tab: false
-      show_layer: true
-    interaction:
-      messages:
-        - ""
-        - "&#2ECC71&l🌿 WILDERNESS BOUND — SERVER GUIDE"
-        - "&7• &f/lobby &7— Return to the Hub Lobby"
-        - "&7• &f/shop &7— Open the Wilderness Money Shop"
-        - "&7• &f/tags &7— Equip your Player Tag"
-        - "&7• &f/sb &7— Toggle your Animated Scoreboard"
-        - "&7• &fdiscord.gg/wildernessbound &7— Join the Community"
-        - ""
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "navigator"
+        messages:
+          - ""
+          - "&#2ECC71&l🌿 WILDERNESS BOUND — SERVER GUIDE"
+          - "&7• &f/navigator &7— Open the Lobby Navigator Menu"
+          - "&7• &f/spawn &7— Return to the Hub Lobby"
+          - "&7• &f/shop &7— Open the Wilderness Money Shop"
+          - "&7• &f/tags &7— Equip your Player Tag"
+          - "&7• &f/sb &7— Toggle your Animated Scoreboard"
+          - ""
+        thought: ""

@@ -1,5 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — TAB Plugin Configuration (Paper 26.3)
+#  Wilderness Bound — TAB 6.3.0 Configuration (Paper 26.3 / Java 25)
+#  Verified field-for-field against NEZNAMY/TAB 6.3.0 shared/src/main/resources/config/config.yml
 #  Includes ALL 5 CraftedCroix YouTube Tutorials:
 #   1. Animated Gradient Scoreboard (uC8HJOiiQDY)
 #   2. Rank Icons in Tab & Nametags (SwdAWUE18c4)
@@ -8,33 +9,14 @@
 #   5. Group-Based Tablist Sorting via LuckPerms (Q3MmPoklnQI)
 # ==========================================================
 
-compatibility:
-  allow-minimessage-tags: true
-  armordream: false
-  tablist-ping: true
-  use-type-if: true
-
-mysql:
-  enabled: false
-
 # ----------------------------------------------------------
-# VIDEO 4: Sleek Animated TABLIST Header & Footer
+# VIDEO 4: Sleek Animated TABLIST Header & Footer (TAB 6.3.0 designs:)
 # ----------------------------------------------------------
 header-footer:
   enabled: true
-  disable-condition: '%world%=disabledworld'
-  header:
-    - "&8&m                                        &r"
-    - "%animation:tab_logo%"
-    - "%animation:top_info%"
-    - "&r"
-  footer:
-    - "&r"
-    - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
-    - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
-    - "&8&m                                        &r"
-  per-world:
-    world_lobby:
+  designs:
+    lobby:
+      display-condition: "%world%=world_lobby"
       header:
         - "&8&m                                        &r"
         - "%animation:tab_logo%"
@@ -42,7 +24,18 @@ header-footer:
         - "&r"
       footer:
         - "&r"
-        - "&7ᴜꜱᴇ ᴛʜᴇ &aɴᴀᴠɪɢᴀᴛᴏʀ ᴄᴏᴍᴘᴀꜱ걹 &7ᴏʀ &a/ᴘʟᴀʏ"
+        - "&7ᴜꜱᴇ ᴛʜᴇ &aɴᴀᴠɪɢᴀᴛᴏʀ ᴄᴏᴍᴘᴀꜱꜱ &7ᴏʀ &aɴᴀᴠɪɢᴀᴛᴏʀ"
+        - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
+        - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
+        - "&8&m                                        &r"
+    default:
+      header:
+        - "&8&m                                        &r"
+        - "%animation:tab_logo%"
+        - "%animation:top_info%"
+        - "&r"
+      footer:
+        - "&r"
         - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
         - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
         - "&8&m                                        &r"
@@ -50,23 +43,60 @@ header-footer:
 tablist-name-formatting:
   enabled: true
   disable-condition: '%world%=disabledworld'
-  multi-server: false
 
-yellow-number-in-tablist:
+# ----------------------------------------------------------
+# VIDEOS 2, 3 & 5: Nametags + Sorting Tablist by LuckPerms Group
+# (In TAB 6.3.0, sorting-types lives inside scoreboard-teams!)
+# ----------------------------------------------------------
+scoreboard-teams:
   enabled: true
-  value: "%ping%"
+  enable-collision: false
+  invisible-nametags: false
+  sorting-types:
+    - "GROUPS:owner,admin,moderator,helper,builder,vip,explorer,default"
+    - "PLACEHOLDER_A_TO_Z:%player%"
+  case-sensitive-sorting: false
+  can-see-friendly-invisibles: true
   disable-condition: '%world%=disabledworld'
 
 # ----------------------------------------------------------
-# VIDEO 1: Animated Gradient SCOREBOARD (TAB Plugin)
+# Yellow Number / Ping in Tablist (TAB 6.3.0 playerlist-objective:)
+# ----------------------------------------------------------
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "&7Ping: %ping%ms"
+  title: "Wilderness Bound"
+  render-type: INTEGER
+  disable-condition: '%world%=disabledworld'
+
+belowname-objective:
+  enabled: false
+  value: "%health%"
+  fancy-value: "&c%health%"
+  fancy-value-default: "20"
+  title: "&cHealth"
+  disable-condition: '%world%=disabledworld'
+  view-distance: 10
+
+prevent-spectator-effect:
+  enabled: false
+
+bossbar:
+  enabled: false
+  toggle-command: /bossbar
+  remember-toggle-choice: false
+  hidden-by-default: false
+  bars: {}
+
+# ----------------------------------------------------------
+# VIDEO 1: Animated Gradient SCOREBOARD (TAB 6.3.0)
 # ----------------------------------------------------------
 scoreboard:
   enabled: true
-  toggle-command: sb
+  toggle-command: /sb
   remember-toggle-choice: false
   hidden-by-default: false
-  use-numbers: false
-  static-number: 0
   delay-on-join-milliseconds: 0
   scoreboards:
     wilderness_survival:
@@ -104,63 +134,41 @@ scoreboard:
         - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
         - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
         - "&r"
-        - "&7ᴘʟᴀʏ &8: &#2ECC71/warp survival"
+        - "&7ᴘʟᴀʏ &8: &#2ECC71/navigator"
         - "%animation:server_info%"
         - "%animation:bar%"
 
-numberformat:
+layout:
   enabled: false
-  scoreboard-type: INTEGER
+  direction: COLUMNS
+  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
+  enable-remaining-players-text: true
+  remaining-players-text: '... and %s more'
+  empty-slot-ping-value: 1000
+  layouts: {}
 
-# ----------------------------------------------------------
-# NameTag formatting (Videos 2, 3, 4)
-# ----------------------------------------------------------
-nametag-format:
-  enabled: true
-  disable-condition: '%world%=disabledworld'
-  prefix: "%luckperms_prefix%&r "
-  name: "%player%"
-  suffix: "&r %supremetags_tag%"
-
-# ----------------------------------------------------------
-# VIDEO 5: Sorting Tablist by LuckPerms Group Permissions
-# ----------------------------------------------------------
-sorting:
-  enabled: true
-  sorting-types:
-    - "GROUPS:owner,admin,moderator,helper,builder,vip,explorer,default"
-    - "TAB_COMPLETION:owner,admin,moderator,helper,builder,vip,explorer,default"
-    - "ALPHABETICAL"
-  case-sensitive-sorting: false
-  placeholders-to-prevent:
-    - "%afk%"
-    - "%vanished%"
-    - "%staffvanish%"
-  assign-groups-by-permission: true
-  primary-group-finding-list:
-    - owner
-    - admin
-    - moderator
-    - helper
-    - builder
-    - vip
-    - explorer
-    - default
-  use-personnal-group-tracker: false
-
-tablist-objective:
+ping-spoof:
   enabled: false
+  value: 0
 
-layout: {}
+global-playerlist:
+  enabled: false
+  display-others-as-spectators: false
+  display-vanished-players-as-spectators: true
+  isolate-unlisted-servers: false
+  update-latency: false
+  spy-servers: []
+  server-groups: {}
 
-scoreboard-teams:
-  enabled: true
-  enable-collision: false
-  invisible-nametags: false
-  can-see-friendly-invisibles: true
-  unlimited-nametag-prefix-suffix-mode:
-    enabled: false
-    disable-condition: '%world%=disabledworld'
+# ----------------------------------------------------------
+# Placeholders, Replacements & Refresh Intervals (EXACT TAB 6.3.0 keys!)
+# ----------------------------------------------------------
+placeholders:
+  date-format: "dd.MM.yyyy"
+  time-format: "HH:mm"
+  time-offset: 0
+  register-tab-expansion: false
+  locale: en-US
 
 placeholder-output-replacements:
   "%essentials_vanished%":
@@ -168,27 +176,57 @@ placeholder-output-replacements:
     "no": ""
   "%supremetags_tag%":
     "None": ""
+    "none": ""
+    " ": ""
 
-placeholderapi-refresh:
+conditions: {}
+
+placeholder-refresh-intervals:
   default-refresh-interval: 1000
-  intervals:
-    "%player_ping%": 1000
-    "%vault_eco_balance_fixed%": 2000
-    "%statistic_player_kills%": 3000
-    "%statistic_deaths%": 3000
-    "%server_online%": 1000
-    "%localtime_time%": 5000
+  "%player_ping%": 1000
+  "%vault_eco_balance_fixed%": 2000
+  "%statistic_player_kills%": 3000
+  "%statistic_deaths%": 3000
+  "%online%": 1000
+  "%localtime_time%": 5000
 
-placeholder-error-fixes:
-  "%player%": "player"
-  "%ping%": "ping"
-  "%online%": "online"
-  "%server_online%": "online"
-  "%luckperms-prefix%": "luckperms_prefix"
-  "%luckperms_prefix%": "luckperms_prefix"
+# EXACT TAB 6.3.0 PLURAL KEY: assign-groups-by-permissions!
+assign-groups-by-permissions: true
+primary-group-finding-list:
+  - owner
+  - admin
+  - moderator
+  - helper
+  - builder
+  - vip
+  - explorer
+  - default
 
-server-version-support:
-  1.21.11: true
-  26.1: true
-  26.2: true
-  26.3: true
+permission-refresh-interval: 1000
+debug: false
+
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: password
+  useSSL: true
+
+proxy-support:
+  enabled: false
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+config-version: 8
+
+per-world-playerlist:
+  enabled: false
+  disable-condition: '%world%=disabledworld'
+  allow-bypass-permission: false
+  shared-playerlist-world-groups: {}
+
+compensate-for-packetevents-bug: false

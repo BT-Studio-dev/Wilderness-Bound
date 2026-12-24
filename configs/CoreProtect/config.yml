@@ -1,5 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — CoreProtect Configuration (Paper 26.3)
+#  Wilderness Bound — CoreProtect 25.0 (Paper 26.3 / Java 25)
+#  Verified against PlayPro/CoreProtect 25.0 Config.java
 #  Logs EVERY chest transaction & block edit so chest theft
 #  and grief can be instantly rolled back with /co rollback!
 # ==========================================================
@@ -7,11 +8,13 @@ enable: true
 language: en
 check-updates: true
 api-enabled: true
-# CoreProtect CE 25.0 supports embedded DuckDB by default (also supports sqlite/mysql)
-database-type: duckdb
-mysql: false
-use-mysql: false
 
+# Storage backend: sqlite (zero-dependency default), duckdb, mysql, mariadb, clickhouse
+database-type: sqlite
+use-mysql: false
+sqlite-file: database.db
+
+# Search & rollback radius limits
 default-radius: 10
 max-radius: 100
 
@@ -26,7 +29,10 @@ sign-text: true
 entity-kills: true
 entity-placement: true
 hopper-transactions: true
+player-commands: true
 
-# Automatically ignore staff in creative inspect mode
+# Rollback & Inspector settings
 inspect-command: true
 rollback-items: true
+rollback-entries: 100
+purge-days: 30

@@ -6,7 +6,7 @@
 
 Wilderness Bound uses the cleanest **Paper 26.3** economy & GUI shop stack:
 - **Vault.jar** *(from your existing 16 plugins)* **or VaultUnlocked** *(install ONE Vault bridge, never both!)*
-- **OpenEco** (`configs/OpenEco/config.yml`) — fast Apache-2.0 SQLite multi-currency economy, `$` currency, **`$250.00` starting balance** for new players!
+- **OpenEco** (`configs/openeco/config.yml`) — fast Apache-2.0 SQLite multi-currency economy, `$` currency, **`$250.00` starting balance** for new players!
 - **EconomyShopGUI** (`configs/EconomyShopGUI/`) — full GUI Buy & Sell shop (`/shop`, `/sellall`) with 5 pre-built Wilderness Bound categories:
   1. **Building Blocks** (`blocks.yml`) — wood, stone, bricks, glass, obsidian
   2. **Farming & Drops** (`farming.yml`) — crops, food, mob drops

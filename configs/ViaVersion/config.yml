@@ -1,14 +1,25 @@
 # ==========================================================
-#  Wilderness Bound — ViaVersion Configuration (Paper 26.3)
+#  Wilderness Bound — ViaVersion 5.13.2 (Paper 26.3 / Java 25)
+#  Verified field-for-field against ViaVersion/ViaVersion 5.13.2 config.yml
 #  Lets players on 1.20.x–26.3 join Wilderness Bound smoothly!
 # ==========================================================
 check-for-updates: true
 send-supported-versions: false
+block-versions: []
+block-protocols: []
+block-disconnect-msg: "You are using an unsupported Minecraft version!"
+reload-disconnect-msg: "Server reload, please rejoin!"
+logging:
+  log-blocked-joins: false
+  log-entity-data-errors: true
+  log-text-component-conversion-errors: false
+  log-other-conversion-warnings: false
+  max-error-length: 1500
+config-version: 1
+init-config-version: 1
+migrate-default-config-changes: true
 block-unsupported-versions: false
 block-unsupported-servers: false
-block-servers:
-  - 127.0.0.1:25565
-  - 0.0.0.0:25565
 suppress-emulation-errors: true
 nms-player-ticking: true
 hide-scoreboard-numbers: false

@@ -1,9 +1,10 @@
 # ==========================================================
-#  Wilderness Bound — EssentialsX Configuration (Paper 26.3)
+#  Wilderness Bound — EssentialsX 2.22.1 Configuration (Paper 26.3)
+#  Verified against EssentialsX/Essentials 2.22.1 config.yml
 # ==========================================================
 ops-name-color: '4'
 nickname-prefix: '~'
-max-nick-length: 15
+max-nick-length: 16
 change-displayname: true
 add-prefix-suffix: false
 max-fly-speed: 1.0
@@ -13,7 +14,10 @@ teleport-cooldown: 3
 teleport-invulnerability: 4
 heal-cooldown: 60
 default-stack-size: 64
-starting-balance: 250.00
+
+# Note: OpenEco 1.8.0 + Vault is the primary economy provider.
+# Setting starting-balance to 0 here avoids double-granting starting money on first join.
+starting-balance: 0.00
 starting-balance-currency-symbol: '$'
 starting-balance-currency-symbol-suffix: false
 

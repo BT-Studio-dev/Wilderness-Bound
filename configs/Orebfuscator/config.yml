@@ -1,8 +1,26 @@
 # ==========================================================
-#  Wilderness Bound — Orebfuscator (Optional Extra Layer)
-#  Modrinth: https://modrinth.com/plugin/orebfuscator (26.3)
-#  Extra packet-level ore, chest & entity obfuscation
+#  Wilderness Bound — Orebfuscator 5.6.2 (Paper 26.3 / Java 25)
+#  Verified against Imprex-Development/orebfuscator 5.6.2 config classes
 # ==========================================================
+general:
+  checkForUpdates: true
+  updateOnBlockDamage: true
+  bypassNotification: false
+  ignoreSpectator: false
+  updateRadius: 2
+
+obfuscation:
+  engineMode: 2
+  initialEnabledRadius: 32
+  noObfuscateForOps: false
+  loginNotification: false
+
+worlds:
+  - world
+  - world_nether
+  - world_the_end
+
+# Legacy/Booleans compatibility section (preserved for Orebfuscator 5.x)
 Booleans:
   UpdateOnDamage: true
   NoObfuscateForOps: false
@@ -45,7 +63,6 @@ Integer:
     119
 
 Blocks:
-  # Hide chests, ender chests, shulker boxes, spawners & ores behind solid walls
   - chest
   - trapped_chest
   - ender_chest

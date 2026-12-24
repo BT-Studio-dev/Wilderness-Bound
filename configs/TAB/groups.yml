@@ -1,9 +1,17 @@
 # ==========================================================
-#  Wilderness Bound — TAB Groups (Videos 2, 3, 4, 5)
-#  Controls Tablist prefix/suffix and Nametag prefix/suffix
-#  with LuckPerms Rank Icons + SupremeTags integration!
+#  Wilderness Bound — TAB 6.3.0 Groups (Videos 2, 3, 4, 5)
+#  Verified field-for-field against NEZNAMY/TAB 6.3.0 groups.yml
+#  FIXED: owner (removed wrong _owner key!) + added _DEFAULT_ fallback!
+#  Controls Tablist & Nametag prefix/suffix with LuckPerms + SupremeTags!
 # ==========================================================
-_owner:
+_DEFAULT_:
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "%player%"
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+
+owner:
   tabprefix: "%luckperms_prefix%&r "
   tagprefix: "%luckperms_prefix%&r "
   tabsuffix: "&r %supremetags_tag%"

@@ -1,22 +1,18 @@
 # ==========================================================
-#  Wilderness Bound — FancyNpcs Configuration (Paper 26.3)
-#  Best packet-based NPC plugin for Paper 26.3!
+#  Wilderness Bound — FancyNpcs 2.13.0 Configuration (Paper 26.3)
+#  Verified against FancyMcPlugins/FancyNpcs 2.13.0 FancyNpcsConfigImpl.java
 # ==========================================================
-config-version: 3
-
-# Automatically rotate NPCs to look at nearby players
-look-at-player: true
-look-at-player-distance: 10.0
-
-# Turn off vanilla collision & AI overhead (FancyNpcs uses zero-lag packets)
-collision-enabled: false
-show-in-tab: false
-
-# Interaction cooldown (ms) to prevent double-clicking shop/warp NPCs
-interaction-cooldown-ms: 500
-
-# Message when an NPC fails to load a skin
-skin-fetch-failed-message: false
-
-# Turn off bStats if desired
-metrics: true
+language: default
+skip_invisible_npcs: true
+disable_interaction_cooldown_message: false
+mute_version_notification: false
+enable_auto_save: true
+auto_save_interval: 5
+npc_update_interval: 20
+npc_update_visibility_interval: 40
+register_commands: true
+turn_to_player_distance: 10
+turn_to_player_reset_to_initial_direction: true
+visibility_distance: 50
+remove_npcs_from_playerlist_delay: 10
+mineskin_api_key: ""

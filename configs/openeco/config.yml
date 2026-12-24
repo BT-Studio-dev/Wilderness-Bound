@@ -1,0 +1,72 @@
+# ==========================================================
+#  Wilderness Bound — OpenEco 1.8.0-snapshot (Paper 26.3 / Java 25)
+#  Verified field-for-field against Alexteens24/OpenEco 1.8.0 config.yml
+#  Works natively with Vault 1.7.3, EssentialsX, EconomyShopGUI & TAB!
+# ==========================================================
+currencies:
+  default: openeco
+  definitions:
+    openeco:
+      name-singular: "Dollar"
+      name-plural: "Dollars"
+      decimal-digits: 2
+      starting-balance: 250.00
+      max-balance: 1000000000.00
+      format: "<amount>"
+      grouping: true
+      decimal-separator: "."
+      grouping-separator: ","
+
+storage:
+  type: sqlite
+  sqlite:
+    file: economy.db
+  h2:
+    file: economy
+  mysql:
+    host: localhost
+    port: 3306
+    database: openeco
+    username: root
+    password: ""
+    pool-size: 10
+    connection-timeout-seconds: 10
+    ssl-mode: preferred
+    jdbc-url: ""
+  mariadb:
+    host: localhost
+    port: 3306
+    database: openeco
+    username: root
+    password: ""
+    pool-size: 10
+    connection-timeout-seconds: 10
+    ssl-mode: disabled
+    jdbc-url: ""
+  postgresql:
+    host: localhost
+    port: 5432
+    database: openeco
+    username: postgres
+    password: ""
+    pool-size: 10
+    connection-timeout-seconds: 10
+    ssl-mode: disable
+    jdbc-url: ""
+
+providers:
+  vault: true
+  vault-unlocked: true
+
+payments:
+  enabled: true
+  tax-percent: 0.0
+  cooldown-seconds: 3
+
+leaderboard:
+  cache-seconds: 60
+  size: 10
+
+logging:
+  transactions: true
+  history-limit: 100

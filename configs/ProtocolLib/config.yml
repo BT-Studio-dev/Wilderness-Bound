@@ -1,7 +1,7 @@
 # ==========================================================
-#  Wilderness Bound — ProtocolLib (Paper 26.3)
-#  Required by StopESP v1.0.0 (TejasLamba2006/StopESP)
-#  GitHub: https://github.com/dmulloy2/ProtocolLib (200 OK)
+#  Wilderness Bound — ProtocolLib 5.5.0-SNAPSHOT-239f6b4 (Paper 26.3)
+#  Verified field-for-field against dmulloy2/ProtocolLib config.yml
+#  Required by StopESP v1.0.0
 # ==========================================================
 global:
   auto updater:

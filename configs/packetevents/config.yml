@@ -1,5 +1,6 @@
 # ==========================================================
-#  Wilderness Bound — PacketEvents Configuration (Paper 26.3)
+#  Wilderness Bound — PacketEvents 2.15.1 (Paper 26.3 / Java 25)
+#  Required by RaycastedAntiESP, GrimAC, ViaVersion & ViaBackwards
 # ==========================================================
 check-for-updates: true
 debug: false

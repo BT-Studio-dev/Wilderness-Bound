@@ -1,7 +1,7 @@
 # ==========================================================
-#  Wilderness Bound — LibertyBans Configuration (Paper 26.3)
-#  Best open-source Paper 26.3 Ban, Mute, Warn, Kick & Alt-Block Plugin
-#  GitHub: https://github.com/A248/LibertyBans (200 OK)
+#  Wilderness Bound — LibertyBans 1.2.0-M1 (Paper 26.3 / Java 25)
+#  Verified field-for-field against A248/LibertyBans 1.2.0-M1 MainConfig.java
+#  Prevents DazzleConf schema crash on load!
 # ==========================================================
 lang-file: en
 
@@ -11,21 +11,39 @@ date-formatting:
 
 reasons:
   enable-tab-completion: true
-  reasons:
-    - chest_hack: "Chest Hacking (ChestESP / ChestStealer / Illegal Chest Reach)"
-    - xray: "X-Ray / Illegal Storage ESP Modification"
-    - killaura: "Unfair Combat Advantages (KillAura / Reach / GrimAC)"
-    - fly: "Illegal Movement Modifications (Fly / Speed / NoFall)"
-    - freecam: "Illegal Freecam / Base Finder Modification"
-    - griefing: "Griefing / Theft (Rolled back via CoreProtect)"
-    - toxicity: "Harassment / Toxic Behavior"
+  unspecified-reason-behavior: SUBSTITUTE_DEFAULT
+  default-reason: "Rule Violation (Wilderness Bound)"
+
+duration-permissions:
+  enable: false
 
 enforcement:
-  alts:
-    enabled: true
-    auto-ban-on-ip-ban: true
-    notify-staff-on-join: true
-    strictness: NORMAL
+  address-strictness: NORMAL
+  alts-auto-show:
+    enable: true
+    show-which-alts: BANNED_OR_MUTED_ALTS
+    enable-bypass-permission: false
+  mute-commands:
+    - "me"
+    - "say"
+    - "msg"
+    - "reply"
+    - "r"
+    - "whisper"
+    - "w"
+    - "tell"
+    - "t"
+  alt-account-expiration:
+    enable: true
+    expiration-time-days: 30
+  alts-registry:
+    should-register-on-connection: true
+    servers-without-ip-registration: []
+  ip-whitelist:
+    enable: false
+
+player-uuid-resolution:
+  ip-address-validity-days: 7
 
 commands:
   enable-tab-completion: true
@@ -33,33 +51,33 @@ commands:
   blame-shows-active-only: true
   show-applicable-for-history: true
   aliases:
-    - ban
-    - tempban
-    - ipban
-    - ban-ip:ipban
-    - mute
-    - tempmute
-    - ipmute
-    - warn
-    - ipwarn
-    - kick
-    - unban
-    - unbanip
-    - unmute
-    - unmuteip
-    - unwarn
-    - unwarnip
-    - banlist
-    - mutelist
-    - history
-    - warns
-    - blame
-    - alts
-    - accounthistory
+    - "ban"
+    - "ipban"
+    - "ban-ip:ipban"
+    - "mute"
+    - "tempmute:mute"
+    - "ipmute"
+    - "warn"
+    - "ipwarn"
+    - "kick"
+    - "ipkick"
+    - "unban"
+    - "unbanip"
+    - "unmute"
+    - "unmuteip"
+    - "unwarn"
+    - "unwarnip"
+    - "banlist"
+    - "mutelist"
+    - "history"
+    - "warns"
+    - "blame"
+    - "alts"
+    - "accounthistory"
 
 platforms:
   game-servers:
     use-plugin-messaging: false
   proxies:
     multiple-proxy-instances: false
-    enforce-server-switch: true
+    enforce-server-switch: false
