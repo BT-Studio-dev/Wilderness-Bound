@@ -1,0 +1,45 @@
+# ==========================================================
+#  Wilderness Bound — Paste & Protect lobby.schem (Paper 26.3)
+#  Requires: WorldEdit 7.4.7, WorldGuard 7.0.22, HLobbySpawn 1.0.0,
+#            Essentials 2.22.1, FancyNpcs 2.13.0
+#
+#  BEFORE running these:
+#   1. Rename 'lobby.scheme' -> 'lobby.schem'
+#   2. Upload it to: /plugins/WorldEdit/schematics/lobby.schem
+#   3. Run in console: /worldedit reload
+# ==========================================================
+
+# --- STEP 1: Run IN-GAME as OP (Creative) where you want the Lobby pasted ---
+//schem load lobby
+//paste -a
+
+# --- STEP 2: Stand on your lobby spawn block facing forward, then run: ---
+hlobbyspawn setspawn
+setworldspawn
+lobby setspawn
+
+# --- STEP 3: Protect the whole lobby with WorldGuard (run in Server Console!) ---
+# (Replace 'world_lobby' with 'world' if you pasted your lobby inside the default 'world'!)
+rg flag __global__ world_lobby pvp deny
+rg flag __global__ world_lobby build deny
+rg flag __global__ world_lobby block-break deny
+rg flag __global__ world_lobby block-place deny
+rg flag __global__ world_lobby interact allow
+rg flag __global__ world_lobby chest-access deny
+rg flag __global__ world_lobby use deny
+rg flag __global__ world_lobby damage deny
+rg flag __global__ world_lobby fall-damage deny
+rg flag __global__ world_lobby void-damage deny
+rg flag __global__ world_lobby hunger deny
+rg flag __global__ world_lobby item-drop deny
+rg flag __global__ world_lobby item-pickup deny
+rg flag __global__ world_lobby mob-spawning deny
+rg flag __global__ world_lobby creeper-explosion deny
+rg flag __global__ world_lobby tnt deny
+rg flag __global__ world_lobby fire-spread deny
+rg flag __global__ world_lobby weather-lock clear
+rg flag __global__ world_lobby time-lock 6000
+
+# --- STEP 4: Reload HLobbySpawn & FancyNpcs ---
+hls reload
+npc reload

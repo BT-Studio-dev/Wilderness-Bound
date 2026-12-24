@@ -45,4 +45,21 @@ Get-ChildItem -Path "configs" -Directory | ForEach-Object {
 }
 
 Write-Host "[Wilderness Bound] Done! Deployed configs for $count plugins." -ForegroundColor Green
+
+# Copy any WorldEdit schematics (.schem / .schematic / .scheme -> .schem)
+if (Test-Path "schematics") {
+    $weSchem = Join-Path "plugins" "WorldEdit\\schematics"
+    New-Item -ItemType Directory -Force -Path $weSchem | Out-Null
+    Get-ChildItem -Path "schematics" -File | ForEach-Object {
+        if ($_.Extension -eq ".schem" -or $_.Extension -eq ".schematic") {
+            Copy-Item -Path $_.FullName -Destination (Join-Path $weSchem $_.Name) -Force
+            Write-Host "  [OK] schematic -> plugins\WorldEdit\schematics\$($_.Name)" -ForegroundColor Cyan
+        } elseif ($_.Extension -eq ".scheme") {
+            $fixed = [System.IO.Path]::ChangeExtension($_.Name, ".schem")
+            Copy-Item -Path $_.FullName -Destination (Join-Path $weSchem $fixed) -Force
+            Write-Host "  [OK] schematic (renamed .scheme -> .schem) -> plugins\WorldEdit\schematics\$fixed" -ForegroundColor Cyan
+        }
+    }
+}
+
 Write-Host "Now restart your Paper 26.3 server and run scripts\setup-luckperms-commands.txt in console!" -ForegroundColor Yellow

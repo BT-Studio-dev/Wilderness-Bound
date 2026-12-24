@@ -34,4 +34,20 @@ for dir in configs/*/; do
   fi
 done
 
+# Copy any WorldEdit schematics (.schem / .schematic) from ./schematics/ -> ./plugins/WorldEdit/schematics/
+if [ -d "schematics" ]; then
+  mkdir -p "plugins/WorldEdit/schematics"
+  for f in schematics/*; do
+    base="$(basename "$f")"
+    if [[ "$base" == *.schem || "$base" == *.schematic ]]; then
+      cp "$f" "plugins/WorldEdit/schematics/${base}"
+      echo "  [OK] schematic -> plugins/WorldEdit/schematics/${base}"
+    elif [[ "$base" == *.scheme ]]; then
+      fixed="${base%.scheme}.schem"
+      cp "$f" "plugins/WorldEdit/schematics/${fixed}"
+      echo "  [OK] schematic (renamed .scheme -> .schem) -> plugins/WorldEdit/schematics/${fixed}"
+    fi
+  done
+fi
+
 echo "[Wilderness Bound] All Wilderness Bound plugin configs deployed!"
