@@ -75,7 +75,7 @@ Every single linked tutorial is already configured for **Wilderness Bound** (see
 ## 📚 Full Documentation
 
 - 🐙 [**Complete GitHub Plugin Directory (All 30+ Plugins — Verified 200 OK GitHub Repos & Direct Downloads)**](docs/GITHUB-PLUGINS-DIRECTORY.md)
-- 🔗 [**Direct Plugin URLs for "Upload from URL"**](docs/UPLOAD-FROM-URL-PLUGINS.md) (plain list: [`plugins-direct-urls.txt`](plugins-direct-urls.txt))
+- 🔗 [**Direct Plugin URLs for "Upload from URL" & Missing `.jar` Fix**](docs/UPLOAD-FROM-URL-PLUGINS.md) (plain list: [`plugins-direct-urls.txt`](plugins-direct-urls.txt); one-shot script: `scripts/download-missing-jars.sh` / `.ps1`)
 - 📦 [**Best Paper 26.3 Plugins List & Downloads**](docs/PLUGINS.md)
 - 🎬 [**5 YouTube Tutorials Setup & Customization**](docs/YOUTUBE-SETUP.md)
 - 🛡️ [**6-Layer Anti-Chesting-Hacker Defense Guide**](docs/CHESTING-ANTI-CHEAT.md)

@@ -1,88 +1,85 @@
-# 🔗 Direct Plugin URLs for "Upload from URL" — Wilderness Bound (Paper 26.3)
+# Wilderness Bound (Paper 26.3) — Upload from URL Plugin List & Missing `.jar` Fix
 
-Copy and paste any URL below directly into your host's **`Upload from URL`** dialog! Every GitHub Release `.jar` URL below was live-verified **`200 OK`** (December 2026).
-
-> ⚠️ **Important Notes for Paper 26.3:**
-> - **Geyser** MUST be `2.12.0+` on Paper 26.3 (use the GeyserMC API URL below).
-> - **Vault** OR **VaultUnlocked** — upload **ONLY ONE** (keep `Vault.jar` if it's already in your `plugins/` folder!).
-> - **ProtocolLib** is required for **StopESP** to load!
+> **Important:** Uploading/extracting the repo only installs **config folders** (`plugins/StopESP/`, `plugins/ProtocolLib/`, etc.). Minecraft Paper **will not load a plugin unless its `.jar` file is also inside `plugins/`**.
+>
+> Every URL below points directly to a verified **`200 OK` `.jar` file**.
 
 ---
 
-## ✅ Direct `.jar` URLs (Ready to Paste into `Upload from URL` — All Verified `200 OK`!)
+## ⚡ Quick Fix for Missing `.jar` Files (The 7 Folders in `plugins/`)
 
-### 🛡️ Anti-Chesting-Hacker / Anti-Cheat Stack (`chesting hacker`)
-| Plugin | Filename to Save As | Direct Download URL (`200 OK`) |
-|---|---|---|
-| **StopESP** *(Replaces 404 ProjectAntiFreeCam!)* | `StopESP.jar` | `https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar` |
-| **AntiXRAY** *(Ghost-Ore Decoy Veins, Java 25)* | `AntiXRAY.jar` | `https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar` |
-| **ProtocolLib** *(Required for StopESP)* | `ProtocolLib.jar` | `https://github.com/dmulloy2/ProtocolLib/releases/download/5.4.0/ProtocolLib.jar` |
-| **PacketEvents** *(Required for GrimAC & RaycastedAntiESP)* | `packetevents-spigot.jar` | `https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar` |
+If your `plugins/` folder currently shows empty config folders (`Orebfuscator/`, `PacketEvents/`, `ProtocolLib/`, `StopESP/`, `ViaBackwards/`, `ViaVersion/`, `WildernessBoundCore/`), you are **missing the actual `.jar` files**. Download each `.jar` below and put it directly inside `plugins/` (next to the folders, **not** inside the folders!):
 
-### 🎬 TAB, Scoreboard, Rank Icons & Player Tags (All 5 YouTube Tutorials)
-| Plugin | Filename to Save As | Direct Download URL (`200 OK`) |
+| Folder in `plugins/` | Status | Paste this URL into **🔗 Upload from URL** (Save as `.jar` directly in `plugins/`) |
 |---|---|---|
-| **TAB** (`v6.3.0`, Paper 26.3) | `TAB.v6.3.0.jar` | `https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar` |
-| **PlaceholderAPI** (`2.12.3`) | `PlaceholderAPI-2.12.3.jar` | `https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar` |
-| **SupremeTags** (`3.0.4`, Video 3) | `SupremeTags-3.0.4.jar` | `https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar` |
+| **StopESP/** | Missing `.jar` | `https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar` |
+| **ProtocolLib/** | Missing `.jar` *(use 26.3 `dev-build`, NOT 5.4.0!)* | `https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar` |
+| **PacketEvents/** | Missing `.jar` | `https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar` |
+| **Orebfuscator/** | Missing `.jar` *(5.6.2 supports Paper 26.3!)* | `https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar` |
+| **ViaVersion/** | Missing `.jar` *(5.13.2)* | `https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar` |
+| **ViaBackwards/** | Missing `.jar` *(5.13.2)* | `https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar` |
+| **WildernessBoundCore/** | **Custom source code — needs Java 25 build!** | *Not a prebuilt public `.jar`!* Compile locally with `./scripts/build-core-plugin.sh` (requires JDK 25 + Gradle), upload `plugins-src/WildernessBoundCore/build/libs/WildernessBoundCore-1.0.0.jar` into `plugins/`, **OR delete the empty `plugins/WildernessBoundCore/` folder** until you build it. |
 
-### 💰 Money Shop, Economy & Moderation (`money shop` & `ban`)
-| Plugin | Filename to Save As | Direct Download URL (`200 OK`) |
-|---|---|---|
-| **OpenEco** (`1.8.0`, Paper 26.3 Economy) | `OpenEco.jar` | `https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar` |
-| **LibertyBans** (`1.1.4` Stable) | `LibertyBans.jar` | `https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar` |
-| **LibertyBans** (`1.2.0-M1` 26.3 Build) | `LibertyBans.jar` | `https://github.com/A248/LibertyBans/releases/download/1.2.0-M1/LibertyBans_Release-1.2.0-M1.jar` |
-| **EssentialsX** (`2.22.1`) | `EssentialsX.jar` | `https://github.com/EssentialsX/Essentials/releases/download/2.22.1/EssentialsX-2.22.1.jar` |
-| **Vault** (`1.7.3` — skip if already installed!) | `Vault.jar` | `https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar` |
-
-### 🏛️ Your Existing 16 Plugins (Direct `.jar` URLs — Verified `200 OK`!)
-| Plugin | Filename to Save As | Direct Download URL (`200 OK`) |
-|---|---|---|
-| **AuthMe** (`6.1.0` Paper) | `AuthMe-6.1.0-Paper.jar` | `https://github.com/AuthMe/AuthMeReloaded/releases/download/6.1.0/AuthMe-6.1.0-Paper.jar` |
-| **BlueMap** (`5.31` Paper) | `bluemap-5.31-paper.jar` | `https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v5.31/bluemap-5.31-paper.jar` |
-| **SkinsRestorer** (`15.12.7`) | `SkinsRestorer.jar` | `https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar` |
-| **Geyser-Spigot** (`2.12.0+`, Paper 26.3!) | `Geyser-Spigot.jar` | `https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot` |
-| **Floodgate-Spigot** | `floodgate-spigot.jar` | `https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot` |
+> **Why `Upload from URL` sometimes fails on hosting panels:**
+> 1. Some server hosts block `github.com` redirects inside `Upload from URL`. If `Upload from URL` shows an error or 404/403, **click the URL in your browser first** (it downloads the `.jar` straight to your PC/phone), then click **`File`** (next to `Upload from URL`) to upload the `.jar` directly into `plugins/`.
+> 2. Make sure you are inside the **`plugins/`** folder before uploading! The `.jar` files must sit right next to `Orebfuscator/`, `PacketEvents/`, `ProtocolLib/`, etc. — NOT inside those subfolders!
 
 ---
 
-## 🌐 Modrinth / Official Direct-URL Plugins (For `Upload from URL`)
-These plugins distribute their Paper 26.3 `.jar` files directly from **Modrinth** or **LuckPerms** (open the version page, right-click the **`.jar` Download** button -> **Copy Link Address**, then paste into **`Upload from URL`**!):
+## All Verified `200 OK` `.jar` Direct Links (Upload from URL)
 
-| Plugin | Paper 26.3 Download Page | Notes |
+### 1. Essential Dependencies & Anti-Chesting-Hacker Stack (Paper 26.3)
+
+| Plugin | Direct `.jar` URL (200 OK) | Notes |
 |---|---|---|
-| **LuckPerms** | [luckperms.net/download](https://luckperms.net/download) -> Copy Bukkit `.jar` link | Required for Ranks & TAB Sorting |
-| **FancyNpcs** (`npcs`) | [modrinth.com/plugin/fancynpcs/versions](https://modrinth.com/plugin/fancynpcs/versions) | Native Paper 26.3 build (`2.12.1+`) |
-| **HLobbySpawn** (`lobby`) | [modrinth.com/plugin/hlobbyspawn/versions](https://modrinth.com/plugin/hlobbyspawn/versions) | Native Paper 26.3 build |
-| **DeluxeMenus** (`lobby`) | [modrinth.com/plugin/deluxemenus/versions](https://modrinth.com/plugin/deluxemenus/versions) | Navigator, Profile & Staff Panel |
-| **EconomyShopGUI** (`money shop`) | [modrinth.com/plugin/economyshopgui/versions](https://modrinth.com/plugin/economyshopgui/versions) | 5 pre-built Wilderness Bound shop categories |
-| **GrimAC** (`anti-cheat`) | [modrinth.com/plugin/grimac/versions](https://modrinth.com/plugin/grimac/versions) | Predictive packet anticheat (26.3) |
-| **RaycastedAntiESP** (`anti-chest`) | [modrinth.com/plugin/raycasted-anti-esp/versions](https://modrinth.com/plugin/raycasted-anti-esp/versions?c=alpha) | Packet-level Anti-ChestESP (26.3) |
-| **LPC** (Chat Formatter) | [modrinth.com/project/4o7Lp9aB/versions](https://modrinth.com/project/4o7Lp9aB/versions) | Rank Icons & SupremeTags in chat |
-| **NBT-API** (SupremeTags dep) | [modrinth.com/plugin/nbtapi/versions](https://modrinth.com/plugin/nbtapi/versions) | Required by SupremeTags |
-| **CoreProtect** (`rollback`) | [modrinth.com/plugin/coreprotect/versions](https://modrinth.com/plugin/coreprotect/versions) | DuckDB v25.0 Paper 26.3 |
-| **GriefPrevention** | [modrinth.com/plugin/griefprevention/versions](https://modrinth.com/plugin/griefprevention/versions) | Golden shovel land claims |
-| **Chunky** | [modrinth.com/plugin/chunky/versions](https://modrinth.com/plugin/chunky/versions) | World pre-generator |
-| **WorldEdit** | [modrinth.com/plugin/worldedit/versions](https://modrinth.com/plugin/worldedit/versions) | Pick Paper/Bukkit 26.3 build |
-| **WorldGuard** | [modrinth.com/plugin/worldguard/versions](https://modrinth.com/plugin/worldguard/versions) | Pick Paper/Bukkit 26.3 build |
-| **VaultUnlocked** | [modrinth.com/project/ayRaM8J7/versions](https://modrinth.com/project/ayRaM8J7/versions) | Skip if keeping `Vault.jar` |
-| **Orebfuscator** *(optional)* | [modrinth.com/plugin/orebfuscator/versions](https://modrinth.com/plugin/orebfuscator/versions) | Extra ore/chest obfuscation |
+| **ProtocolLib** *(Paper 26.3)* | `https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar` | Required by StopESP & Orebfuscator; `dev-build` includes Paper 26.3 packet mappings |
+| **PacketEvents** | `https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar` | Required by RaycastedAntiESP & GrimAC |
+| **StopESP** | `https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar` | Anti-ESP + Anti-XRay for MC 26.1.2+ (needs ProtocolLib) |
+| **Orebfuscator** *(5.6.2, MC 26.3)* | `https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar` | High-performance Anti-XRay (needs ProtocolLib 26.3) |
+| **AntiXRAY** *(2.2.0, MC 26.4)* | `https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar` | Complementary anti-xray (needs PacketEvents) |
+| **ViaVersion** *(5.13.2)* | `https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar` | Allows older MC clients to join Paper 26.3 |
+| **ViaBackwards** *(5.13.2)* | `https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar` | Allows older MC versions to connect (needs ViaVersion) |
+| **ViaRewind** *(4.2.1)* | `https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar` | Optional: allows 1.8.x & 1.7.x clients |
+
+### 2. TAB, Scoreboard, Ranks, NPCs, Lobby, Money Shop, Bans
+
+| Plugin | Direct `.jar` URL (200 OK) | Notes |
+|---|---|---|
+| **PlaceholderAPI** | `https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar` | Required by TAB, DeluxeMenus, EconomyShopGUI |
+| **TAB v6.3.0** | `https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar` | CraftedCroix Tutorial #1 (TAB & Scoreboard) |
+| **SupremeTags 3.0.4** | `https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar` | CraftedCroix Tutorial #2 (Animated Rank Icons) |
+| **OpenEco** | `https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar` | Economy backend for Money Shop |
+| **LibertyBans 1.1.4** | `https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar` | Modern ban plugin (`1.2.0-M1` also available) |
+| **FancyNpcs** *(GitHub Release)* | `https://github.com/FancyMcPlugins/FancyNpcs/releases/download/v2.4.4/FancyNpcs-2.4.4.jar` | Or install newer Paper 26.3 build via host's Modrinth plugin installer |
+
+### 3. Your Existing 16 Plugins (GitHub Direct `.jar` URLs)
+
+| Plugin | Direct `.jar` URL (200 OK) |
+|---|---|
+| **EssentialsX 2.22.1** | `https://github.com/EssentialsX/Essentials/releases/download/2.22.1/EssentialsX-2.22.1.jar` |
+| **Vault 1.7.3** | `https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar` |
+| **AuthMe 6.1.0** | `https://github.com/AuthMe/AuthMeReloaded/releases/download/6.1.0/AuthMe-6.1.0-Paper.jar` |
+| **BlueMap 5.31** | `https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v5.31/bluemap-5.31-paper.jar` |
+| **SkinsRestorer 15.12.7** | `https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar` |
+| **Geyser-Spigot** | `https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot` |
+| **Floodgate-Spigot** | `https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot` |
 
 ---
 
-## 📦 Direct GitHub Raw URLs for Wilderness Bound Configs & Files
-Every file saved in this GitHub repository (`BT-Studio-dev/Wilderness-Bound`, branch `arena/3e7a7c63-wilderness-bound`) can ALSO be uploaded directly via **`Upload from URL`**:
+## Plugins Best Installed via Your Host's Built-In Plugin Installer (Modrinth / Hangar / SpigotMC)
 
-- **Server Icon (64×64):** `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/server-icon.png`
-- **Server Properties:** `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/server.properties`
-- **Plugins Manifest:** `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/plugins-manifest.json`
-- **One-Command GitHub Downloader Script:** `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/scripts/download-github-plugins.sh`
-- **Main Plugins Configs (replace `<Plugin>/<file>` for any of the 32 plugin config folders):**
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/TAB/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/StopESP/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/AntiXRAY/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/LibertyBans/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/EconomyShopGUI/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/FancyNpcs/npcs.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/HLobbySpawn/config.yml`
-  - `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/configs/WildernessBoundCore/config.yml`
+These plugins publish `.jar` files on **Modrinth / Hangar / SpigotMC** (not direct GitHub release `.jar`s). Most server panels have a **Plugins → Browse Modrinth** tab where clicking **Install** drops the `.jar` directly into `plugins/` for Paper 26.3:
+
+- **LuckPerms** (`https://download.luckperms.net/1683/bukkit/loader/LuckPerms-Bukkit-5.5.96.jar`)
+- **FancyNpcs** (Modrinth — `EeyAn23L`, Paper 26.3 build `2.12.1+`)
+- **HLobbySpawn** (Modrinth — `hlobbyspawn`, Paper 26.3 build)
+- **DeluxeMenus** (Modrinth — `deluxemenus`)
+- **EconomyShopGUI** (Modrinth — `economyshopgui`)
+- **GrimAC** (Modrinth — `grimac`, Paper 26.3 build)
+- **RaycastedAntiESP** (Modrinth — `raycasted-anti-esp`, Paper 26.3 build)
+- **CoreProtect** (Modrinth / SpigotMC — `coreprotect`)
+- **GriefPrevention** (Modrinth — `griefprevention`, MC 26.3 `16.18.8`)
+- **Chunky** (Modrinth / SpigotMC — `chunky`)
+- **LPC** (SpigotMC — LuckPerms Chat)
+- **WorldEdit** (Modrinth — `worldedit`, MC 26.3 `7.4.6`)
+- **WorldGuard** (Modrinth — `worldguard`, MC 26.3 `7.0.22`)

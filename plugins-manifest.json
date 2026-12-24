@@ -181,28 +181,30 @@
         "provider": "github",
         "repo": "dmulloy2/ProtocolLib",
         "modrinthSlug": "protocollib",
-        "directJar": "https://github.com/dmulloy2/ProtocolLib/releases/download/5.4.0/ProtocolLib.jar",
+        "directJar": "https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar",
         "configDir": "configs/ProtocolLib",
         "mc26_3Verified": true,
-        "purpose": "Packet protocol library required by StopESP (Modrinth protocollib for 26.3)"
+        "purpose": "Packet protocol library required by StopESP & Orebfuscator (dev-build includes Paper 26.3 play packet mappings & api-version 26.3)"
       },
       {
         "name": "ViaVersion",
-        "provider": "modrinth",
-        "slug": "viaversion",
+        "provider": "github",
+        "repo": "ViaVersion/ViaVersion",
+        "directJar": "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar",
         "modrinthUrl": "https://modrinth.com/plugin/viaversion",
         "configDir": "configs/ViaVersion",
         "mc26_3Verified": true,
-        "purpose": "Allows players on older/newer client versions to connect smoothly"
+        "purpose": "Allows players on older/newer client versions to connect smoothly (5.13.2, 200 OK verified)"
       },
       {
         "name": "ViaBackwards",
-        "provider": "modrinth",
-        "slug": "viabackwards",
+        "provider": "github",
+        "repo": "ViaVersion/ViaBackwards",
+        "directJar": "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar",
         "modrinthUrl": "https://modrinth.com/plugin/viabackwards",
         "configDir": "configs/ViaBackwards",
         "mc26_3Verified": true,
-        "purpose": "Allows players on 1.20.x-1.21.x clients to join Paper 26.3"
+        "purpose": "Allows players on 1.10-26.3 clients to join Paper 26.3 (5.13.2, 200 OK verified; requires ViaVersion)"
       }
     ],
     "npcs": [
@@ -326,12 +328,13 @@
       },
       {
         "name": "Orebfuscator",
-        "provider": "modrinth",
-        "slug": "orebfuscator",
+        "provider": "github",
+        "repo": "Imprex-Development/orebfuscator",
+        "directJar": "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar",
         "modrinthUrl": "https://modrinth.com/plugin/orebfuscator",
         "configDir": "configs/Orebfuscator",
         "mc26_3Verified": true,
-        "purpose": "Optional extra packet-level ore & chest obfuscation layer for Paper 26.3"
+        "purpose": "Packet-level ore & chest obfuscation layer for Paper 26.3 (5.6.2 adds native 26.3 support, 200 OK verified; requires ProtocolLib)"
       },
       {
         "name": "WildernessBoundCore",

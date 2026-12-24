@@ -67,36 +67,37 @@ Write-Host ""
 Write-Host "--- 1-7. Wilderness Bound Full Paper 26.3 Stack ---" -ForegroundColor Cyan
 $Plugins = @(
     @("LuckPerms",          "luckperms",          "LuckPerms.jar"),
-    @("PlaceholderAPI",     "placeholderapi",     "PlaceholderAPI.jar"),
-    @("PacketEvents",       "packetevents",       "packetevents.jar"),
-    @("ViaVersion",         "viaversion",         "ViaVersion.jar"),
-    @("ViaBackwards",       "viabackwards",       "ViaBackwards.jar"),
     @("WorldEdit",          "worldedit",          "WorldEdit.jar"),
     @("WorldGuard",         "worldguard",         "WorldGuard.jar"),
     @("FancyNpcs",          "fancynpcs",          "FancyNpcs.jar"),
     @("HLobbySpawn",        "hlobbyspawn",        "HLobbySpawn.jar"),
     @("DeluxeMenus",        "deluxemenus",        "DeluxeMenus.jar"),
-    @("TAB",                "tab-was-taken",      "TAB.jar"),
     @("LPC",                "4o7Lp9aB",           "LPC.jar"),
-    @("SupremeTags",        "supremetags",        "SupremeTags.jar"),
     @("NBT-API",            "nbtapi",             "NBTAPI.jar"),
-    @("OpenEco",            "openeco",            "OpenEco.jar"),
     @("EconomyShopGUI",     "economyshopgui",     "EconomyShopGUI.jar"),
-    @("EssentialsX",        "essentialsx",        "EssentialsX.jar"),
-    @("LibertyBans",        "libertybans",        "LibertyBans.jar"),
     @("CoreProtect",        "coreprotect",        "CoreProtect.jar"),
-    @("ProtocolLib",        "protocollib",        "ProtocolLib.jar"),
     @("GrimAC",             "grimac",             "GrimAC.jar"),
-    @("RaycastedAntiESP",   "raycasted-anti-esp", "RaycastedAntiESP.jar"),
-    @("AntiXRAY",           "AQCgejcI",           "AntiXRAY.jar"),
-    @("Orebfuscator",       "orebfuscator",       "Orebfuscator.jar")
+    @("RaycastedAntiESP",   "raycasted-anti-esp", "RaycastedAntiESP.jar")
 )
 
 foreach ($p in $Plugins) {
     Get-ModrinthPlugin $p[0] $p[1] $p[2]
 }
 
-Get-DirectJar "StopESP (v1.0.0 Paper 26.3)" "https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar" "StopESP.jar"
+Get-DirectJar "StopESP (v1.0.0 Paper 26.3)"       "https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar" "StopESP.jar"
+Get-DirectJar "ProtocolLib (Paper 26.3 dev-build)" "https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar" "ProtocolLib.jar"
+Get-DirectJar "PacketEvents (v2.15.1)"            "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar" "packetevents-spigot.jar"
+Get-DirectJar "Orebfuscator (5.6.2 Paper 26.3)"   "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar" "Orebfuscator.jar"
+Get-DirectJar "AntiXRAY (2.2.0 MC 26.4)"         "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar" "AntiXRAY.jar"
+Get-DirectJar "ViaVersion (5.13.2)"              "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar" "ViaVersion.jar"
+Get-DirectJar "ViaBackwards (5.13.2)"            "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar" "ViaBackwards.jar"
+Get-DirectJar "ViaRewind (4.2.1)"                "https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar" "ViaRewind.jar"
+Get-DirectJar "TAB (6.3.0)"                      "https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar" "TAB.v6.3.0.jar"
+Get-DirectJar "PlaceholderAPI (2.12.3)"          "https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar" "PlaceholderAPI-2.12.3.jar"
+Get-DirectJar "SupremeTags (3.0.4)"              "https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar" "SupremeTags-3.0.4.jar"
+Get-DirectJar "OpenEco (1.8.0)"                  "https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar" "OpenEco.jar"
+Get-DirectJar "LibertyBans (1.1.4)"              "https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar" "LibertyBans.jar"
+Get-DirectJar "EssentialsX (2.22.1)"             "https://github.com/EssentialsX/Essentials/releases/download/2.22.1/EssentialsX-2.22.1.jar" "EssentialsX.jar"
 
 if (Test-Path "plugins\Vault.jar") {
     Write-Host "  [SKIP] VaultUnlocked - existing plugins\Vault.jar detected" -ForegroundColor Yellow
