@@ -1,0 +1,31 @@
+# ============================================================
+#  Wilderness Bound - TAB animations
+#  Used from config.yml as %animation:<name>%
+# ============================================================
+
+# Breathing gradient server title (header + scoreboard title)
+WBTitle:
+  change-interval: 600
+  texts:
+    - "<gradient:#43a047:#a5d6a7>Wilderness Bound</gradient>"
+    - "<gradient:#66bb6a:#c8e6c9>Wilderness Bound</gradient>"
+    - "<gradient:#a5d6a7:#e8f5e9>Wilderness Bound</gradient>"
+    - "<gradient:#66bb6a:#c8e6c9>Wilderness Bound</gradient>"
+
+# Animated gradient separator bar (header/footer/scoreboard)
+WBBar:
+  change-interval: 400
+  texts:
+    - "<gradient:#1b5e20:#43a047><strikethrough>                          </strikethrough></gradient>"
+    - "<gradient:#2e7d32:#66bb6a><strikethrough>                          </strikethrough></gradient>"
+    - "<gradient:#43a047:#a5d6a7><strikethrough>                          </strikethrough></gradient>"
+    - "<gradient:#66bb6a:#c8e6c9><strikethrough>                          </strikethrough></gradient>"
+    - "<gradient:#43a047:#a5d6a7><strikethrough>                          </strikethrough></gradient>"
+    - "<gradient:#2e7d32:#66bb6a><strikethrough>                          </strikethrough></gradient>"
+
+# Alternating time / date line (footer)
+WBTime:
+  change-interval: 3000
+  texts:
+    - "<gray>Time</gray> <aqua>%time%</aqua>"
+    - "<gray>Date</gray> <aqua>%date%</aqua>"

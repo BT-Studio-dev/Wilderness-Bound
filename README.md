@@ -82,6 +82,9 @@ Permissions (LuckPerms): `wildernessbound.admin`, `wildernessbound.hide`,
 * Every player row shows **hearts** (❤/♡, colour-coded by health) and the **role emoji**
   rendered with Adventure/MiniMessage — correct for **all viewers**, Java and Bedrock.
 * Footer shows live **TPS + ping (ms)** per player.
+* Prefer the full **TAB plugin** instead (sidebar scoreboard, animated gradients,
+  LuckPerms group sorting)? Follow the **“TAB stack”** steps in section 4 and set
+  `tab.enabled: false` here first — the two must not drive the tab list at once.
 
 ### Game modes
 
@@ -129,6 +132,9 @@ Worlds and per-mode inventories are created automatically on first start.
 |---|---|---|---|
 | **LuckPerms** | 5.5.88 (5.5.71+) | permissions/roles backbone | https://luckperms.net/download |
 | **EssentialsX** | 2.22.0 (dev build for 26.3) | homes, warps, kits, /msg | https://essentialsx.net/downloads |
+| **TAB** | 6.3+ (v6) | tablist header/footer, **sidebar scoreboard**, role sorting, nametags — configs ready in `configs/TAB/` | https://github.com/NEZNAMY/TAB/releases |
+| **PlaceholderAPI** | latest | placeholders for TAB (wallet balance, hearts bar, stats) | https://www.spigotmc.org/resources/placeholderapi.6245/ |
+| **LPC** | 1.7.10–1.21.x | LuckPerms chat formatting (optional alternative chat style) | https://www.spigotmc.org/resources/lpc-chat-formatter-1-7-10-1-20.68965/ |
 | **WorldEdit** | 7.4.6 | building utility | https://enginehub.org/worldedit |
 | **WorldGuard** | 7.0.20 | region protection | https://enginehub.org/worldguard |
 | **GriefPrevention** | 16.18.7 | land claims, very simple | https://github.com/TeamHypocrisy/GriefPrevention |
@@ -143,6 +149,49 @@ Worlds and per-mode inventories are created automatically on first start.
 | **AuthMe** | latest | offline **login/password** protection | https://github.com/AuthMe/AuthMe |
 
 Install by dropping the jars into `plugins/` and restarting.
+
+### TAB stack — scoreboard, animated tablist & role sorting (optional)
+
+Inspired by the CraftedCroix tutorials (scoreboard, animated tablist, rank icons,
+tags, tablist sorting) — **ready-made configs live in `configs/TAB/`**:
+
+1. Download **TAB (v6+)** and **PlaceholderAPI**, drop into `plugins/`, restart.
+2. Copy everything from **`configs/TAB/`** into **`plugins/TAB/`** (overwrite):
+   * `config.yml` — animated header/footer, **sidebar scoreboard** (TPS, MSPT, ping,
+     online, wallet, rank, world, date), **role-based sorting**
+   * `groups.yml` — role emoji before every name (⭐ admin, ⚔ moderator, 🍀 helper,
+     🔹 player) + **hearts after every player's name**
+   * `animations.yml` — breathing title + gradient bars
+3. **Turn off WildernessBound's own tab list** so the two plugins don't fight:
+   in `plugins/WildernessBound/config.yml` set `tab.enabled: false`, restart.
+4. Mirror roles into LuckPerms **primary groups** (that's what TAB sorts by):
+
+   ```
+   /lp group admin create
+   /lp group moderator create
+   /lp group helper create
+   /lp group player create
+   /lp user <name> parent set admin      # or moderator / helper / player
+   ```
+
+5. `/tab reload` — done. Scoreboard toggle: `/sb` (permission `tab.scoreboard.toggle`).
+
+**Optional upgrades & notes**
+
+* **Wallet line** (`%vault_eco_balance%`): install the PAPI Vault expansion —
+  `/papi ecloud download Vault && /papi reload` — with EssentialsX+Vault economy.
+  Using only WildernessBound's built-in wallet? Comment that line out in `config.yml`.
+* **Real ♥♥♥♡♡ hearts bar**: `/papi ecloud download healthbar`, then in `groups.yml`
+  set `tabsuffix: " <red>%healthbar_healthbar%</red>"` (default uses TAB's built-in
+  `❤%health%` — zero extra installs).
+* **Bedrock**: Geyser has a known bug where side scoreboards don't render
+  (Geyser #5304) — the tablist, header/footer and sorting still work. The second
+  scoreboard design in the config is the plain fallback for Bedrock clients.
+* **`/hide`**: still hides your role in **chat**; with TAB owning the tab list the
+  emoji prefixes come from TAB (staff wanting true invisibility should use vanish —
+  TAB integrates with it natively).
+* Sorting deep-dive: [TAB sorting wiki](https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Sorting-players-in-tablist).
+  Scoreboard line syntax: `left text||right value` (1.20.3+, which Paper 26.3 is).
 
 ---
 
@@ -223,6 +272,8 @@ also keep plugin count lean (the table above is a curated stack, not "install ev
 Wilderness-Bound/
 ├── README.md                       ← this file
 ├── server-icon.png                 ← exactly 64×64, drop in server root
+├── configs/TAB/                    ← ready-made TAB plugin configs (scoreboard,
+│                                      animated tablist, role sorting, hearts)
 └── WildernessBound/                 ← custom plugin (Gradle project)
     ├── build.gradle.kts
     ├── settings.gradle.kts

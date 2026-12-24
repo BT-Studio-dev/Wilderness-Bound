@@ -1,0 +1,34 @@
+# ============================================================
+#  Wilderness Bound - TAB group formatting (tablist + nametags)
+#  Group names = the player's PRIMARY LuckPerms group.
+#  Save files as UTF-8 (emoji requirement).
+# ============================================================
+
+admin:
+  tabprefix: "<#ffb300>⭐ <gray>"
+  tagprefix: "<#ffb300>⭐ "
+
+moderator:
+  tabprefix: "<#26c6da>⚔ <gray>"
+  tagprefix: "<#26c6da>⚔ "
+
+helper:
+  tabprefix: "<#66bb6a>🍀 <gray>"
+  tagprefix: "<#66bb6a>🍀 "
+
+player:
+  tabprefix: "<#9e9e9e>🔹 <gray>"
+  tagprefix: "<#9e9e9e>🔹 "
+
+# Default settings for every group (groups above inherit what they don't override).
+# - tabprefix  -> emoji shown before each name in the TAB LIST (role emoji for everyone)
+# - tabsuffix  -> HEARTS after every player's name (evaluated per target player)
+# Built-in hearts: ❤%health%  (0-20, rounded like Minecraft's heart display)
+# Upgrade to a real ♥♥♥♡♡ bar: install PlaceholderAPI 'healthbar' expansion
+#   /papi ecloud download healthbar && /papi reload
+# then set:  tabsuffix: " <red>%healthbar_healthbar%</red>"
+_DEFAULT_:
+  tabprefix: "<#9e9e9e>🔹 <gray>"
+  tagprefix: "<#9e9e9e>🔹 "
+  tabsuffix: " <red>❤%health%</red>"
+  tagsuffix: ""
