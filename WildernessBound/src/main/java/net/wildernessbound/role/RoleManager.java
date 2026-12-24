@@ -22,6 +22,8 @@ public final class RoleManager {
     private final Map<UUID, Role> roles = new HashMap<>();
     private final Map<UUID, String> names = new HashMap<>();
     private final Set<UUID> hidden = new HashSet<>();
+    /** LuckPerms groups we already made sure exist this session. */
+    private final Set<String> ensuredGroups = new HashSet<>();
 
     private File rolesFile;
     private File hiddenFile;
@@ -106,6 +108,12 @@ public final class RoleManager {
             return;
         }
         try {
+            // create the group first (once per session) so first-time joins
+            // never fail with "unknown group" if the admin skipped the setup step
+            if (ensuredGroups.add(role.id())) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                    "lp group " + role.id() + " create");
+            }
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
                 "lp user " + name + " parent set " + role.id());
         } catch (Exception ex) {

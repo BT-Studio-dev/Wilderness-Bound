@@ -2,7 +2,10 @@ package net.wildernessbound.mode;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.wildernessbound.WildernessBoundPlugin;
@@ -15,6 +18,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -29,11 +33,29 @@ public final class OneBlockListener implements Listener {
     private final MiniMessage mini = MiniMessage.miniMessage();
 
     private int broken;
+    /** Blocks players placed in the one block world - they may break them again. */
+    private final Set<String> placed = new HashSet<>();
 
     public OneBlockListener(WildernessBoundPlugin plugin, ModeManager modes) {
         this.plugin = plugin;
         this.modes = modes;
         loadCount();
+    }
+
+    private static String key(Block block) {
+        return block.getX() + "," + block.getY() + "," + block.getZ();
+    }
+
+    /** Remember player-placed blocks so they stay breakable (fix: you could
+     *  build an island but never break anything again). */
+    @EventHandler(ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent event) {
+        Block block = event.getBlock();
+        if (modes.world(Mode.ONEBLOCK) != null
+            && block.getWorld().equals(modes.world(Mode.ONEBLOCK))
+            && placed.add(key(block))) {
+            saveCount();
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -50,8 +72,12 @@ public final class OneBlockListener implements Listener {
 
         boolean isCentre = block.getX() == cx && block.getY() == cy && block.getZ() == cz;
         if (!isCentre) {
+            if (placed.remove(key(block))) {
+                saveCount();
+                return; // player-built block - allowed
+            }
             event.setCancelled(true);
-            player.sendMessage(mini.deserialize("<gray>Only the magic centre block can be broken."));
+            player.sendMessage(mini.deserialize("<gray>Only the magic centre block and your own placed blocks can be broken."));
             return;
         }
 
@@ -109,6 +135,7 @@ public final class OneBlockListener implements Listener {
         if (file.exists()) {
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
             broken = yaml.getInt("broken", 0);
+            placed.addAll(yaml.getStringList("placed"));
         }
     }
 
@@ -119,6 +146,7 @@ public final class OneBlockListener implements Listener {
         }
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.set("broken", broken);
+        yaml.set("placed", new ArrayList<>(placed));
         try {
             yaml.save(new File(dir, "oneblock.yml"));
         } catch (IOException e) {

@@ -263,6 +263,15 @@ public final class ModeManager {
         return spawn;
     }
 
+    /** Duel arena pad for the first fighter (challenger). */
+    public Location duelPadOne() {
+        World world = world(Mode.DUEL);
+        if (world == null) {
+            return null;
+        }
+        return new Location(world, -5.5D, platformY(Mode.DUEL) + 1.0D, 0.5D, 90f, 0f);
+    }
+
     /** Duel arena pad for the second fighter. */
     public Location duelPadTwo() {
         World world = world(Mode.DUEL);
@@ -401,18 +410,6 @@ public final class ModeManager {
                 plugin.getLogger().warning("Bad kit entry: " + entry);
             }
         }
-    }
-
-    private List<Map<String, Object>> serialize(ItemStack[] items) {
-        List<Map<String, Object>> list = new ArrayList<>();
-        for (ItemStack item : items) {
-            list.add(item == null ? null : item.serialize());
-        }
-        return list;
-    }
-
-    private Map<String, Object> serialize(ItemStack item) {
-        return item == null ? null : item.serialize();
     }
 
     @SuppressWarnings("unchecked")

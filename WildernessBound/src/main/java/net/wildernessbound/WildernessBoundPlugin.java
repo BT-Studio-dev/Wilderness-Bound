@@ -201,6 +201,10 @@ public final class WildernessBoundPlugin extends JavaPlugin implements TabExecut
             player.sendMessage(mini.deserialize("<red>Player not online."));
             return;
         }
+        if (target.getUniqueId().equals(player.getUniqueId())) {
+            player.sendMessage(mini.deserialize("<red>You cannot pay yourself."));
+            return;
+        }
         double amount;
         try {
             amount = Double.parseDouble(args[1]);

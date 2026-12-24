@@ -27,7 +27,7 @@ echo "eula=true" > eula.txt
 
 # 3. drop in the pack files
 #    server-icon.png   -> server root (exactly 64x64, already provided)
-#    WildernessBound-1.0.1.jar -> plugins/   (from the repo root)
+#    WildernessBound-1.0.2.jar -> plugins/   (from the repo root)
 
 # 4. first run (generates worlds/configs — stop after it boots)
 java -Xms2G -Xmx4G -jar paper-26.3-277.jar nogui
@@ -56,9 +56,10 @@ allow-flight=true
 
 ## 3. The custom plugin — `WildernessBound`
 
-**Jar:** `WildernessBound-1.0.1.jar` (repo root) → copy to `plugins/`
-*(v1.0.1: auto-pauses the native tab list when the TAB plugin is installed, and
-`/role set` now mirrors the role into the player's LuckPerms primary group automatically.)*
+**Jar:** `WildernessBound-1.0.2.jar` (repo root) → copy to `plugins/`
+*(v1.0.2: auto-pauses the native tab list when TAB is installed; `/role set` mirrors
+roles into LuckPerms automatically; One Block placed blocks are breakable; duel pads
+always seat both fighters; self-pay blocked.)*
 **Sources:** `WildernessBound/` (full Gradle project: `src/main/java`, `plugin.yml`, `config.yml`)
 
 ### Commands
@@ -86,7 +87,7 @@ Permissions (LuckPerms): `wildernessbound.admin`, `wildernessbound.hide`,
 * Footer shows live **TPS + ping (ms)** per player.
 * Prefer the full **TAB plugin** instead (sidebar scoreboard, animated gradients,
   LuckPerms group sorting)? Follow the **“TAB stack”** steps in section 4 — as of
-  **v1.0.1 the plugin detects TAB and pauses its own tab list automatically**
+  **v1.0.1+ the plugin detects TAB and pauses its own tab list automatically**
   (it logs one line saying so; no config change needed).
 
 ### Game modes
@@ -170,7 +171,7 @@ tags, tablist sorting) — **ready-made configs live in `configs/TAB/`**:
    `tab.enabled: false` in `plugins/WildernessBound/config.yml` to silence the notice.)
    Restart after copying the configs.
 4. Create the LuckPerms groups once (that's what TAB sorts by) — after this,
-   **`/role set` keeps them in sync automatically** (v1.0.1 runs the `lp user … parent set` for you):
+   **`/role set` keeps them in sync automatically** (v1.0.1+ runs the `lp user … parent set` for you):
 
    ```
    /lp group admin create

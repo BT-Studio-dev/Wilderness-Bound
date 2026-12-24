@@ -76,10 +76,15 @@ public final class DuelManager implements Listener {
         active.put(target.getUniqueId(), challengerId);
         active.put(challengerId, target.getUniqueId());
 
-        // challenger takes pad one
+        // challenger takes pad one, target takes pad two - teleport both
+        // explicitly so a leftover position (e.g. already standing in the
+        // arena) can never leave a fighter on the wrong pad.
         modes.switchMode(challenger, Mode.DUEL);
-        // target takes pad two
         modes.switchMode(target, Mode.DUEL);
+        Location padOne = modes.duelPadOne();
+        if (padOne != null) {
+            challenger.teleport(padOne);
+        }
         Location padTwo = modes.duelPadTwo();
         if (padTwo != null) {
             target.teleport(padTwo);
