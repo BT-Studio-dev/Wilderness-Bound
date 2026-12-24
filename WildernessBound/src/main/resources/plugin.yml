@@ -1,5 +1,5 @@
 name: WildernessBound
-version: 1.0.2
+version: 1.0.3
 main: net.wildernessbound.WildernessBoundPlugin
 api-version: '1.21'
 description: Wilderness Bound - lobby, survival, PvP, duels, one block, roles, tab emoji, shop, rules and performance tools.

@@ -80,6 +80,13 @@ public final class ModeManager {
         for (Mode mode : Mode.values()) {
             worlds.put(mode, ensureWorld(mode));
         }
+        StringBuilder mapping = new StringBuilder("Mode worlds:");
+        for (Mode mode : Mode.values()) {
+            World w = worlds.get(mode);
+            mapping.append(' ').append(mode.id()).append('=')
+                .append(w == null ? "MISSING" : w.getName());
+        }
+        plugin.getLogger().info(mapping.toString());
         World lobby = worlds.get(Mode.LOBBY);
         if (lobby != null) {
             lobby.setGameRule(GameRuleHolder.DO_MOB_SPAWNING, false);
@@ -107,9 +114,33 @@ public final class ModeManager {
     }
 
     private World ensureWorld(Mode mode) {
-        String name = plugin.getConfig().getString(mode.worldPath(), "wb_" + mode.id());
+        String defaultName = "wb_" + mode.id();
+        String name = plugin.getConfig().getString(mode.worldPath(), defaultName);
+
+        // A mode must never resolve to a primary server world (world / world_nether /
+        // world_the_end): /play would drop players into the main world instead.
+        World main = Bukkit.getWorlds().isEmpty() ? null : Bukkit.getWorlds().get(0);
+        if (main != null) {
+            String mainName = main.getName();
+            if (name.equals(mainName) || name.equals(mainName + "_nether")
+                    || name.equals(mainName + "_the_end")) {
+                plugin.getLogger().warning("Config " + mode.worldPath() + " = \"" + name
+                    + "\" points at a primary server world - using " + defaultName + " instead.");
+                name = defaultName;
+            }
+        }
+        if (!name.equals(defaultName)) {
+            plugin.getLogger().info("Mode " + mode.id() + " uses custom world \"" + name + "\".");
+        }
+
         World existing = Bukkit.getWorld(name);
         if (existing != null) {
+            // Re-assert the plugin-owned platform + spawn every boot so worlds
+            // created by older builds heal instead of keeping a stale spawn.
+            if (mode != Mode.SURVIVAL) {
+                buildPlatform(mode, existing);
+                existing.setSpawnLocation(0, platformY(mode) + 1, 0);
+            }
             return existing;
         }
 
@@ -241,7 +272,8 @@ public final class ModeManager {
         Location spawn = spawnFor(target, world);
         player.teleport(spawn);
         setCurrent(player, target);
-        player.sendMessage(mini.deserialize("<green>Welcome to <bold>" + target.id() + "</bold>."));
+        player.sendMessage(mini.deserialize("<green>Welcome to <bold>" + target.id()
+            + "</bold> <gray>(" + world.getName() + ")</gray><green>."));
         return true;
     }
 
@@ -257,6 +289,10 @@ public final class ModeManager {
         }
         if (mode == Mode.DUEL) {
             return new Location(world, -5.5D, platformY(mode) + 1.0D, 0.5D, 90f, 0f);
+        }
+        if (mode == Mode.LOBBY || mode == Mode.PVP) {
+            // Explicit platform centre - never trust a possibly stale world spawn.
+            return new Location(world, 0.5D, platformY(mode) + 1.0D, 0.5D);
         }
         Location spawn = world.getSpawnLocation();
         spawn.add(0.5D, 0.0D, 0.5D);

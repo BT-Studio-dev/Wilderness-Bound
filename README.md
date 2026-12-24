@@ -27,7 +27,7 @@ echo "eula=true" > eula.txt
 
 # 3. drop in the pack files
 #    server-icon.png   -> server root (exactly 64x64, already provided)
-#    WildernessBound-1.0.2.jar -> plugins/   (from the repo root)
+#    WildernessBound-1.0.3.jar -> plugins/   (from the repo root)
 
 # 4. first run (generates worlds/configs — stop after it boots)
 java -Xms2G -Xmx4G -jar paper-26.3-277.jar nogui
@@ -56,8 +56,12 @@ allow-flight=true
 
 ## 3. The custom plugin — `WildernessBound`
 
-**Jar:** `WildernessBound-1.0.2.jar` (repo root) → copy to `plugins/`
-*(v1.0.2: auto-pauses the native tab list when TAB is installed; `/role set` mirrors
+**Jar:** `WildernessBound-1.0.3.jar` (repo root) → copy to `plugins/`
+*(v1.0.3: `/play` can no longer land you in the main world — a mode config pointing at
+`world`/`world_nether`/`world_the_end` is overridden back to `wb_<mode>` with a console
+warning; boot logs a `Mode worlds: lobby=wb_lobby ...` mapping line; the welcome message
+now shows the exact world name; void-world platforms/spawns re-asserted every boot.
+v1.0.2: auto-pauses the native tab list when TAB is installed; `/role set` mirrors
 roles into LuckPerms automatically; One Block placed blocks are breakable; duel pads
 always seat both fighters; self-pay blocked.)*
 **Sources:** `WildernessBound/` (full Gradle project: `src/main/java`, `plugin.yml`, `config.yml`)
