@@ -13,6 +13,14 @@ StopESP.jar                  https://github.com/TejasLamba2006/StopESP/releases/
 packetevents-spigot.jar      https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
 orebfuscator-bukkit.jar      https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar
 
+# --- PlaceholderAPI eCloud Expansions (Put inside /plugins/PlaceholderAPI/expansions/ if /papi ecloud download fails!) ---
+Expansion-LuckPerms.jar      https://dl.placeholderapi.com/Expansion-LuckPerms.jar
+Expansion-Vault-1.8.3.jar    https://dl.placeholderapi.com/Expansion-Vault-1.8.3.jar
+Expansion-Statistic.jar       https://dl.placeholderapi.com/PAPI-Expansion-Statistic-2.0.2.jar
+Expansion-LocalTime.jar       https://dl.placeholderapi.com/LocalTime-Expansion-1.2.jar
+Expansion-Server.jar          https://dl.placeholderapi.com/PAPI-Expansion-Server-2.7.3.jar
+Expansion-Player.jar          https://dl.placeholderapi.com/PAPI-Expansion-Player_R5xV754.jar
+
 # --- Lobby World Creation (/mv create) & Separate World Inventories ---
 multiverse-core.jar          https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0/multiverse-core-5.9.0.jar
 multiverse-inventories.jar   https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar

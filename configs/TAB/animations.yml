@@ -65,13 +65,13 @@ server_info:
     - "&7ꜱᴛᴏʀᴇ &8» &fstore.wildernessbound.gg"
     - "&7ᴇᴅɪᴛɪᴏɴ &8» &aPaper 26.3 • Wilderness Bound"
 
-# --- Video 4: Rotating Tablist Top Info (Ping / Online / World) ---
+# --- Video 4: Rotating Tablist Top Info (100% built-in TAB placeholders!) ---
 top_info:
   interval: 3000
   texts:
     - "&7ʏᴏᴜʀ ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
     - "&7ᴏɴʟɪɴᴇ ᴘʟᴀʏᴇʀꜱ &8: &#2ECC71%online%&8/&7100"
-    - "&7ᴡᴏʀʟᴅ &8: &#2ECC71%world_name%"
+    - "&7ᴡᴏʀʟᴅ &8: &#2ECC71%world%"
 
 # --- Video 4: Animated RGB Web Store Link (Plain Slash!) ---
 webstore_link:

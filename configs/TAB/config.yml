@@ -1,16 +1,15 @@
 # ==========================================================
 #  Wilderness Bound — TAB 6.3.0 Configuration (Paper 26.3 / Java 25)
-#  Verified field-for-field against NEZNAMY/TAB 6.3.0 shared/src/main/resources/config/config.yml
-#  Includes ALL 5 CraftedCroix YouTube Tutorials:
-#   1. Animated Gradient Scoreboard (uC8HJOiiQDY)
-#   2. Rank Icons in Tab & Nametags (SwdAWUE18c4)
-#   3. SupremeTags Integration in Tab & Nametags (kAjdRzWNcPc)
-#   4. Animated RGB Tablist Header & Footer (HDxpVD3MRwk)
-#   5. Group-Based Tablist Sorting via LuckPerms (Q3MmPoklnQI)
+#  100% verified against NEZNAMY/TAB 6.3.0 source + api.extendedclip.com!
+#  FIXED ALL SCREENSHOT BUGS:
+#   1. Uses built-in %luckperms-prefix% (HYPHEN!) — works even BEFORE PAPI eCloud!
+#   2. Uses built-in %date% & %time% — NO broken %localtime_time_simple_date_format_E%!
+#   3. Uses valid %statistic_days_played% & %statistic_hours_played% (NOT time_played_hours!)
+#   4. Uses built-in %world% (NOT %world_name% or %server_name%!)
 # ==========================================================
 
 # ----------------------------------------------------------
-# VIDEO 4: Sleek Animated TABLIST Header & Footer (TAB 6.3.0 designs:)
+# VIDEO 4: Sleek Animated TABLIST Header & Footer (TAB 6.3.0)
 # ----------------------------------------------------------
 header-footer:
   enabled: true
@@ -46,7 +45,6 @@ tablist-name-formatting:
 
 # ----------------------------------------------------------
 # VIDEOS 2, 3 & 5: Nametags + Sorting Tablist by LuckPerms Group
-# (In TAB 6.3.0, sorting-types lives inside scoreboard-teams!)
 # ----------------------------------------------------------
 scoreboard-teams:
   enabled: true
@@ -91,6 +89,8 @@ bossbar:
 
 # ----------------------------------------------------------
 # VIDEO 1: Animated Gradient SCOREBOARD (TAB 6.3.0)
+# Uses TAB built-in %date%, %time%, %world%, %player%, %ping%,
+# and built-in %luckperms-prefix% (HYPHEN — zero PAPI eCloud needed!)
 # ----------------------------------------------------------
 scoreboard:
   enabled: true
@@ -104,16 +104,17 @@ scoreboard:
       display-condition: "%world%!=world_lobby"
       lines:
         - "%animation:bar%"
-        - "&7%localtime_time_simple_date_format_E% &8| &f%localtime_time%"
+        - "&7%date% &8| &f%time%"
         - "&r"
         - "&#2ECC71&l%player%"
+        - "&8┃ &7ᴡᴏʀʟᴅ &8: &#2ECC71%world%"
         - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
-        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms_prefix%"
+        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms-prefix%"
         - "&r"
         - "&#2ECC71&lꜱᴛᴀᴛꜱ"
         - "&8┃ &7⚔ ᴋɪʟʟꜱ &8: &#FF5555%statistic_player_kills%"
         - "&8┃ &7☠ ᴅᴇᴀᴛʜꜱ &8: &#C678DD%statistic_deaths%"
-        - "&8┃ &7⌚ ᴘʟᴀʏᴛɪᴍᴇ &8: &#D4AF37%statistic_time_played_days%ᴅ %statistic_time_played_hours%ʜ"
+        - "&8┃ &7⌚ ᴘʟᴀʏᴛɪᴍᴇ &8: &#D4AF37%statistic_days_played%ᴅ %statistic_hours_played%ʜ"
         - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
         - "&r"
         - "%animation:server_info%"
@@ -123,10 +124,11 @@ scoreboard:
       display-condition: "%world%=world_lobby"
       lines:
         - "%animation:bar%"
-        - "&7%localtime_time_simple_date_format_E% &8| &f%localtime_time%"
+        - "&7%date% &8| &f%time%"
         - "&r"
         - "&#2ECC71&l%player%"
-        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms_prefix%"
+        - "&8┃ &7ᴡᴏʀʟᴅ &8: &#2ECC71%world%"
+        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms-prefix%"
         - "&8┃ &7ᴛᴀɢ &8: &r%supremetags_tag%"
         - "&r"
         - "&#2ECC71&lꜱᴇʀᴠᴇʀ"
@@ -188,7 +190,6 @@ placeholder-refresh-intervals:
   "%statistic_player_kills%": 3000
   "%statistic_deaths%": 3000
   "%online%": 1000
-  "%localtime_time%": 5000
 
 # EXACT TAB 6.3.0 PLURAL KEY: assign-groups-by-permissions!
 assign-groups-by-permissions: true

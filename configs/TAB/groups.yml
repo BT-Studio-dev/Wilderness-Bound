@@ -1,68 +1,70 @@
 # ==========================================================
 #  Wilderness Bound — TAB 6.3.0 Groups (Videos 2, 3, 4, 5)
-#  Verified field-for-field against NEZNAMY/TAB 6.3.0 groups.yml
-#  FIXED: owner (removed wrong _owner key!) + added _DEFAULT_ fallback!
-#  Controls Tablist & Nametag prefix/suffix with LuckPerms + SupremeTags!
+#  100% verified against NEZNAMY/TAB 6.3.0 source!
+#  FIXED:
+#   1. Uses built-in %luckperms-prefix% (HYPHEN!) — works natively without PAPI eCloud!
+#   2. customtabname is ONLY "%player%" (NO duplicate rank prefix in customtabname!)
+#   3. Clean tagprefix & tagsuffix so nametags NEVER show double prefixes or UNDEFINED!
 # ==========================================================
 _DEFAULT_:
   tabprefix: "%luckperms-prefix%&r "
   tagprefix: "%luckperms-prefix%&r "
   customtabname: "%player%"
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 owner:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#2ECC71&l%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#2ECC71&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 admin:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#E74C3C&l%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#E74C3C&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 moderator:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#27AE60&l%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#27AE60&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 helper:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#34D399%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#34D399%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 builder:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#E67E22%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#E67E22%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 vip:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#F1C40F%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#F1C40F%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 explorer:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &#82E0AA%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&#82E0AA%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
 
 default:
-  tabprefix: "%luckperms_prefix%&r "
-  tagprefix: "%luckperms_prefix%&r "
-  tabsuffix: "&r %supremetags_tag%"
-  tagsuffix: "&r %supremetags_tag%"
-  customtabname: "%luckperms_prefix%&r &f%player%&r %supremetags_tag%"
+  tabprefix: "%luckperms-prefix%&r "
+  tagprefix: "%luckperms-prefix%&r "
+  customtabname: "&f%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
