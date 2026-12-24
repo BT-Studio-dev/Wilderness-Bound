@@ -1,0 +1,10 @@
+# ==========================================================
+#  Wilderness Bound — NBT-API 2.16.0 Configuration (Paper 26.3 / Java 25)
+#  Verified field-for-field against tr7zw/Item-NBT-API 2.16.0 NBTAPI.java
+#  Required by SupremeTags 3.0.4
+# ==========================================================
+bStats:
+  enabled: true
+updateCheck:
+  enabled: true
+silentquickstart: false

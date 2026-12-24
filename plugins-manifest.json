@@ -3,6 +3,8 @@
     "name": "Wilderness Bound",
     "software": "Paper",
     "minecraftVersion": "26.3",
+    "paperBuild": "26.3-277-ver/26.3@1f0289c",
+    "paperConfigVersion": 31,
     "javaVersion": 25,
     "icon": "server-icon.png",
     "iconSize": "64x64 PNG",
@@ -88,7 +90,7 @@
         "name": "LPC",
         "provider": "modrinth",
         "slug": "4o7Lp9aB",
-        "githubRepo": "naifabdullah7652-creator/LPC-Hover",
+        "githubRepo": "ThePM2/LPC",
         "configDir": "configs/LPC",
         "mc26_3Verified": true,
         "purpose": "LuckPermsChatFormatter for Rank Icons & SupremeTags in chat (Videos 2 & 3)"
@@ -253,7 +255,7 @@
         "provider": "github",
         "repo": "tr7zw/Item-NBT-API",
         "directJar": "https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar",
-        "configDir": null,
+        "configDir": "configs/NBTAPI",
         "mc26_3Verified": true,
         "purpose": "Required dependency for SupremeTags 3.0.4 (Video 3; MC 26.3 compatible, 200 OK verified)"
       }

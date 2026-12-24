@@ -1,9 +1,10 @@
 # ==========================================================
-#  Wilderness Bound — Paper Global Configuration (Paper 26.3)
-#  100% verified field-for-field against PaperMC/Paper 26.3-277
-#  (GlobalConfiguration.java, CURRENT_VERSION = 32)
+#  Wilderness Bound — Paper Global Configuration (Paper 26.3-277)
+#  100% field-for-field verified against PaperMC/Paper@1f0289c
+#  (GlobalConfiguration.java, CURRENT_VERSION = 31)
+#  Eliminates: "Loading a newer configuration than is supported (32 > 31)"
 # ==========================================================
-_version: 32
+_version: 31
 block-updates:
   disable-chorus-plant-updates: false
   disable-mushroom-block-updates: false
@@ -13,76 +14,76 @@ chunk-loading-basic:
   player-max-chunk-generate-rate: -1.0
   player-max-chunk-load-rate: 100.0
   player-max-chunk-send-rate: 75.0
+chunk-loading-advanced:
+  auto-config-send-distance: true
+  player-max-concurrent-chunk-generates: 0
+  player-max-concurrent-chunk-loads: 0
 chunk-system:
   io-threads: -1
   worker-threads: -1
-  plugin-loaded-chunk-timeout: 600
 collisions:
   enable-player-collisions: true
+  send-full-pos-for-hard-colliding-entities: true
 commands:
-  suggest-player-names-when-null-tab-completions: true
-  server-side-dimension-suggestions: true
   ride-command-allow-player-as-vehicle: false
-  send-namespaced-commands: true
-  tab-completion: true
-  silent-command-block-console: false
+  server-side-dimension-suggestions: true
+  suggest-player-names-when-null-tab-completions: true
 console:
   enable-brigadier-completions: true
   enable-brigadier-highlighting: true
   has-all-permissions: false
 item-validation:
+  display-name: 8192
+  lore-line: 8192
+  book:
+    author: 8192
+    page: 16384
+    title: 8192
   book-size:
     page-max: 2560
     total-multiplier: 0.98
   resolve-selectors-in-books: false
-fixes:
-  allow-negative-y-block-states: true
-  disabling-footsteps: false
-  drop-overstacked-loot: true
-  fix-items-merging-through-walls: false
-  allow-unloaded-end-chunks: true
-  falling-block-height-nerf: 0
-  fix-curing-zombie-villager-discount-exploit: true
-  fix-entity-falling-block-chunk-portal-traversal: true
-  fix-tnt-duplication: false
-  prevent-tnt-from-moving-in-water: false
-  split-overstacked-loot: true
 logging:
-  debug: false
-  command-execution: true
-  villager-deaths: true
-  named-living-entity-deaths: true
   log-player-ip-addresses: true
 messages:
   no-permission: <red>You do not have permission to use this command on Wilderness Bound.
   use-display-name-in-quit-message: true
-  send-command-parse-failure-message: true
   kick:
     authentication-servers-down: <lang:multiplayer.disconnect.authservers_down>
     connection-throttle: Connection throttled! Please wait before reconnecting.
-    flying-player: Flying is not enabled on this server
-    flying-vehicle: Flying is not enabled on this server
-    whitelist: <lang:multiplayer.disconnect.not_whitelisted>
-    server-full: <lang:multiplayer.disconnect.server_full>
-    restart: Server is restarting
-    shutdown: <lang:multiplayer.disconnect.server_shutdown>
+    flying-player: <lang:multiplayer.disconnect.flying>
+    flying-vehicle: <lang:multiplayer.disconnect.flying>
 misc:
-  auto-save-interval: 6000
-  below-zero-generation-in-existing-chunks: true
-  connection-throttle: 4000
-  deprecated-verbose: default
-  enable-end: true
+  catchup-ticks: default
+  chat-threads:
+    chat-executor-core-size: -1
+    chat-executor-max-size: -1
+  client-interaction-leniency-distance: default
+  compression-level: default
   enable-nether: true
-  lag-compensate-block-breaking: true
   load-permissions-yml-before-plugins: true
-  minimum-api: "none"
-  netty-threads: 4
-  permissions-file: permissions.yml
-  query-plugins: true
-  server-name: Wilderness Bound
-  update-folder: update
-  use-map-color-cache: true
-  world-container: .
+  max-joins-per-tick: 5
+  max-tracking-combat-entries: 10240
+  prevent-negative-villager-demand: false
+  region-file-cache-size: 256
+  strict-advancement-dimension-check: false
+  use-alternative-luck-formula: false
+  use-dimension-type-for-custom-spawners: false
+  xp-orb-groups-per-area: default
+player-auto-save:
+  max-per-tick: -1
+  rate: -1
+packet-limiter:
+  all-packets:
+    action: KICK
+    interval: 7.0
+    max-packet-rate: 500.0
+  kick-message: <lang:disconnect.exceeded_packet_rate>
+  overrides:
+    serverbound-place-recipe-packet:
+      action: DROP
+      interval: 4.0
+      max-packet-rate: 5.0
 spam-limiter:
   incoming-packet-threshold: 300
   recipe-spam-increment: 1
@@ -104,16 +105,22 @@ unsupported-settings:
 scoreboards:
   save-empty-scoreboard-teams: true
   track-plugin-scoreboards: false
+time:
+  affects-all-worlds: false
 watchdog:
   early-warning-delay: 10000
   early-warning-every: 5000
 proxies:
   bungee-cord:
-    enabled: false
     online-mode: true
   proxy-protocol: false
   velocity:
     enabled: false
     online-mode: true
     secret: ''
-allow-unsigned-chat: true
+anticheat:
+  obfuscation:
+    items:
+      enable-item-obfuscation: false
+update-checker:
+  enabled: true

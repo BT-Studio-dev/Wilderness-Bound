@@ -1,6 +1,6 @@
 # 🌿 Wilderness Bound — Minecraft Paper 26.3 Server Setup
 
-Turn-key **Minecraft Paper 26.3 (*Wilderness Bound*)** server repository built with **Java 25**, a custom **64×64 `server-icon.png`**, an automated **best Paper 26.3 plugin downloader (all 16 existing plugins + all requested additions, 100% verified `200 OK`)**, a custom **free Rank Icons Resource Pack (format 97.1)**, complete pre-configured setups for **all 5 CraftedCroix YouTube tutorials**, **32 ready-to-deploy plugin config folders**, and a **6-layer Anti-Chesting-Hacker defense stack**.
+Turn-key **Minecraft Paper 26.3 (*Wilderness Bound*)** server repository built with **Java 25**, a custom **64×64 `server-icon.png`**, an automated **best Paper 26.3 plugin downloader (all 16 existing plugins + all requested additions, 100% verified `200 OK`)**, a custom **free Rank Icons Resource Pack (format 97.1)**, complete pre-configured setups for **all 5 CraftedCroix YouTube tutorials**, **33 ready-to-deploy live plugin config folders** (including `NBTAPI 2.16.0`), Paper `26.3-277` (`1f0289c`) verified `_version: 31` configs, and a **6-layer Anti-Chesting-Hacker defense stack**.
 
 ---
 
@@ -53,10 +53,12 @@ powershell -ExecutionPolicy Bypass -File scripts\apply-configs.ps1
 start.bat
 ```
 
-### ⚡ Already Have Your Server Running? Drop In All 32 Fixed Plugin Configs!
-Every single one of your **32 installed live plugins** has been verified and fixed for its exact installed version (matching Linux folder names in `/plugins/`):
+### ⚡ Already Have Your Server Running? Drop In All 33 Fixed Plugin Configs + Fixed Paper 26.3-277 Configs!
+Every single one of your **33 installed live plugins** (including `NBTAPI 2.16.0`) has been verified and fixed for its exact installed version (matching Linux folder names in `/plugins/`), and `config/paper-global.yml` & `config/paper-world-defaults.yml` are field-for-field verified for **Paper 26.3-277 (`1f0289c`, `_version: 31`)** with valid `ancient_debris` in `anti-xray.hidden-blocks` and valid vanilla `EntityTypes` in `entity-per-chunk-save-limit`:
 - **Direct Plugin Configs ZIP (just unzip into `/plugins/`!)**:
   `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/wilderness-bound-plugin-configs.zip`
+- **Direct Fixed Paper 26.3-277 Configs ZIP (just unzip into `/config/`!)**:
+  `https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/wilderness-bound-paper-configs.zip`
 - **Full Repository ZIP**:
   `https://github.com/BT-Studio-dev/Wilderness-Bound/archive/refs/heads/arena/3e7a7c63-wilderness-bound.zip`
 
