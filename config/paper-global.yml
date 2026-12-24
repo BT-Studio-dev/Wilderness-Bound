@@ -1,7 +1,8 @@
 # ==========================================================
 #  Wilderness Bound — Paper Global Configuration (Paper 26.3)
+#  Verified against PaperMC/Paper 26.3-277 (GlobalConfiguration CURRENT_VERSION = 32)
 # ==========================================================
-_version: 31
+_version: 32
 block-updates:
   disable-chorus-plant-updates: false
   disable-mushroom-block-updates: false
@@ -15,7 +16,6 @@ chunk-system-io:
   threads: -1
 collisions:
   enable-player-collisions: true
-  send-full-pos-for-hard-colliding-entities: true
 commands:
   suggest-player-names-when-null-tab-completions: true
   time-affected-commands:
@@ -26,15 +26,9 @@ console:
   enable-brigadier-highlighting: true
   has-all-permissions: false
 item-validation:
-  book:
-    author: 8192
-    page: 16384
-    title: 8192
   book-size:
     page-max: 2560
     total-multiplier: 0.98
-  display-name: 8192
-  lore-line: 8192
   resolve-selectable-books: true
 ensure-default-permissions: true
 fixes:
@@ -51,9 +45,7 @@ fixes:
   split-overstacked-loot: true
 lag-compensate-block-breaking: true
 logging:
-  deobfuscate-stacktraces: true
   log-player-ip-addresses: true
-  use-rgb-for-named-text-colors: true
 messages:
   no-permission: <red>I'm sorry, but you do not have permission to perform this command.
   use-display-name-quit: true
@@ -63,7 +55,22 @@ messages:
     flying-player: Flying is not enabled on this server
     flying-vehicle: Flying is not enabled on this server
   no-permission-message: <red>You do not have permission to use this command on Wilderness Bound.
-server-name: Wilderness Bound
+misc:
+  auto-save-interval: 6000
+  below-zero-generation-in-existing-chunks: true
+  connection-throttle: 4000
+  deprecated-verbose: default
+  enable-end: true
+  enable-nether: true
+  load-permissions-yml-before-plugins: true
+  minimum-api: "none"
+  netty-threads: 4
+  permissions-file: permissions.yml
+  query-plugins: true
+  server-name: Wilderness Bound
+  update-folder: update
+  use-map-color-cache: true
+  world-container: .
 spam-limiter:
   incoming-packet-threshold: 300
   recipe-spam-increment: 1
@@ -78,7 +85,6 @@ unsupported-settings:
   allow-permanent-block-break-exploits: false
   allow-piston-duplication: false
   allow-unsafe-end-portal-teleportation: false
-  compression-format: ZLIB
   perform-username-validation: true
   skip-tripwire-hook-placement-validation: false
   skip-vanilla-damage-tick-when-shield-blocked: false

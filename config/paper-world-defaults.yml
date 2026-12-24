@@ -2,7 +2,7 @@
 #  Wilderness Bound — Paper World Defaults (Paper 26.3)
 #  Includes Built-In Anti-XRay (Engine Mode 2 + Ancient Debris!)
 # ==========================================================
-_version: 31
+_version: 33
 anticheat:
   anti-xray:
     enabled: true
@@ -10,17 +10,18 @@ anticheat:
     hidden-blocks:
       - copper_ore
       - deepslate_copper_ore
+      - raw_copper_block
       - gold_ore
       - deepslate_gold_ore
       - iron_ore
       - deepslate_iron_ore
+      - raw_iron_block
       - coal_ore
       - deepslate_coal_ore
       - lapis_ore
       - deepslate_lapis_ore
       - mossy_cobblestone
       - obsidian
-      - chest
       - diamond_ore
       - deepslate_diamond_ore
       - redstone_ore
@@ -28,11 +29,9 @@ anticheat:
       - clay
       - emerald_ore
       - deepslate_emerald_ore
-      - ender_chest
       - ancient_debris
       - nether_gold_ore
       - nether_quartz_ore
-      - debris
     lava-obscures: false
     max-block-height: 64
     replacement-blocks:

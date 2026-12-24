@@ -11,7 +11,8 @@ settings:
   query-plugins: true
   deprecated-verbose: default
   shutdown-message: Server closed
-  minimum-api: 0
+  # Paper 26.3 REQUIRES "none" (NOT 0!) or a "major.minor" / "major.minor.patch" string.
+  minimum-api: "none"
   use-map-color-cache: true
   world-container: .
 
@@ -37,13 +38,7 @@ ticks-per:
   ambient-spawns: 1
   autosave: 6000
 
-# Dedicated Void Lobby world for Wilderness Bound Hub/Lobby!
-worlds:
-  world:
-    generator: Default
-  world_nether:
-    generator: Default
-  world_the_end:
-    generator: Default
-  world_lobby:
-    generator: VoidGen
+# Optional dedicated Lobby world:
+# Create in-game via /mv create world_lobby normal -g VoidGen (Multiverse-Core)
+# or /hlobbyspawn setspawn after building your hub spawn.
+# (Avoid setting a nonexistent plugin generator in bukkit.yml worlds:)
