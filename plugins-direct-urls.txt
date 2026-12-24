@@ -2,14 +2,16 @@
 # Format: <Save As Filename>  <Direct JAR Download URL>
 # NOTE: These download the actual .jar plugin files into your plugins/ folder!
 
-# --- Fix Missing JARs (StopESP, ProtocolLib 26.3, PacketEvents, Orebfuscator, ViaVersion, ViaBackwards) ---
-StopESP.jar                  https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar
+# --- Fix Missing JARs (ProtocolLib 26.3, ViaVersion, ViaBackwards, NBT-API for SupremeTags, StopESP, PacketEvents, Orebfuscator) ---
 ProtocolLib.jar              https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar
-packetevents-spigot.jar      https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
-orebfuscator-bukkit.jar      https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar
+ProtocolLib-jenkins.jar      https://ci.dmulloy2.net/job/ProtocolLib/lastSuccessfulBuild/artifact/build/libs/ProtocolLib.jar
 ViaVersion.jar               https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar
 ViaBackwards.jar             https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar
 ViaRewind.jar                https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar
+item-nbt-api-plugin.jar      https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar
+StopESP.jar                  https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar
+packetevents-spigot.jar      https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
+orebfuscator-bukkit.jar      https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar
 
 # --- Anti-Chesting-Hacker / Anti-XRay ---
 AntiXRAY.jar                 https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar

@@ -250,11 +250,12 @@
       },
       {
         "name": "NBT-API",
-        "provider": "modrinth",
-        "slug": "nbtapi",
+        "provider": "github",
+        "repo": "tr7zw/Item-NBT-API",
+        "directJar": "https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar",
         "configDir": null,
         "mc26_3Verified": true,
-        "purpose": "Required library for SupremeTags (Video 3)"
+        "purpose": "Required dependency for SupremeTags 3.0.4 (Video 3; MC 26.3 compatible, 200 OK verified)"
       }
     ],
     "money_shop": [

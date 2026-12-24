@@ -46,6 +46,7 @@ If your `plugins/` folder currently shows empty config folders (`Orebfuscator/`,
 | Plugin | Direct `.jar` URL (200 OK) | Notes |
 |---|---|---|
 | **PlaceholderAPI** | `https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar` | Required by TAB, DeluxeMenus, EconomyShopGUI |
+| **NBT-API** *(REQUIRED for SupremeTags!)* | `https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar` | SupremeTags 3.0.4 will not enable without NBT-API (268 KB, MC 26.3 OK; latest 2.16.2 also on Modrinth / SpigotMC `7939`) |
 | **TAB v6.3.0** | `https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar` | CraftedCroix Tutorial #1 (TAB & Scoreboard) |
 | **SupremeTags 3.0.4** | `https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar` | CraftedCroix Tutorial #2 (Animated Rank Icons) |
 | **OpenEco** | `https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar` | Economy backend for Money Shop |
