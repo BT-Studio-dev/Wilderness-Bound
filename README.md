@@ -27,7 +27,7 @@ echo "eula=true" > eula.txt
 
 # 3. drop in the pack files
 #    server-icon.png   -> server root (exactly 64x64, already provided)
-#    WildernessBound-1.0.0.jar -> plugins/
+#    WildernessBound-1.0.1.jar -> plugins/
 
 # 4. first run (generates worlds/configs — stop after it boots)
 java -Xms2G -Xmx4G -jar paper-26.3-277.jar nogui
@@ -56,7 +56,9 @@ allow-flight=true
 
 ## 3. The custom plugin — `WildernessBound`
 
-**Jar:** `WildernessBound/build/WildernessBound-1.0.0.jar` → copy to `plugins/`
+**Jar:** `WildernessBound/build/WildernessBound-1.0.1.jar` → copy to `plugins/`
+*(v1.0.1: auto-pauses the native tab list when the TAB plugin is installed, and
+`/role set` now mirrors the role into the player's LuckPerms primary group automatically.)*
 **Sources:** `WildernessBound/` (full Gradle project: `src/main/java`, `plugin.yml`, `config.yml`)
 
 ### Commands
@@ -83,8 +85,9 @@ Permissions (LuckPerms): `wildernessbound.admin`, `wildernessbound.hide`,
   rendered with Adventure/MiniMessage — correct for **all viewers**, Java and Bedrock.
 * Footer shows live **TPS + ping (ms)** per player.
 * Prefer the full **TAB plugin** instead (sidebar scoreboard, animated gradients,
-  LuckPerms group sorting)? Follow the **“TAB stack”** steps in section 4 and set
-  `tab.enabled: false` here first — the two must not drive the tab list at once.
+  LuckPerms group sorting)? Follow the **“TAB stack”** steps in section 4 — as of
+  **v1.0.1 the plugin detects TAB and pauses its own tab list automatically**
+  (it logs one line saying so; no config change needed).
 
 ### Game modes
 
@@ -162,9 +165,12 @@ tags, tablist sorting) — **ready-made configs live in `configs/TAB/`**:
    * `groups.yml` — role emoji before every name (⭐ admin, ⚔ moderator, 🍀 helper,
      🔹 player) + **hearts after every player's name**
    * `animations.yml` — breathing title + gradient bars
-3. **Turn off WildernessBound's own tab list** so the two plugins don't fight:
-   in `plugins/WildernessBound/config.yml` set `tab.enabled: false`, restart.
-4. Mirror roles into LuckPerms **primary groups** (that's what TAB sorts by):
+3. **WildernessBound's native tab list steps aside on its own (v1.0.1+)** — it
+   detects TAB at startup, pauses itself and logs one line. (Optional tidy: set
+   `tab.enabled: false` in `plugins/WildernessBound/config.yml` to silence the notice.)
+   Restart after copying the configs.
+4. Create the LuckPerms groups once (that's what TAB sorts by) — after this,
+   **`/role set` keeps them in sync automatically** (v1.0.1 runs the `lp user … parent set` for you):
 
    ```
    /lp group admin create

@@ -41,6 +41,15 @@ public final class TabManager extends BukkitRunnable {
         if (!plugin.getConfig().getBoolean("tab.enabled", true)) {
             return;
         }
+        // Deployment fix: when the TAB plugin is installed it owns the tab list
+        // (header/footer, name formatting, sorting). Running both makes the rows
+        // flicker and override each other, so the native list pauses automatically.
+        if (Bukkit.getPluginManager().getPlugin("TAB") != null) {
+            plugin.getLogger().info("TAB plugin detected - native tab list paused so the two "
+                + "do not fight. TAB now shows the emoji/hearts rows (see configs/TAB/). "
+                + "Uninstall TAB to fall back to the built-in tab list.");
+            return;
+        }
         long period = Math.max(1L, plugin.getConfig().getInt("tab.update-seconds", 2) * 20L);
         runTaskTimer(plugin, 10L, period);
         started = true;

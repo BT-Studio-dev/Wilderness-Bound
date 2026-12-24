@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.wildernessbound.WildernessBoundPlugin;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
@@ -92,6 +93,25 @@ public final class RoleManager {
         roles.put(player.getUniqueId(), role);
         names.put(player.getUniqueId(), player.getName());
         save();
+        syncLuckPerms(player.getName(), role);
+    }
+
+    /**
+     * Deployment fix: mirror the role into LuckPerms as the player's primary
+     * group so TAB's group sorting (GROUPS:admin,moderator,helper,player) is
+     * always in sync - no manual {@code lp user ... parent set} needed.
+     */
+    private void syncLuckPerms(String name, Role role) {
+        if (Bukkit.getPluginManager().getPlugin("LuckPerms") == null) {
+            return;
+        }
+        try {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                "lp user " + name + " parent set " + role.id());
+        } catch (Exception ex) {
+            plugin.getLogger().warning("Could not sync LuckPerms group for "
+                + name + ": " + ex.getMessage());
+        }
     }
 
     /** Remember the name of an offline player so /role get works. */
