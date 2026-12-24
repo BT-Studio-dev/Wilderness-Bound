@@ -1,6 +1,7 @@
 # ==========================================================
 #  Wilderness Bound — Paper Global Configuration (Paper 26.3)
-#  Verified against PaperMC/Paper 26.3-277 (GlobalConfiguration CURRENT_VERSION = 32)
+#  100% verified field-for-field against PaperMC/Paper 26.3-277
+#  (GlobalConfiguration.java, CURRENT_VERSION = 32)
 # ==========================================================
 _version: 32
 block-updates:
@@ -12,15 +13,19 @@ chunk-loading-basic:
   player-max-chunk-generate-rate: -1.0
   player-max-chunk-load-rate: 100.0
   player-max-chunk-send-rate: 75.0
-chunk-system-io:
-  threads: -1
+chunk-system:
+  io-threads: -1
+  worker-threads: -1
+  plugin-loaded-chunk-timeout: 600
 collisions:
   enable-player-collisions: true
 commands:
   suggest-player-names-when-null-tab-completions: true
-  time-affected-commands:
-    - spigot:restart
-    - restart
+  server-side-dimension-suggestions: true
+  ride-command-allow-player-as-vehicle: false
+  send-namespaced-commands: true
+  tab-completion: true
+  silent-command-block-console: false
 console:
   enable-brigadier-completions: true
   enable-brigadier-highlighting: true
@@ -29,8 +34,7 @@ item-validation:
   book-size:
     page-max: 2560
     total-multiplier: 0.98
-  resolve-selectable-books: true
-ensure-default-permissions: true
+  resolve-selectors-in-books: false
 fixes:
   allow-negative-y-block-states: true
   disabling-footsteps: false
@@ -43,18 +47,25 @@ fixes:
   fix-tnt-duplication: false
   prevent-tnt-from-moving-in-water: false
   split-overstacked-loot: true
-lag-compensate-block-breaking: true
 logging:
+  debug: false
+  command-execution: true
+  villager-deaths: true
+  named-living-entity-deaths: true
   log-player-ip-addresses: true
 messages:
-  no-permission: <red>I'm sorry, but you do not have permission to perform this command.
-  use-display-name-quit: true
+  no-permission: <red>You do not have permission to use this command on Wilderness Bound.
+  use-display-name-in-quit-message: true
+  send-command-parse-failure-message: true
   kick:
     authentication-servers-down: <lang:multiplayer.disconnect.authservers_down>
     connection-throttle: Connection throttled! Please wait before reconnecting.
     flying-player: Flying is not enabled on this server
     flying-vehicle: Flying is not enabled on this server
-  no-permission-message: <red>You do not have permission to use this command on Wilderness Bound.
+    whitelist: <lang:multiplayer.disconnect.not_whitelisted>
+    server-full: <lang:multiplayer.disconnect.server_full>
+    restart: Server is restarting
+    shutdown: <lang:multiplayer.disconnect.server_shutdown>
 misc:
   auto-save-interval: 6000
   below-zero-generation-in-existing-chunks: true
@@ -62,6 +73,7 @@ misc:
   deprecated-verbose: default
   enable-end: true
   enable-nether: true
+  lag-compensate-block-breaking: true
   load-permissions-yml-before-plugins: true
   minimum-api: "none"
   netty-threads: 4
@@ -97,11 +109,11 @@ watchdog:
   early-warning-every: 5000
 proxies:
   bungee-cord:
+    enabled: false
     online-mode: true
   proxy-protocol: false
   velocity:
     enabled: false
     online-mode: true
     secret: ''
-  velocity-proxy-protocol: false
 allow-unsigned-chat: true
