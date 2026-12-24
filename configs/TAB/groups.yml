@@ -1,8 +1,4 @@
-# ==========================================================
-#  Wilderness Bound — TAB 6.3.0 Groups (Videos 2, 3, 4, 5)
-#  100% verified against NEZNAMY/TAB 6.3.0 source!
-#  Clean spacing after %luckperms-prefix% so quote-less prefixes work too!
-# ==========================================================
+# Wilderness Bound - TAB 6.3.0 groups.yml
 _DEFAULT_:
   tabprefix: "%luckperms-prefix% &r"
   tagprefix: "%luckperms-prefix% &r"
