@@ -27,7 +27,7 @@ echo "eula=true" > eula.txt
 
 # 3. drop in the pack files
 #    server-icon.png   -> server root (exactly 64x64, already provided)
-#    WildernessBound-1.0.1.jar -> plugins/
+#    WildernessBound-1.0.1.jar -> plugins/   (from the repo root)
 
 # 4. first run (generates worlds/configs — stop after it boots)
 java -Xms2G -Xmx4G -jar paper-26.3-277.jar nogui
@@ -56,7 +56,7 @@ allow-flight=true
 
 ## 3. The custom plugin — `WildernessBound`
 
-**Jar:** `WildernessBound/build/WildernessBound-1.0.1.jar` → copy to `plugins/`
+**Jar:** `WildernessBound-1.0.1.jar` (repo root) → copy to `plugins/`
 *(v1.0.1: auto-pauses the native tab list when the TAB plugin is installed, and
 `/role set` now mirrors the role into the player's LuckPerms primary group automatically.)*
 **Sources:** `WildernessBound/` (full Gradle project: `src/main/java`, `plugin.yml`, `config.yml`)
