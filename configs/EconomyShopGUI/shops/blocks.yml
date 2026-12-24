@@ -1,0 +1,46 @@
+# ==========================================================
+#  Wilderness Bound — Shop Category: Building Blocks
+# ==========================================================
+pages:
+  Page_1:
+    Items:
+      Oak_Log:
+        material: OAK_LOG
+        buy: 12.0
+        sell: 4.0
+        slot: 10
+      Spruce_Log:
+        material: SPRUCE_LOG
+        buy: 12.0
+        sell: 4.0
+        slot: 11
+      Birch_Log:
+        material: BIRCH_LOG
+        buy: 12.0
+        sell: 4.0
+        slot: 12
+      Cobblestone:
+        material: COBBLESTONE
+        buy: 4.0
+        sell: 1.5
+        slot: 13
+      Stone_Bricks:
+        material: STONE_BRICKS
+        buy: 8.0
+        sell: 2.5
+        slot: 14
+      Glass:
+        material: GLASS
+        buy: 10.0
+        sell: 2.0
+        slot: 15
+      Brick:
+        material: BRICKS
+        buy: 10.0
+        sell: 3.0
+        slot: 16
+      Obsidian:
+        material: OBSIDIAN
+        buy: 120.0
+        sell: 35.0
+        slot: 22

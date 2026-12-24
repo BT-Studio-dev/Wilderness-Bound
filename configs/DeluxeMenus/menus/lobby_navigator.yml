@@ -1,0 +1,105 @@
+# ==========================================================
+#  Wilderness Bound — Lobby Navigator & Warp Selector GUI
+# ==========================================================
+menu_title: "&#2ECC71&lWilderness Bound &8| &7Navigator"
+open_command:
+  - navigator
+  - warps
+  - menu
+  - servers
+size: 27
+
+fillers:
+  filler_gray:
+    slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+    material: BLACK_STAINED_GLASS_PANE
+    display_name: " "
+
+items:
+  survival_wilderness:
+    material: GRASS_BLOCK
+    slot: 11
+    priority: 1
+    display_name: "&#2ECC71&lWilderness Survival"
+    lore:
+      - "&8&m------------------------"
+      - "&7Explore untamed forests, build your"
+      - "&7base, trade with players, and thrive!"
+      - ""
+      - "&a● Players Online: &f%server_online%"
+      - "&a● Status: &2OPEN"
+      - ""
+      - "&e➜ Click to Play Survival!"
+    left_click_commands:
+      - "[message] &#2ECC71🌿 Teleporting to Wilderness Survival..."
+      - "[player] warp survival"
+
+  money_shop:
+    material: EMERALD
+    slot: 13
+    priority: 2
+    display_name: "&#D4AF37&lWilderness Money Shop"
+    lore:
+      - "&8&m------------------------"
+      - "&7Buy blocks, gear, farming supplies,"
+      - "&7and sell your loot for cash!"
+      - ""
+      - "&a● Your Balance: &a$%vault_eco_balance_fixed%"
+      - ""
+      - "&e➜ Click to Open Shop!"
+    left_click_commands:
+      - "[player] shop"
+
+  player_tags:
+    material: NAME_TAG
+    slot: 15
+    priority: 3
+    display_name: "&#27AE60&lPlayer Tags"
+    lore:
+      - "&8&m------------------------"
+      - "&7Customize your chat and tablist tag!"
+      - ""
+      - "&a● Active Tag: &r%supremetags_tag%"
+      - ""
+      - "&e➜ Click to Browse Tags!"
+    left_click_commands:
+      - "[player] tags"
+
+  player_profile:
+    material: PLAYER_HEAD
+    slot: 22
+    priority: 4
+    display_name: "&a&lYour Profile"
+    lore:
+      - "&7View your stats, rank, balance & playtime."
+      - "&e➜ Click to View Profile"
+    left_click_commands:
+      - "[player] profile"
+
+  close:
+    material: BARRIER
+    slot: 26
+    priority: 5
+    display_name: "&c&lClose Menu"
+    left_click_commands:
+      - "[close]"

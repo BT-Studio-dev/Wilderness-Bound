@@ -1,0 +1,40 @@
+# ==========================================================
+#  Wilderness Bound — GrimAC Configuration (Paper 26.3)
+#  #1 Open-Source Predictive Packet Anticheat (Reach, KillAura,
+#  Hitboxes, Speed, Fly, Timer, Scaffold, BadPackets)
+#  GitHub: https://github.com/GrimAnticheat/Grim (200 OK)
+#  Punishments are configured in plugins/GrimAC/punishments.yml
+# ==========================================================
+alerts:
+  print-to-console: true
+  proxy:
+    send: false
+    receive: false
+
+verbose:
+  print-to-console: false
+
+check-for-updates: true
+
+client-brand:
+  ignored-clients:
+    - "^vanilla$"
+    - "^fabric$"
+    - "^quilt$"
+    - "^lunarclient:v\\d+\\.\\d+\\.\\d+-\\d{4},(?:fabric|forge)$"
+    - "^Feather Fabric$"
+    - "^labymod$"
+  disconnect-blacklisted-forge-versions: true
+
+messages:
+  alerts:
+    enabled: true
+    message: "&#2ECC71&lWB-Grim &8» &f%player% &7failed &c%check_name% &8(&7VL: %vl%&8)"
+    hover:
+      - "&7Check: &f%check_name%"
+      - "&7Description: &f%description%"
+      - "&7Client Version: &f%player_version%"
+      - "&7Brand: &f%brand%"
+      - "&7Ping: &a%ping%ms"
+      - ""
+      - "&eClick to teleport to player!"

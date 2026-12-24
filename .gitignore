@@ -1,0 +1,45 @@
+# Minecraft runtime & server worlds (keep repo clean)
+world/
+world_nether/
+world_the_end/
+world_lobby/
+world_*/
+logs/
+crash-reports/
+cache/
+libraries/
+versions/
+plugins/*.jar
+plugins/bStats/
+plugins/.paper-remapped/
+plugins/version_history.json
+paper.jar
+*.jar
+*.jar.original
+
+# Keep our tracked Wilderness Bound resource pack zip & emblem assets!
+!resource-pack/wilderness-bound-ranks.zip
+!assets/*.png
+
+# Runtime player/plugin data inside plugins/ (configs come from ./configs/)
+plugins/LuckPerms/*.db
+plugins/LuckPerms/*.db.*
+plugins/OpenEco/*.db
+plugins/OpenEco/*.db.*
+plugins/LibertyBans/*.db
+plugins/LibertyBans/*.db.*
+plugins/CoreProtect/database.db
+plugins/CoreProtect/database.db.*
+plugins/WildernessBoundCore/honeypots.yml
+plugins/WildernessBoundCore/data.yml
+plugins/TAB/users.yml
+plugins/FancyNpcs/data/
+
+# Local build/IDE/OS artifacts
+.gradle/
+plugins-src/*/build/
+plugins-src/*/.gradle/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

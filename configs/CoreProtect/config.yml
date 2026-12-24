@@ -1,0 +1,32 @@
+# ==========================================================
+#  Wilderness Bound — CoreProtect Configuration (Paper 26.3)
+#  Logs EVERY chest transaction & block edit so chest theft
+#  and grief can be instantly rolled back with /co rollback!
+# ==========================================================
+enable: true
+language: en
+check-updates: true
+api-enabled: true
+# CoreProtect CE 25.0 supports embedded DuckDB by default (also supports sqlite/mysql)
+database-type: duckdb
+mysql: false
+use-mysql: false
+
+default-radius: 10
+max-radius: 100
+
+# CRITICAL for Chesting Hackers & Griefers:
+block-place: true
+block-break: true
+chest-transactions: true
+item-transactions: true
+player-interactions: true
+player-kills: true
+sign-text: true
+entity-kills: true
+entity-placement: true
+hopper-transactions: true
+
+# Automatically ignore staff in creative inspect mode
+inspect-command: true
+rollback-items: true

@@ -1,0 +1,53 @@
+# ==========================================================
+#  Wilderness Bound — GriefPrevention Configuration (Paper 26.3)
+#  Player Land Claims & Anti-Griefing for Wilderness Bound
+# ==========================================================
+GriefPrevention:
+  Claim:
+    WorldFlags:
+      World:
+        ClaimsEnabled: true
+    Blocks:
+      Claims:
+        initialBlocks: 200
+        AccruedBlocksPerHour: 100
+        MaxAccruedBlocks: 80000
+        MinSize: 10
+        MaxDepth: 0
+        MinSeparation: 0
+    MaxClaimsPerPlayer: 15
+    ExtendIntoGroundDistance: 5
+    CreativeRules: false
+    SurvivalRules: true
+    RequireClaimsForOres: false
+    PreventTheft: true
+    PreventCreatures: true
+    PreventPvP: false
+    PreventPlayerDamage: false
+  General:
+    ClaimMode:
+      SurvivalWorld: Survival
+      NetherWorld: Survival
+      EndWorld: Survival
+    SeaLevelOverride: 0
+    BlockLandExplosions: true
+    BlockSurfaceExplosions: false
+    BlockWildernessCreeperExplosions: true
+    FireSpreadsInClaims: false
+    FireDamagesClaims: false
+    DropsClaimBlocks: false
+    InvestigationTool: STICK
+  Spam:
+    enabled: true
+    loginCooldownSeconds: 5
+    loginMessageCooldownSeconds: 15
+    warnOnBan: true
+  PVP:
+    protectFreshSpawns: true
+    preventCombatLogout: true
+    combatLogoutCommandSwitchesEnabled: true
+    combatLogoutPunishment: true
+    combatLogoutItemDrops: true
+  Blocks:
+    BlockLandExplosions: true
+    LightningSpreadsFire: false

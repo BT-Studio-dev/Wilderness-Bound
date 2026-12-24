@@ -1,0 +1,58 @@
+# ==========================================================
+#  Wilderness Bound — SupremeTags Configuration (CraftedCroix Video 3)
+#  100% Free Modrinth edition (Paper 26.3 + NBT-API + PAPI)
+# ==========================================================
+config-version: 2
+
+# IMPORTANT (Video 3): Leave blank so players with no tag show NO "None" and NO double space!
+none-output: " "
+
+# GUI Appearance (Wilderness Bound Forest Emerald Theme)
+gui:
+  title: "&#2ECC71&lWilderness Bound &8| &7Player Tags"
+  layout-type: BORDER
+  rows: 4
+  glow-selected-tag: true
+  fill-empty-slots: true
+  fill-item: BLACK_STAINED_GLASS_PANE
+  close-button:
+    enabled: true
+    slot: 31
+    material: BARRIER
+    name: "&c&lClose Menu"
+  clear-tag-button:
+    enabled: true
+    slot: 30
+    material: LIME_DYE
+    name: "&a&lClear Active Tag"
+    lore:
+      - "&7Click to remove your current tag."
+
+# Tag animation speed in ticks (20 ticks = 1 second)
+animated-tag-speed: 10
+
+# Economy integration for buyable tags (Trailblazer, Wildfire, etc.)
+economy:
+  enabled: true
+  currency-symbol: "$"
+
+# Personal custom tags (players can create their own tags)
+personal-tags:
+  enabled: true
+  max-length: 16
+  replace-format: " &8[&f%tag%&8]"
+  banned-words:
+    - admin
+    - owner
+    - moderator
+    - staff
+    - console
+    - hack
+    - cheat
+    - dox
+    - ip
+    - ddos
+    - scam
+
+# Chat / Tablist formatting notes:
+# Put "%supremetags_tag%" right after "&r" in LPC config.yml and TAB groups.yml.

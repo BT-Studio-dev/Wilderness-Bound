@@ -1,0 +1,46 @@
+# ==========================================================
+#  Wilderness Bound — Shop Category: Farming & Drops
+# ==========================================================
+pages:
+  Page_1:
+    Items:
+      Wheat:
+        material: WHEAT
+        buy: 8.0
+        sell: 3.0
+        slot: 10
+      Carrot:
+        material: CARROT
+        buy: 8.0
+        sell: 3.0
+        slot: 11
+      Potato:
+        material: POTATO
+        buy: 8.0
+        sell: 3.0
+        slot: 12
+      Golden_Carrot:
+        material: GOLDEN_CARROT
+        buy: 28.0
+        sell: 9.0
+        slot: 13
+      Cooked_Beef:
+        material: COOKED_BEEF
+        buy: 10.0
+        sell: 3.5
+        slot: 14
+      Leather:
+        material: LEATHER
+        buy: 15.0
+        sell: 5.0
+        slot: 15
+      Bone:
+        material: BONE
+        buy: 8.0
+        sell: 2.5
+        slot: 16
+      Gunpowder:
+        material: GUNPOWDER
+        buy: 18.0
+        sell: 6.0
+        slot: 22

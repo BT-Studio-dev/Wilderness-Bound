@@ -1,0 +1,19 @@
+# ==========================================================
+#  Wilderness Bound — AuthMe Reloaded English Messages
+#  Loaded from plugins/AuthMe/messages/messages_en.yml
+# ==========================================================
+language: en
+
+login:
+  - ""
+  - "&#2ECC71&l🌿 WILDERNESS BOUND LOGIN"
+  - "&7Please log in using: &a/login <password>"
+  - ""
+
+registration:
+  - ""
+  - "&#2ECC71&l🌿 WELCOME TO WILDERNESS BOUND!"
+  - "&7Please register using: &a/register <password> <password>"
+  - ""
+
+welcome: "&#2ECC71🌿 &7Successfully logged in. Welcome back to &aWilderness Bound&7!"

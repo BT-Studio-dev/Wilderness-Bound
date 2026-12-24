@@ -1,0 +1,89 @@
+# ==========================================================
+#  Wilderness Bound — SupremeTags Tags (CraftedCroix Video 3)
+#  Notice leading space inside each tag so players WITHOUT a tag
+#  never get an awkward double-space in chat or tablist!
+# ==========================================================
+tags:
+  wanderer:
+    enabled: true
+    category: default
+    permission: supremetags.tag.wanderer
+    description: "&7A humble traveler of the Wilderness."
+    item: OAK_SAPLING
+    cost: 0
+    tag:
+      - " &8[&#2ECC71&lWanderer&8]"
+
+  woodsman:
+    enabled: true
+    category: default
+    permission: supremetags.tag.woodsman
+    description: "&7Guardian of the deep spruce forest."
+    item: SPRUCE_LOG
+    cost: 150
+    tag:
+      - " &8[&#1E8449🌲 Woodsman&8]"
+
+  ranger:
+    enabled: true
+    category: wilderness
+    permission: supremetags.tag.ranger
+    description: "&7Swift scout of the untamed hills."
+    item: BOW
+    cost: 250
+    tag:
+      - " &8[&#27AE60🏹 Ranger&8]"
+
+  hunter:
+    enabled: true
+    category: wilderness
+    permission: supremetags.tag.hunter
+    description: "&7Fearless tracker of night beasts."
+    item: IRON_SWORD
+    cost: 300
+    tag:
+      - " &8[&#E67E22⚔ Hunter&8]"
+
+  miner:
+    enabled: true
+    category: wilderness
+    permission: supremetags.tag.miner
+    description: "&7Delver of deep caverns and emerald veins."
+    item: IRON_PICKAXE
+    cost: 300
+    tag:
+      - " &8[&#95A5A6⛏ Miner&8]"
+
+  trailblazer:
+    enabled: true
+    category: premium
+    permission: supremetags.tag.trailblazer
+    description: "&6A golden pioneer of Wilderness Bound."
+    item: EMERALD
+    cost: 750
+    tag:
+      - " &8[&#D4AF37✦ Trailblazer&8]"
+
+  wildfire:
+    enabled: true
+    category: animated
+    permission: supremetags.tag.wildfire
+    description: "&dAnimated glowing flame of the wild."
+    item: BLAZE_POWDER
+    cost: 1200
+    animated: true
+    tag:
+      - " &8[&#FF6B35&l🔥 Wildfire&8]"
+      - " &8[&#F7C548&l🔥 Wildfire&8]"
+      - " &8[&#2ECC71&l🔥 Wildfire&8]"
+      - " &8[&#82E0AA&l🔥 Wildfire&8]"
+
+  founder:
+    enabled: true
+    category: staff
+    permission: supremetags.tag.founder
+    description: "&2The founder of Wilderness Bound."
+    item: NETHER_STAR
+    cost: 0
+    tag:
+      - " &8[&#2ECC71&l👑 Founder&8]"

@@ -1,0 +1,65 @@
+# ==========================================================
+#  Wilderness Bound — LibertyBans Configuration (Paper 26.3)
+#  Best open-source Paper 26.3 Ban, Mute, Warn, Kick & Alt-Block Plugin
+#  GitHub: https://github.com/A248/LibertyBans (200 OK)
+# ==========================================================
+lang-file: en
+
+date-formatting:
+  format: "dd/MM/yyyy kk:mm"
+  timezone: "UTC"
+
+reasons:
+  enable-tab-completion: true
+  reasons:
+    - chest_hack: "Chest Hacking (ChestESP / ChestStealer / Illegal Chest Reach)"
+    - xray: "X-Ray / Illegal Storage ESP Modification"
+    - killaura: "Unfair Combat Advantages (KillAura / Reach / GrimAC)"
+    - fly: "Illegal Movement Modifications (Fly / Speed / NoFall)"
+    - freecam: "Illegal Freecam / Base Finder Modification"
+    - griefing: "Griefing / Theft (Rolled back via CoreProtect)"
+    - toxicity: "Harassment / Toxic Behavior"
+
+enforcement:
+  alts:
+    enabled: true
+    auto-ban-on-ip-ban: true
+    notify-staff-on-join: true
+    strictness: NORMAL
+
+commands:
+  enable-tab-completion: true
+  use-composite-victims-by-default: false
+  blame-shows-active-only: true
+  show-applicable-for-history: true
+  aliases:
+    - ban
+    - tempban
+    - ipban
+    - ban-ip:ipban
+    - mute
+    - tempmute
+    - ipmute
+    - warn
+    - ipwarn
+    - kick
+    - unban
+    - unbanip
+    - unmute
+    - unmuteip
+    - unwarn
+    - unwarnip
+    - banlist
+    - mutelist
+    - history
+    - warns
+    - blame
+    - alts
+    - accounthistory
+
+platforms:
+  game-servers:
+    use-plugin-messaging: false
+  proxies:
+    multiple-proxy-instances: false
+    enforce-server-switch: true

@@ -1,0 +1,13 @@
+# ==========================================================
+#  Wilderness Bound — ViaBackwards Configuration (Paper 26.3)
+#  Works alongside ViaVersion so 1.20.x–1.21.x players can join Paper 26.3
+# ==========================================================
+check-for-updates: true
+send-supported-versions: false
+block-unsupported-versions: false
+block-unsupported-servers: false
+suppress-emulation-errors: true
+add-custom-enchants-to-1_13-view: true
+fix-low-snow-grass-height: false
+hide-scoreboard-numbers: false
+nms-player-ticking: true

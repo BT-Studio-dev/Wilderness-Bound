@@ -1,0 +1,67 @@
+# ==========================================================
+#  Wilderness Bound — EssentialsX Configuration (Paper 26.3)
+# ==========================================================
+ops-name-color: '4'
+nickname-prefix: '~'
+max-nick-length: 15
+change-displayname: true
+add-prefix-suffix: false
+max-fly-speed: 1.0
+max-walk-speed: 1.0
+teleport-safety: true
+teleport-cooldown: 3
+teleport-invulnerability: 4
+heal-cooldown: 60
+default-stack-size: 64
+starting-balance: 250.00
+starting-balance-currency-symbol: '$'
+starting-balance-currency-symbol-suffix: false
+
+spawn:
+  world: world_lobby
+  respawn-at-home: false
+  respawn-at-bed: true
+  respawn-at-anchor: true
+
+teleport:
+  safety: true
+  cooldown: 3
+  invulnerability: 4
+  cancel-on-move: false
+
+tpa:
+  cancel: 120
+  cooldown: 30
+
+homes:
+  max-homes:
+    default: 3
+    explorer: 5
+    vip: 10
+    moderator: 15
+    admin: 25
+    owner: unlimited
+  default-visit-message: '&#2ECC71🌿 Welcome home, &a%player%&7!'
+
+warps:
+  default-permission: false
+  per-warp-permission: false
+  list-delimiter: ", "
+  welcome-to-new-world: false
+
+kits:
+  starter:
+    delay: -1
+    items:
+      - stone_sword 1
+      - stone_pickaxe 1
+      - stone_axe 1
+      - oak_log 16
+      - cooked_beef 16
+      - bread 16
+      - torch 32
+
+world-change-messages: false
+private-messages:
+  enabled: true
+  message-format: "&8[&d%from% &8-> &d%to%&8] &7%message%"

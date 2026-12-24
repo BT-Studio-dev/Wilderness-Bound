@@ -1,0 +1,43 @@
+# ==========================================================
+#  Wilderness Bound — WorldGuard Configuration (Paper 26.3)
+# ==========================================================
+config-version: 3
+op-permissions: true
+use-creature-spawn-event: true
+disable-enderpearl-teleport-during-throw: true
+disable-enderpearl-teleport-off-world: true
+block-enderpearl-outside-border: true
+fake-player-build: true
+fake-player-interact: true
+simulation:
+  disable-grass-growth: false
+  disable-mushroom-spread: false
+  disable-spreadable-block-spread: false
+  disable-soil-dehydration: false
+  disable-snow-formation: false
+  disable-ice-formation: false
+  disable-leaf-decay: false
+  disable-vine-growth: false
+  disable-snow-melting: false
+  disable-ice-melting: false
+  disable-weather-condition: false
+  disable-thunder: false
+  disable-lightning-strike: false
+chest-protection:
+  enable: true
+  disable-off-check: false
+regions:
+  use-creature-spawn-event: true
+  high-frequency-flags: false
+  wand-item: minecraft:wooden_axe
+  max-claim-volume: 100000
+  max-region-count-per-player:
+    default: 20
+  disable-bypass-perms: false
+  set-parent-on-claim: wilderness_claims
+  claim-only-inside-existing-regions: false
+  remove-mob-with-owner: false
+  disable-legacy-mob-behavior: false
+announcements:
+  broadcast:
+    - '&aRegion &e%id% &acreated by &e%player%'

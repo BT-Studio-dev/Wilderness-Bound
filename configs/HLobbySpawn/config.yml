@@ -1,0 +1,57 @@
+# ==========================================================
+#  Wilderness Bound — HLobbySpawn Configuration (Paper 26.3)
+#  Dedicated Lobby / Hub Spawn Controller
+# ==========================================================
+config-version: 1
+
+spawn:
+  world: world_lobby
+  x: 0.5
+  y: 65.0
+  z: 0.5
+  yaw: 180.0
+  pitch: 0.0
+
+teleport:
+  on-first-join: true
+  on-join: true
+  on-respawn: true
+  on-void: true
+  void-y-threshold: 0.0
+
+welcome:
+  title:
+    enabled: true
+    main-title: "&#2ECC71&lWILDERNESS BOUND"
+    subtitle: "&7Welcome back, &a%player%&7!"
+    fade-in: 10
+    stay: 60
+    fade-out: 20
+  first-join-title:
+    enabled: true
+    main-title: "&#2ECC71&lWILDERNESS BOUND"
+    subtitle: "&aWelcome to the Wilderness, &l%player%&a!"
+    fade-in: 10
+    stay: 80
+    fade-out: 20
+  actionbar:
+    enabled: true
+    text: "&#2ECC71🌿 &7Welcome to &aWilderness Bound&7! Balance: &a$%vault_eco_balance_fixed%"
+  bossbar:
+    enabled: true
+    text: "&#2ECC71&lWILDERNESS BOUND &8» &7Use the &aCompass &7or &a/warp survival &7to begin!"
+    color: GREEN
+    style: SOLID
+  sound:
+    enabled: true
+    name: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 1.4
+
+messages:
+  spawn-teleported: "&#2ECC71🌿 &7Teleported to the &aWilderness Bound Lobby&7!"
+  cooldown-message: "&cPlease wait %time%s before teleporting to spawn again."
+  spawn-cooldown-seconds: 3
+  custom-join-message: "&8[&a+&8] &#2ECC71%player% &7entered Wilderness Bound!"
+  custom-quit-message: "&8[&c-&8] &7%player% &7left Wilderness Bound."
+  disable-vanilla-join-quit: true

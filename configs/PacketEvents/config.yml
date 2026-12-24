@@ -1,0 +1,13 @@
+# ==========================================================
+#  Wilderness Bound — PacketEvents Configuration (Paper 26.3)
+# ==========================================================
+check-for-updates: true
+debug: false
+data-filtering:
+  enabled: true
+  block-per-second: 500
+  max-nbt-bytes: 65536
+  max-string-length: 32767
+  cancel-packets: false
+  kick-player: false
+  print-to-console: true

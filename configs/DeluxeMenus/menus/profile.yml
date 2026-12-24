@@ -1,0 +1,55 @@
+# ==========================================================
+#  Wilderness Bound — Player Profile & Stats GUI
+# ==========================================================
+menu_title: "&#2ECC71&lWilderness Bound &8| &7Your Profile"
+open_command:
+  - profile
+  - statsgui
+size: 27
+
+items:
+  player_info:
+    material: PLAYER_HEAD
+    slot: 11
+    priority: 1
+    display_name: "&#2ECC71&l%player%"
+    lore:
+      - "&8&m------------------------"
+      - "&7Rank: &r%luckperms_prefix%"
+      - "&7Tag: &r%supremetags_tag%"
+      - "&7Balance: &a$%vault_eco_balance_fixed%"
+      - "&7Ping: &a%ping%ms"
+      - "&8&m------------------------"
+
+  combat_stats:
+    material: DIAMOND_SWORD
+    slot: 13
+    priority: 2
+    display_name: "&#E74C3C&lCombat Stats"
+    lore:
+      - "&8&m------------------------"
+      - "&7⚔ Kills: &c%statistic_player_kills%"
+      - "&7☠ Deaths: &d%statistic_deaths%"
+      - "&7⌚ Playtime: &e%statistic_time_played_days%d %statistic_time_played_hours%h"
+      - "&8&m------------------------"
+
+  quick_actions:
+    material: EMERALD
+    slot: 15
+    priority: 3
+    display_name: "&#D4AF37&lQuick Actions"
+    lore:
+      - "&7• Click to toggle your Animated Scoreboard (/sb)"
+      - "&7• Use /tags to switch your Player Tag"
+      - "&7• Use /shop to open the Money Shop"
+    left_click_commands:
+      - "[player] sb"
+      - "[close]"
+
+  back:
+    material: ARROW
+    slot: 22
+    priority: 4
+    display_name: "&a« Back to Navigator"
+    left_click_commands:
+      - "[player] navigator"

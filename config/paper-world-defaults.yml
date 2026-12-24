@@ -1,0 +1,304 @@
+# ==========================================================
+#  Wilderness Bound — Paper World Defaults (Paper 26.3)
+#  Includes Built-In Anti-XRay (Engine Mode 2 + Ancient Debris!)
+# ==========================================================
+_version: 31
+anticheat:
+  anti-xray:
+    enabled: true
+    engine-mode: 2
+    hidden-blocks:
+      - copper_ore
+      - deepslate_copper_ore
+      - gold_ore
+      - deepslate_gold_ore
+      - iron_ore
+      - deepslate_iron_ore
+      - coal_ore
+      - deepslate_coal_ore
+      - lapis_ore
+      - deepslate_lapis_ore
+      - mossy_cobblestone
+      - obsidian
+      - chest
+      - diamond_ore
+      - deepslate_diamond_ore
+      - redstone_ore
+      - deepslate_redstone_ore
+      - clay
+      - emerald_ore
+      - deepslate_emerald_ore
+      - ender_chest
+      - ancient_debris
+      - nether_gold_ore
+      - nether_quartz_ore
+      - debris
+    lava-obscures: false
+    max-block-height: 64
+    replacement-blocks:
+      - stone
+      - oak_planks
+      - deepslate
+      - tuff
+      - granite
+      - diorite
+      - andesite
+    update-radius: 2
+    use-permission: false
+  obfuscation:
+    items:
+      hide-itemmeta: false
+      hide-itemmeta-with-visual-effects: false
+chunks:
+  auto-save-interval: default
+  entity-per-chunk-save-limit:
+    experience_orb: 16
+    snowball: 8
+    ender_pearl: 8
+    arrow: 8
+    fireball: 8
+    small_fireball: 8
+    dragon_fireball: 3
+    potion: 8
+    llama_spit: 8
+    trident: 8
+    skeleton_arrow: 8
+    creeper_arrow: 8
+    egg: 8
+    fireball_large: 4
+  delay-chunk-unloads-by: 10s
+  entity-chunk-slice-inactivity-inactivation-time: 4.0s
+  entity-chunk-slice-max-chunk-age: 8.0s
+  fixed-chunk-inhabited-time: -1
+  flush-regions-on-save: false
+  max-auto-save-chunks-per-tick: 24
+  prevent-moving-into-unloaded-chunks: false
+entity-activation-range:
+  animals: 32
+  flying-monsters: 32
+  misc: 16
+  monsters: 32
+  raiders: 48
+  water: 16
+  villagers: 32
+  wake-up-inactive:
+    animals-every: 1200
+    animals-for: 100
+    monsters-every: 400
+    monsters-for: 100
+    villagers-every: 600
+    villagers-for: 100
+    flying-monsters-every: 200
+    flying-monsters-for: 100
+    villager-trade-every: 200
+    villager-trade-for: 100
+entities:
+  armor-stands:
+    do-entity-collision-loot: false
+    tick: true
+  behavior:
+    allow-spider-world-border-climbing: false
+    baby-zombie-movement-modifier: 0.5
+    disable-chest-cat-detection: false
+    disable-creeper-lingering-effect: false
+    disable-player-crits: false
+    door-breaking-difficulty:
+      husk:
+        - HARD
+      vindicator:
+        - NORMAL
+        - HARD
+      zombie:
+        - HARD
+      zombie_villager:
+        - HARD
+      zombified_piglin:
+        - HARD
+    ender-dragons-death-always-places-dragon-egg: false
+    experience-orb-max-value: -1
+    experience-orb-merge-max-value: -1
+    mobs-can-always-pick-up-loot:
+      zombies: false
+      skeletons: false
+    nerf-pigmen-from-nether-portals: false
+    only-merge-items-horizontally: false
+    parrots-are-unaffected-by-player-movement: false
+    phantoms-do-not-spawn-on-creative-players: true
+    phantoms-only-attack-insomniacs: true
+    phantoms-spawn-attempt-seconds: 1200
+    phantoms-spawn-min-seconds: 1200
+    phantoms-spawn-max-seconds: 86400
+    piglins-guard-chests: true
+    player-insomnia-start-ticks: 72000
+    should-remove-dragon: false
+    zombie-villager-infection-chance: default
+    zombies-target-turtle-eggs: true
+  spawning:
+    despawn-ranges:
+      ambient:
+        hard: 128
+        soft: 32
+      axolotls:
+        hard: 128
+        soft: 32
+      creature:
+        hard: 128
+        soft: 32
+      misc:
+        hard: 128
+        soft: 32
+      monster:
+        hard: 128
+        soft: 32
+      underground_water_creature:
+        hard: 128
+        soft: 32
+      water_ambient:
+        hard: 64
+        soft: 32
+      water_creature:
+        hard: 128
+        soft: 32
+    experience-orbs:
+      always-tick: false
+      flush-by-water: false
+    per-player-mob-spawns: true
+    non-player-arrow-despawn-rate: 1200
+    creative-arrow-despawn-rate: 1200
+    iron-golems-can-spawn-in-air: false
+    count-all-mobs-for-spawning: false
+    despawn-end-crystals-on-attack: false
+    alt-item-despawn-rate:
+      enabled: false
+      items:
+        cobblestone: 300
+    monster-spawn-max-light-level: default
+    slime-spawn-height:
+      slime-chunk:
+        maximum: 40.0
+        minimum: 0.0
+      swamp-biome:
+        maximum: 70.0
+        minimum: 50.0
+  sniffer:
+    aged-chance: 0.1
+    hatch-time: 24000
+    boost-time: 48000
+environment:
+  disable-explosion-knockback: false
+  disable-ice-and-snow: false
+  disable-thunder: false
+  fire-tick-delay: 30
+  frosted-ice:
+    delay:
+      max: 40
+      min: 20
+    enabled: true
+  generate-flat-bedrock: false
+  nether-ceiling-void-damage-height: disabled
+  optimize-explosions: false
+  portal-create-around-player: true
+  portal-search-radius: 128
+  portal-search-vanilla-scaler: true
+  treasure-maps:
+    enabled: true
+    find-already-discovered:
+      loot-treasure-maps: false
+      village-maps: false
+  water-over-lava-flow-speed: 5
+fishing-time-range:
+  Maximum: 600
+  Minimum: 100
+fixes:
+  disable-unloaded-chunk-enderpearl-exploit: true
+  falling-block-height-nerf: 0
+  fix-climbing-bypassing-cramming-rule: false
+  fix-items-merging-through-walls: false
+  prevent-tnt-from-moving-in-water: false
+  split-overstacked-loot: true
+  tnt-entity-height-nerf: 0
+  fix-zero-tick-instant-grow: true
+  prevent-permanent-block-break-exploits: false
+hopper:
+  cooldown-when-full: true
+  disable-move-event: false
+  ignore-occluding-blocks: false
+lootables:
+  auto-replenish: false
+  auto-replenish-max-per-player: -1
+  auto-replenish-min-seconds: 3600
+  max-refills: -1
+  refresh-min: 12h
+  refresh-max: 2d
+maps:
+  item-frame-cursor-limit: 128
+  item-frame-cursor-update-interval: 10
+max-growth-height:
+  bamboo:
+    max: 16
+    min: 11
+  cactus: 3
+  reeds: 3
+misc:
+  allow-remote-end-erasure: false
+  disable-end-credits: false
+  disable-relative-projectile-velocity: false
+  disable-sprint-interruption-on-attack: false
+  legacy-ender-pearl-behavior: false
+  max-leash-distance: 10.0
+  redstone-implementation: VANILLA
+  show-sign-click-command-failure-msgs-to-player: false
+  update-pathfinding-on-block-update: true
+scoreboards:
+  allow-crafting-item-stack-size-overrides: true
+  allow-vanilla-scoreboard-values: false
+  use-vanilla-world-scoreboard-name-coloring: false
+spawn:
+  allow-using-signs-inside-spawn-protection: false
+tick-rates:
+  behavior:
+    villager:
+      validatenearbypoi: -1
+  container-update: 1
+  grass-spread: 1
+  mob-spawns: 1
+  sensor:
+    villager:
+      secondarypoisensor: 40
+      nearestbedsensor: 40
+      villagerbabiessensor: 40
+      playersensor: 40
+      nearestlivingentitysensor: 40
+  wet-tick-rate: 1
+unsupported-settings:
+  disable-world-ticking-when-empty: false
+  fix-invulnerable-end-crystal-exploit: true
+  allow-leashing-undead-horse: false
+  disable-throttle-on-chunk-inactive: false
+  light-queue-size: 20
+world-max-entity-size:
+  armor_stand: 16
+  arrow: 16
+  boat: 16
+  end_crystal: 16
+  ender_pearl: 16
+  experience_orb: 16
+  fireball: 16
+  small_fireball: 16
+  dragon_fireball: 16
+  egg: 16
+  snowball: 16
+  potion: 16
+  trident: 16
+  painting: 16
+  lightning_bolt: 16
+  leash_knot: 16
+  llama_spit: 16
+  minecart: 16
+  minecart_chest: 16
+  minecart_furnace: 16
+  minecart_hopper: 16
+  minecart_tnt: 16
+  minecart_mob_spawner: 16
+  primed_tnt: 16
+  falling_block: 16

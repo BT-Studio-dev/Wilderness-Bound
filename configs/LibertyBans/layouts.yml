@@ -1,0 +1,60 @@
+# ==========================================================
+#  Wilderness Bound — LibertyBans Messages & Ban Screens
+#  Includes Chest-Hacker / ChestESP / X-Ray ban presets!
+# ==========================================================
+layouts:
+  ban:
+    perma:
+      - "&8&m---------------------------------------------"
+      - "&#2ECC71&l🌿 WILDERNESS BOUND &8— &c&lBANNED"
+      - ""
+      - "&7You have been permanently banned."
+      - "&7Reason: &f%REASON%"
+      - "&7Staff: &a%OPERATOR%"
+      - "&7Appeal at: &fdiscord.gg/wildernessbound"
+      - "&8&m---------------------------------------------"
+    temp:
+      - "&8&m---------------------------------------------"
+      - "&#2ECC71&l🌿 WILDERNESS BOUND &8— &c&lTEMP BAN"
+      - ""
+      - "&7You are banned for: &e%DURATION%"
+      - "&7Expires: &f%EXPIRATION%"
+      - "&7Reason: &f%REASON%"
+      - "&7Staff: &a%OPERATOR%"
+      - "&8&m---------------------------------------------"
+
+  mute:
+    temp:
+      - "&cYou are muted for &e%DURATION%&c. Reason: &f%REASON%"
+    perma:
+      - "&cYou are permanently muted. Reason: &f%REASON%"
+
+  warn:
+    temp:
+      - "&#E67E22⚠ WARNING &8| &7Reason: &f%REASON% &8| &7Expires: &e%EXPIRATION%"
+    perma:
+      - "&#E67E22⚠ WARNING &8| &7Reason: &f%REASON%"
+
+  kick:
+    normal:
+      - "&8&m---------------------------------------------"
+      - "&#2ECC71&l🌿 WILDERNESS BOUND &8— &c&lKICKED"
+      - ""
+      - "&7Reason: &f%REASON%"
+      - "&7You may reconnect shortly."
+      - "&8&m---------------------------------------------"
+
+# Staff broadcast notification format
+notifications:
+  broadcast: "&8[&c&lMOD&8] &a%OPERATOR% &7executed &c%TYPE% &7on &f%VICTIM% &8(&7%REASON%&8)"
+  alt-alert: "&8[&#E67E22⚠ ALTS&8] &f%PLAYER% &7joined on an IP associated with banned player &c%BANNED_PLAYER%&7!"
+
+# Quick Staff Ban Presets (use with /ban <player> #chest_hack)
+reasons:
+  chest_hack: "Chest Hacking (ChestESP / ChestStealer / Illegal Chest Reach)"
+  xray: "X-Ray / Illegal Storage ESP Modification"
+  killaura: "Unfair Combat Advantages (KillAura / Reach / GrimAC)"
+  fly: "Illegal Movement Modifications (Fly / Speed / NoFall)"
+  freecam: "Illegal Freecam / Base Finder Modification"
+  griefing: "Griefing / Theft (Rolled back via CoreProtect)"
+  toxicity: "Harassment / Toxic Behavior"

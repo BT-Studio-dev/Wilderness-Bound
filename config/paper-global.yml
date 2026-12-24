@@ -1,0 +1,101 @@
+# ==========================================================
+#  Wilderness Bound — Paper Global Configuration (Paper 26.3)
+# ==========================================================
+_version: 31
+block-updates:
+  disable-chorus-plant-updates: false
+  disable-mushroom-block-updates: false
+  disable-noteblock-updates: false
+  disable-tripwire-updates: false
+chunk-loading-basic:
+  player-max-chunk-generate-rate: -1.0
+  player-max-chunk-load-rate: 100.0
+  player-max-chunk-send-rate: 75.0
+chunk-system-io:
+  threads: -1
+collisions:
+  enable-player-collisions: true
+  send-full-pos-for-hard-colliding-entities: true
+commands:
+  suggest-player-names-when-null-tab-completions: true
+  time-affected-commands:
+    - spigot:restart
+    - restart
+console:
+  enable-brigadier-completions: true
+  enable-brigadier-highlighting: true
+  has-all-permissions: false
+item-validation:
+  book:
+    author: 8192
+    page: 16384
+    title: 8192
+  book-size:
+    page-max: 2560
+    total-multiplier: 0.98
+  display-name: 8192
+  lore-line: 8192
+  resolve-selectable-books: true
+ensure-default-permissions: true
+fixes:
+  allow-negative-y-block-states: true
+  disabling-footsteps: false
+  drop-overstacked-loot: true
+  fix-items-merging-through-walls: false
+  allow-unloaded-end-chunks: true
+  falling-block-height-nerf: 0
+  fix-curing-zombie-villager-discount-exploit: true
+  fix-entity-falling-block-chunk-portal-traversal: true
+  fix-tnt-duplication: false
+  prevent-tnt-from-moving-in-water: false
+  split-overstacked-loot: true
+lag-compensate-block-breaking: true
+logging:
+  deobfuscate-stacktraces: true
+  log-player-ip-addresses: true
+  use-rgb-for-named-text-colors: true
+messages:
+  no-permission: <red>I'm sorry, but you do not have permission to perform this command.
+  use-display-name-quit: true
+  kick:
+    authentication-servers-down: <lang:multiplayer.disconnect.authservers_down>
+    connection-throttle: Connection throttled! Please wait before reconnecting.
+    flying-player: Flying is not enabled on this server
+    flying-vehicle: Flying is not enabled on this server
+  no-permission-message: <red>You do not have permission to use this command on Wilderness Bound.
+server-name: Wilderness Bound
+spam-limiter:
+  incoming-packet-threshold: 300
+  recipe-spam-increment: 1
+  recipe-spam-limit: 20
+  tab-spam-increment: 1
+  tab-spam-limit: 500
+spark:
+  enable-immediately: false
+  enabled: true
+unsupported-settings:
+  allow-headless-pistons: false
+  allow-permanent-block-break-exploits: false
+  allow-piston-duplication: false
+  allow-unsafe-end-portal-teleportation: false
+  compression-format: ZLIB
+  perform-username-validation: true
+  skip-tripwire-hook-placement-validation: false
+  skip-vanilla-damage-tick-when-shield-blocked: false
+  update-equipment-on-player-actions: true
+scoreboards:
+  save-empty-scoreboard-teams: true
+  track-plugin-scoreboards: false
+watchdog:
+  early-warning-delay: 10000
+  early-warning-every: 5000
+proxies:
+  bungee-cord:
+    online-mode: true
+  proxy-protocol: false
+  velocity:
+    enabled: false
+    online-mode: true
+    secret: ''
+  velocity-proxy-protocol: false
+allow-unsigned-chat: true

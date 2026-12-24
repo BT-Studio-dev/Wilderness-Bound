@@ -1,0 +1,46 @@
+# ==========================================================
+#  Wilderness Bound — LPC (LuckPermsChatFormatter)
+#  Implements CraftedCroix Video 2 (Rank Icons) & Video 3 (SupremeTags)
+#  Note: server.properties MUST have enforce-secure-profile=false
+# ==========================================================
+
+# Default chat format:
+# [RankIcon Prefix] [SupremeTag] PlayerName » Message
+chat-format: "{prefix}&r%supremetags_tag%&r {username-color}{name}&8: {message-color}{message}"
+
+# Separate format inside the Lobby world
+world-formats:
+  world_lobby: "&8[&aLobby&8]&r {prefix}&r%supremetags_tag%&r {username-color}{name}&8: {message-color}{message}"
+
+# Group-specific chat formats & username colors
+group-formats:
+  owner: "{prefix}&r%supremetags_tag%&r &#2ECC71&l{name}&8: &f{message}"
+  admin: "{prefix}&r%supremetags_tag%&r &#E74C3C&l{name}&8: &f{message}"
+  moderator: "{prefix}&r%supremetags_tag%&r &#27AE60&l{name}&8: &f{message}"
+  helper: "{prefix}&r%supremetags_tag%&r &#34D399{name}&8: &f{message}"
+  builder: "{prefix}&r%supremetags_tag%&r &#E67E22{name}&8: &f{message}"
+  vip: "{prefix}&r%supremetags_tag%&r &#F1C40F{name}&8: &f{message}"
+  explorer: "{prefix}&r%supremetags_tag%&r &#82E0AA{name}&8: &f{message}"
+  default: "{prefix}&r%supremetags_tag%&r &f{name}&8: &7{message}"
+
+message-colors:
+  owner: "&f"
+  admin: "&f"
+  moderator: "&f"
+  helper: "&f"
+  builder: "&f"
+  vip: "&f"
+  explorer: "&f"
+  default: "&7"
+
+username-colors:
+  owner: "&#2ECC71&l"
+  admin: "&#E74C3C&l"
+  moderator: "&#27AE60&l"
+  helper: "&#34D399"
+  builder: "&#E67E22"
+  vip: "&#F1C40F"
+  explorer: "&#82E0AA"
+  default: "&f"
+
+enable-rgb-colors: true

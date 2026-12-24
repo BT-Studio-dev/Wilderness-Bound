@@ -1,0 +1,165 @@
+# ==========================================================
+#  Wilderness Bound — Spigot Configuration (Paper 26.3)
+# ==========================================================
+config-version: 12
+settings:
+  debug: false
+  sample-count: 12
+  player-shuffle: 0
+  user-cache-size: 1000
+  netty-threads: 4
+  attribute:
+    maxHealth:
+      max: 2048.0
+    movementSpeed:
+      max: 2048.0
+    attackDamage:
+      max: 2048.0
+  save-user-cache-on-stop-only: false
+  moved-wrongly-threshold: 0.0625
+  moved-too-quickly-threshold: 100.0
+  log-named-deaths: true
+  log-villager-deaths: true
+  below-zero-generation-in-existing-chunks: true
+  timeout-time: 60
+  restart-on-crash: true
+  restart-script: ./start.sh
+  bungeecord: false
+  sample-items-per-tick: 24
+  player-auto-save-rate: 6000
+  max-tnt-per-tick: 100
+  tnt-explosion-volume: 4.0
+  hunger:
+    jump-walk-exhaustion: 0.05
+    jump-sprint-exhaustion: 0.2
+    combat-exhaustion: 0.1
+    regen-exhaustion: 6.0
+    swim-multiplier: 0.01
+    sprint-multiplier: 0.1
+    other-multiplier: 0.0
+  max-tick-time:
+    tile: 50
+    entity: 50
+  zombie-aggressive-towards-villager: true
+  nerf-spawner-mobs: true
+  enable-spawn-limit: true
+  merge-radius:
+    item: 2.5
+    exp: 3.0
+  world-settings:
+    default:
+      seed-village: 10387312
+      seed-desert: 14357617
+      seed-igloo: 14357618
+      seed-jungle: 14357619
+      seed-swamp: 14357620
+      seed-monument: 10387313
+      seed-shipwreck: 165745295
+      seed-ocean: 14357621
+      seed-outpost: 165745296
+      seed-endcity: 10387313
+      seed-slime: 987234911
+      seed-nether: 30084232
+      seed-mansion: 10387319
+      seed-fossil: 14357921
+      seed-portal: 34222645
+      animal-spawning-range: 8
+      animal-spawning-range-min: 4
+      monster-spawn-range: 8
+      entity-activation-range:
+        animals: 32
+        monsters: 32
+        raiders: 48
+        misc: 16
+        water: 16
+        villagers: 32
+        flying-monsters: 32
+      entity-activation-range-players: 24
+      entity-tracking-range:
+        players: 48
+        animals: 48
+        monsters: 48
+        misc: 32
+        other: 64
+        display: 128
+      ticks-per:
+        hopper-transfer: 8
+        hopper-check: 1
+      hopper-amount: 1
+      hopper-can-chunk-load-tnt: false
+      hopper-can-move-items: true
+      max-entity-collisions: 2
+      dragon-death-sound-radius: 0
+      wither-spawn-sound-radius: 0
+      end-portal-sound-radius: 0
+      thunder-chance: 100000
+      grass-spread-tick-rate: 4
+      view-distance: default
+      simulation-distance: default
+      hanging-tick-frequency: 100
+      zombie-villager-infection-chance: -1
+      item-despawn-rate: 6000
+      arrow-despawn-rate: 1200
+      trident-despawn-rate: 1200
+      zombie-aggressive-towards-villager: true
+      nerf-spawner-mobs: true
+      enable-zombie-pigmen-portal-spawns: true
+      portal-create-radius: 16
+      portal-search-radius: 128
+      portal-force: default
+      villagers:
+        farm-golems: true
+        max-golems-per-village: 8
+        village-cap: true
+      mobs-tick-rates:
+        villager: 1
+      growth:
+        cactus-modifier: 100
+        cane-modifier: 100
+        wheat-modifier: 100
+        melon-modifier: 100
+        pumpkin-modifier: 100
+        mushroom-modifier: 100
+        beetroot-modifier: 100
+        carrot-modifier: 100
+        potato-modifier: 100
+        sapling-modifier: 100
+        netherwart-modifier: 100
+        vine-modifier: 100
+        cocoa-modifier: 100
+        bamboo-modifier: 100
+        sweetberry-modifier: 100
+        kelp-modifier: 100
+        twistingvines-modifier: 100
+        weepingvines-modifier: 100
+        cavevines-modifier: 100
+      enable-enderpearl-interop: true
+      enable-end-credits: true
+      unload-frozen-chunks: false
+      map-item-tracking: true
+      item-dirty-tick-rate: 20
+      nether-ceiling-void-damage-height: 127
+      disable-explosion-knockback: false
+      disable-ice-and-snow: false
+      disable-mob-ai: false
+      ignore-thunder: false
+      phantom-spawn-attempt-seconds: 1200
+      phantom-spawn-min-seconds: 1200
+      phantom-spawn-max-seconds: 86400
+      baby-zombie-movement-modifier: 0.5
+      experience-orb-merge-max-value: -1
+      mob-spawn-range: 6
+      structure-spawn-limits: true
+      worlds:
+        world_lobby:
+          disable-mob-ai: true
+          monster-spawn-range: 0
+          item-despawn-rate: 200
+          view-distance: 8
+          simulation-distance: 4
+advancements:
+  disable-saving: false
+  disabled:
+    - minecraft:story/disabled
+players:
+  disable-saving: false

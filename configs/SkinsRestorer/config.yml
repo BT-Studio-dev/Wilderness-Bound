@@ -1,0 +1,39 @@
+# ==========================================================
+#  Wilderness Bound — SkinsRestorer 15.12.7 (Paper 26.3)
+#  Restores Skins for Offline/Cracked & Online Players
+# ==========================================================
+SkinsRestorer:
+  SkinConfig:
+    ChangeCooldown: 30
+    SkinPermissions:
+      Enabled: false
+    DisableOnJoinSkins: false
+    ApplyForOfflineMode: true
+    ApplyForOnlineMode: true
+    AutoDownloadSkin: true
+    DefaultSkins:
+      Enabled: true
+      Names:
+        - "MHF_Wilderness"
+        - "MHF_Alex"
+        - "MHF_Steve"
+  Storage:
+    Database: SQLITE
+    MySQL:
+      Host: localhost
+      Port: 3306
+      Database: skinsrestorer
+      Username: root
+      Password: ""
+      SSL: false
+  Commands:
+    Enabled: true
+    SkinCommand: true
+    SkinsCommand: true
+  ErrorHandling:
+    MinSkinRequestInterval: 100
+    TimeOut: 10000
+  Updater:
+    CheckForUpdates: true
+  Metrics:
+    Enabled: true

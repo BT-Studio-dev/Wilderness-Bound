@@ -1,0 +1,20 @@
+# Wilderness Bound (Paper 26.3) — Direct Verified 200-OK Plugin URLs for "Upload from URL"
+# Format: <Save As Filename>  <Direct JAR Download URL>
+
+StopESP.jar                  https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar
+AntiXRAY.jar                 https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar
+ProtocolLib.jar              https://github.com/dmulloy2/ProtocolLib/releases/download/5.4.0/ProtocolLib.jar
+packetevents-spigot.jar      https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
+TAB.v6.3.0.jar               https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar
+PlaceholderAPI-2.12.3.jar    https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar
+SupremeTags-3.0.4.jar        https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar
+OpenEco.jar                  https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar
+LibertyBans.jar              https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar
+LibertyBans-1.2.0-M1.jar     https://github.com/A248/LibertyBans/releases/download/1.2.0-M1/LibertyBans_Release-1.2.0-M1.jar
+EssentialsX.jar              https://github.com/EssentialsX/Essentials/releases/download/2.22.1/EssentialsX-2.22.1.jar
+Vault.jar                    https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
+AuthMe-6.1.0-Paper.jar       https://github.com/AuthMe/AuthMeReloaded/releases/download/6.1.0/AuthMe-6.1.0-Paper.jar
+bluemap-5.31-paper.jar       https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v5.31/bluemap-5.31-paper.jar
+SkinsRestorer.jar            https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar
+Geyser-Spigot.jar            https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+floodgate-spigot.jar         https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot

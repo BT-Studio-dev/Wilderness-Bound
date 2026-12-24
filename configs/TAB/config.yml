@@ -1,0 +1,194 @@
+# ==========================================================
+#  Wilderness Bound — TAB Plugin Configuration (Paper 26.3)
+#  Includes ALL 5 CraftedCroix YouTube Tutorials:
+#   1. Animated Gradient Scoreboard (uC8HJOiiQDY)
+#   2. Rank Icons in Tab & Nametags (SwdAWUE18c4)
+#   3. SupremeTags Integration in Tab & Nametags (kAjdRzWNcPc)
+#   4. Animated RGB Tablist Header & Footer (HDxpVD3MRwk)
+#   5. Group-Based Tablist Sorting via LuckPerms (Q3MmPoklnQI)
+# ==========================================================
+
+compatibility:
+  allow-minimessage-tags: true
+  armordream: false
+  tablist-ping: true
+  use-type-if: true
+
+mysql:
+  enabled: false
+
+# ----------------------------------------------------------
+# VIDEO 4: Sleek Animated TABLIST Header & Footer
+# ----------------------------------------------------------
+header-footer:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+  header:
+    - "&8&m                                        &r"
+    - "%animation:tab_logo%"
+    - "%animation:top_info%"
+    - "&r"
+  footer:
+    - "&r"
+    - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
+    - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
+    - "&8&m                                        &r"
+  per-world:
+    world_lobby:
+      header:
+        - "&8&m                                        &r"
+        - "%animation:tab_logo%"
+        - "&a&lLOBBY HUB &8» &7%animation:top_info%"
+        - "&r"
+      footer:
+        - "&r"
+        - "&7ᴜꜱᴇ ᴛʜᴇ &aɴᴀᴠɪɢᴀᴛᴏʀ ᴄᴏᴍᴘᴀꜱ걹 &7ᴏʀ &a/ᴘʟᴀʏ"
+        - "&7ᴡᴇʙꜱᴛᴏʀᴇ &8: %animation:webstore_link%"
+        - "&7ᴅɪꜱᴄᴏʀᴅ &8: %animation:discord_link%"
+        - "&8&m                                        &r"
+
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+  multi-server: false
+
+yellow-number-in-tablist:
+  enabled: true
+  value: "%ping%"
+  disable-condition: '%world%=disabledworld'
+
+# ----------------------------------------------------------
+# VIDEO 1: Animated Gradient SCOREBOARD (TAB Plugin)
+# ----------------------------------------------------------
+scoreboard:
+  enabled: true
+  toggle-command: sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  use-numbers: false
+  static-number: 0
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    wilderness_survival:
+      title: "%animation:scoreboard_logo%"
+      display-condition: "%world%!=world_lobby"
+      lines:
+        - "%animation:bar%"
+        - "&7%localtime_time_simple_date_format_E% &8| &f%localtime_time%"
+        - "&r"
+        - "&#2ECC71&l%player%"
+        - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
+        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms_prefix%"
+        - "&r"
+        - "&#2ECC71&lꜱᴛᴀᴛꜱ"
+        - "&8┃ &7⚔ ᴋɪʟʟꜱ &8: &#FF5555%statistic_player_kills%"
+        - "&8┃ &7☠ ᴅᴇᴀᴛʜꜱ &8: &#C678DD%statistic_deaths%"
+        - "&8┃ &7⌚ ᴘʟᴀʏᴛɪᴍᴇ &8: &#D4AF37%statistic_time_played_days%ᴅ %statistic_time_played_hours%ʜ"
+        - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&r"
+        - "%animation:server_info%"
+        - "%animation:bar%"
+    wilderness_lobby:
+      title: "%animation:scoreboard_logo%"
+      display-condition: "%world%=world_lobby"
+      lines:
+        - "%animation:bar%"
+        - "&7%localtime_time_simple_date_format_E% &8| &f%localtime_time%"
+        - "&r"
+        - "&#2ECC71&l%player%"
+        - "&8┃ &7ʀᴀɴᴋ &8: &r%luckperms_prefix%"
+        - "&8┃ &7ᴛᴀɢ &8: &r%supremetags_tag%"
+        - "&r"
+        - "&#2ECC71&lꜱᴇʀᴠᴇʀ"
+        - "&8┃ &7ᴏɴʟɪɴᴇ &8: &#2ECC71%online%&8/&7100"
+        - "&8┃ &7ᴘɪɴɢ &8: &#2ECC71%ping%&7ᴍꜱ"
+        - "&8┃ &7✦ ʙᴀʟᴀɴᴄᴇ &8: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&r"
+        - "&7ᴘʟᴀʏ &8: &#2ECC71/warp survival"
+        - "%animation:server_info%"
+        - "%animation:bar%"
+
+numberformat:
+  enabled: false
+  scoreboard-type: INTEGER
+
+# ----------------------------------------------------------
+# NameTag formatting (Videos 2, 3, 4)
+# ----------------------------------------------------------
+nametag-format:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+  prefix: "%luckperms_prefix%&r "
+  name: "%player%"
+  suffix: "&r %supremetags_tag%"
+
+# ----------------------------------------------------------
+# VIDEO 5: Sorting Tablist by LuckPerms Group Permissions
+# ----------------------------------------------------------
+sorting:
+  enabled: true
+  sorting-types:
+    - "GROUPS:owner,admin,moderator,helper,builder,vip,explorer,default"
+    - "TAB_COMPLETION:owner,admin,moderator,helper,builder,vip,explorer,default"
+    - "ALPHABETICAL"
+  case-sensitive-sorting: false
+  placeholders-to-prevent:
+    - "%afk%"
+    - "%vanished%"
+    - "%staffvanish%"
+  assign-groups-by-permission: true
+  primary-group-finding-list:
+    - owner
+    - admin
+    - moderator
+    - helper
+    - builder
+    - vip
+    - explorer
+    - default
+  use-personnal-group-tracker: false
+
+tablist-objective:
+  enabled: false
+
+layout: {}
+
+scoreboard-teams:
+  enabled: true
+  enable-collision: false
+  invisible-nametags: false
+  can-see-friendly-invisibles: true
+  unlimited-nametag-prefix-suffix-mode:
+    enabled: false
+    disable-condition: '%world%=disabledworld'
+
+placeholder-output-replacements:
+  "%essentials_vanished%":
+    "yes": "&7[V] &r"
+    "no": ""
+  "%supremetags_tag%":
+    "None": ""
+
+placeholderapi-refresh:
+  default-refresh-interval: 1000
+  intervals:
+    "%player_ping%": 1000
+    "%vault_eco_balance_fixed%": 2000
+    "%statistic_player_kills%": 3000
+    "%statistic_deaths%": 3000
+    "%server_online%": 1000
+    "%localtime_time%": 5000
+
+placeholder-error-fixes:
+  "%player%": "player"
+  "%ping%": "ping"
+  "%online%": "online"
+  "%server_online%": "online"
+  "%luckperms-prefix%": "luckperms_prefix"
+  "%luckperms_prefix%": "luckperms_prefix"
+
+server-version-support:
+  1.21.11: true
+  26.1: true
+  26.2: true
+  26.3: true

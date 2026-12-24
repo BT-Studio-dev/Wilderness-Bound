@@ -1,0 +1,32 @@
+# ==========================================================
+#  Wilderness Bound — Geyser-Spigot (Paper 26.3, Bedrock Crossplay)
+#  NOTE: Geyser 2.12.0+ is REQUIRED for Paper 26.3!
+# ==========================================================
+bedrock:
+  address: 0.0.0.0
+  port: 19132
+  clone-remote-port: false
+  motd1: "Wilderness Bound (Bedrock)"
+  motd2: "Survival, Lobby & Money Shop"
+  server-name: "Wilderness Bound"
+  compression-level: 6
+  enable-proxy-connections: false
+  mtu: 1400
+  validate-bedrock-login: true
+
+remote:
+  address: auto
+  port: 25565
+  auth-type: floodgate
+  use-proxy-protocol: false
+
+# Prefix for Bedrock/Floodgate players
+gameplay:
+  cache-packed-worlds: false
+  enable-custom-content: true
+  force-resource-packs: true
+  xbox-achievements-enabled: false
+  enable-esc-closing: true
+
+floodgate:
+  has-address: false

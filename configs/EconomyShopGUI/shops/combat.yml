@@ -1,0 +1,46 @@
+# ==========================================================
+#  Wilderness Bound — Shop Category: Combat & Armor
+# ==========================================================
+pages:
+  Page_1:
+    Items:
+      Iron_Sword:
+        material: IRON_SWORD
+        buy: 65.0
+        sell: 18.0
+        slot: 10
+      Diamond_Sword:
+        material: DIAMOND_SWORD
+        buy: 240.0
+        sell: 70.0
+        slot: 11
+      Bow:
+        material: BOW
+        buy: 55.0
+        sell: 15.0
+        slot: 12
+      Arrow:
+        material: ARROW
+        buy: 4.0
+        sell: 1.0
+        slot: 13
+      Shield:
+        material: SHIELD
+        buy: 45.0
+        sell: 12.0
+        slot: 14
+      Iron_Chestplate:
+        material: IRON_CHESTPLATE
+        buy: 140.0
+        sell: 40.0
+        slot: 15
+      Diamond_Chestplate:
+        material: DIAMOND_CHESTPLATE
+        buy: 380.0
+        sell: 110.0
+        slot: 16
+      Golden_Apple:
+        material: GOLDEN_APPLE
+        buy: 120.0
+        sell: 35.0
+        slot: 22

@@ -1,0 +1,22 @@
+# ==========================================================
+#  Wilderness Bound — FancyNpcs Configuration (Paper 26.3)
+#  Best packet-based NPC plugin for Paper 26.3!
+# ==========================================================
+config-version: 3
+
+# Automatically rotate NPCs to look at nearby players
+look-at-player: true
+look-at-player-distance: 10.0
+
+# Turn off vanilla collision & AI overhead (FancyNpcs uses zero-lag packets)
+collision-enabled: false
+show-in-tab: false
+
+# Interaction cooldown (ms) to prevent double-clicking shop/warp NPCs
+interaction-cooldown-ms: 500
+
+# Message when an NPC fails to load a skin
+skin-fetch-failed-message: false
+
+# Turn off bStats if desired
+metrics: true

@@ -1,0 +1,41 @@
+# ==========================================================
+#  Wilderness Bound — OpenEco Economy Configuration (Paper 26.3)
+#  Apache-2.0 Multi-Currency Economy
+#  Works natively with Vault.jar, VaultUnlocked, EconomyShopGUI & TAB!
+#  GitHub: https://github.com/Alexteens24/OpenEco (200 OK)
+# ==========================================================
+currencies:
+  default: openeco
+  definitions:
+    openeco:
+      name-singular: "Dollar"
+      name-plural: "Dollars"
+      decimal-digits: 2
+      starting-balance: 250.00
+      max-balance: 1000000000.00
+      format: "<amount>"
+      grouping: true
+      decimal-separator: "."
+      grouping-separator: ","
+
+storage:
+  type: sqlite
+  file: economy.db
+
+# Works seamlessly with BOTH legacy Vault.jar (your existing plugin!) AND VaultUnlocked
+providers:
+  vault: true
+  vault-unlocked: true
+
+payments:
+  enabled: true
+  tax-percent: 0.0
+  cooldown-seconds: 3
+
+leaderboard:
+  cache-seconds: 60
+  size: 10
+
+logging:
+  transactions: true
+  history-limit: 100

@@ -1,0 +1,12 @@
+# ==========================================================
+#  Wilderness Bound — DeluxeMenus Configuration (Paper 26.3)
+#  Powers Lobby Navigator, Player Profile & Staff Admin Panel
+# ==========================================================
+check_updates: true
+gui_menus:
+  lobby_navigator:
+    file: menus/lobby_navigator.yml
+  profile:
+    file: menus/profile.yml
+  admin_panel:
+    file: menus/admin_panel.yml

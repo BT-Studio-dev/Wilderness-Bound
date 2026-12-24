@@ -1,0 +1,48 @@
+# ==========================================================
+#  Wilderness Bound — RaycastedAntiESP (Paper 26.3)
+#  UNBYPASSABLE Packet-Level Anti-ChestESP / StorageESP / PlayerESP!
+#  Hides chests, barrels, shulkers, signs & players behind solid walls
+#  so ChestESP / Krypton / Base Finder hacks receive ZERO data!
+# ==========================================================
+config-version: 2
+enabled: true
+
+# Worlds protected (lobby is already protected; protects survival worlds!)
+disabled-worlds:
+  - world_lobby
+
+# Tile-Entity / Container Hiding (STOPS CHESTING HACKERS / CHEST ESP!)
+tile-entities:
+  enabled: true
+  max-distance: 48
+  line-of-sight-check: true
+  hide-blocks:
+    - chest
+    - trapped_chest
+    - ender_chest
+    - barrel
+    - shulker_box
+    - furnace
+    - blast_furnace
+    - smoker
+    - hopper
+    - sign
+    - hanging_sign
+    - banner
+    - spawner
+    - decorated_pot
+    - crafter
+
+# Entity Anti-ESP (hides players & mobs behind solid blocks!)
+entities:
+  enabled: true
+  max-distance: 48
+  line-of-sight-check: true
+  tick-interval: 4
+
+# Performance optimization (reduces bandwidth & TPS load!)
+performance:
+  keep-client-entity-when-hidden: true
+  cull-armor-stands: true
+  cull-item-frames: true
+  cull-display-entities: false

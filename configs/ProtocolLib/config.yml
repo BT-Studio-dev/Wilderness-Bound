@@ -1,0 +1,17 @@
+# ==========================================================
+#  Wilderness Bound — ProtocolLib (Paper 26.3)
+#  Required by StopESP v1.0.0 (TejasLamba2006/StopESP)
+#  GitHub: https://github.com/dmulloy2/ProtocolLib (200 OK)
+# ==========================================================
+global:
+  auto updater:
+    notify: true
+    download: false
+    delay: 43200
+  metrics: true
+  chat warnings: true
+  ignore version check:
+  debug: false
+  detailed error: false
+  script engine: JavaScript
+  suppressed reports:

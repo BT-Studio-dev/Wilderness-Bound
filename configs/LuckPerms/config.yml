@@ -1,0 +1,62 @@
+# ==========================================================
+#  Wilderness Bound — LuckPerms Configuration (Paper 26.3)
+# ==========================================================
+server: wilderness-bound
+storage-method: h2
+
+data:
+  address: jdbc:h2:./plugins/LuckPerms/luckperms-h2
+  username: sa
+  password: ""
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    connection-timeout: 5000
+    properties:
+      useUnicode: true
+      characterEncoding: utf8
+
+messaging-service: auto
+sync-minutes: -1
+watch-auto-files: true
+
+permissions:
+  apply-bukkit-child-permissions: false
+  apply-bukkit-default-permissions: true
+  apply-bukkit-attachment-permissions: true
+  apply-global: true
+  use-server-cache: true
+  use-virtual-server-cache: true
+  primary-group-calculation: parents-by-weight
+  attribute-based-primary-group-calculation: parents-by-weight
+  key-value-pair-primary-group-calculation: parents-by-weight
+  op-enable: true
+  op-permissions: true
+  op-parent-track: ""
+
+chat:
+  prefix-format: "<prefix>"
+  suffix-format: "<suffix>"
+  prefixes-in-combination: 3
+  suffixes-in-combination: 3
+  prefix-start-priority: 100
+  suffix-end-priority: 10
+  apply-prefixes-on-join: true
+  apply-suffixes-on-join: true
+
+vim-snipe-limit: 1000
+vim-snipe-time: 15000
+
+log-notifications:
+  log-entries: true
+  broadcast-log-entries: true
+  notify-auto-install-triggers: true
+
+commands-allow-op: true
+allow-op: true
+commands-hide-command-errors: false
+disable-server-selector: false
+include-global: true
+include-global-worlds: true
+resolve-command-selectors: true

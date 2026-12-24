@@ -1,0 +1,60 @@
+# ==========================================================
+#  Wilderness Bound — TAB Groups (Videos 2, 3, 4, 5)
+#  Controls Tablist prefix/suffix and Nametag prefix/suffix
+#  with LuckPerms Rank Icons + SupremeTags integration!
+# ==========================================================
+_owner:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#2ECC71&l%player%&r %supremetags_tag%"
+
+admin:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#E74C3C&l%player%&r %supremetags_tag%"
+
+moderator:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#27AE60&l%player%&r %supremetags_tag%"
+
+helper:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#34D399%player%&r %supremetags_tag%"
+
+builder:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#E67E22%player%&r %supremetags_tag%"
+
+vip:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#F1C40F%player%&r %supremetags_tag%"
+
+explorer:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &#82E0AA%player%&r %supremetags_tag%"
+
+default:
+  tabprefix: "%luckperms_prefix%&r "
+  tagprefix: "%luckperms_prefix%&r "
+  tabsuffix: "&r %supremetags_tag%"
+  tagsuffix: "&r %supremetags_tag%"
+  customtabname: "%luckperms_prefix%&r &f%player%&r %supremetags_tag%"
