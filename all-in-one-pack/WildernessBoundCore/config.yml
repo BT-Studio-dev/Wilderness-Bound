@@ -23,6 +23,8 @@ chest-guard:
   bypass-permission: "wildernessbound.chestguard.bypass"
   alert-permission: "wildernessbound.chestguard.alerts"
   alert-prefix: "&#2ECC71&lWB-ChestGuard &8» &r"
+  # Also alert staff online (permission-based alerts stay on either way)
+  alert-staff: true
 
   # 1. Block opening chests through walls or from illegal distance (ChestAura / ChestReach)
   illegal-reach-check:
