@@ -109,7 +109,17 @@ public final class ChestGuardListener implements Listener {
             double maxReachSq = maxReach * maxReach;
 
             boolean tooFar = distSq > maxReachSq;
-            boolean throughWall = requireLos && !player.hasLineOfSight(block);
+            boolean throughWall = false;
+            if (requireLos) {
+                var dir = center.toVector().subtract(eye.toVector());
+                double losDist = dir.length();
+                if (losDist > 1.0E-4) {
+                    var hit = eye.getWorld().rayTraceBlocks(eye, dir.normalize(), losDist,
+                            org.bukkit.FluidCollisionMode.NEVER, true);
+                    Block hitBlock = hit == null ? null : hit.getHitBlock();
+                    throughWall = hitBlock != null && !hitBlock.equals(block);
+                }
+            }
 
             if (tooFar || throughWall) {
                 if (plugin.getConfig().getBoolean("chest-guard.illegal-reach-check.cancel-open", true)) {

@@ -358,7 +358,7 @@ public final class LobbyManager {
         if (meta != null) {
             meta.displayName(Component.text(name, color, TextDecoration.BOLD));
             List<Component> lore = loreLines.stream()
-                    .map(line -> Component.text(line, NamedTextColor.GRAY))
+                    .<Component>map(line -> Component.text(line, NamedTextColor.GRAY))
                     .toList();
             meta.lore(lore);
             item.setItemMeta(meta);
