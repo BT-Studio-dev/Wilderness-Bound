@@ -18,12 +18,12 @@ papi ecloud download Player
 papi reload
 
 # --- 2. Clear broken prefixes & set clean Rank prefixes (RUN IN SERVER CONSOLE, NO leading /) ---
-# Replace '_ite_kg' with your exact Minecraft username if different!
-lp user _ite_kg clear
+# Replace 'lie_kg' with your exact Minecraft username if different!
+lp user lie_kg clear
 lp group owner setweight 100
 lp group owner meta setprefix 100 &6&lOWNER
-lp user _ite_kg parent add owner
-lp user _ite_kg meta setprefix 200 &6&lOWNER
+lp user lie_kg parent add owner
+lp user lie_kg meta setprefix 200 &6&lOWNER
 lp group owner permission set tab.group.owner true
 lp group owner permission set tab.group.* false
 lp group owner meta set username-color &6&l
@@ -86,6 +86,6 @@ tags reload
 
 # --- 5. If red 'UNDEFINED' STILL floats above your head after uploading fixed TAB configs & running above ---
 # Run this diagnostic in console (shows the exact source of your nametag!):
-tab dump _ite_kg
+tab dump lie_kg
 # And to reset TAB nametags cleanly if an old team is cached:
 tab nametag show

@@ -4,7 +4,7 @@
 #  MOD = GREEN BOLD, HELPER = AQUA, BUILDER = ORANGE, VIP = YELLOW BOLD,
 #  EXPLORER = GREEN, MEMBER = GRAY
 #  Paste line-by-line into SERVER CONSOLE (NO leading '/')
-#  Replace '_ite_kg' with your exact Minecraft username if different!
+#  Replace 'lie_kg' with your exact Minecraft username if different!
 # ==========================================================
 
 # --- 1. Install required PlaceholderAPI eCloud expansions ---
@@ -172,12 +172,14 @@ lp track staff append moderator
 lp track staff append admin
 lp track staff append owner
 
-# --- 5. Assign YOURSELF as RED BOLD OWNER (replace _ite_kg if username differs!) ---
+# --- 5. Assign YOURSELF as RED BOLD OWNER (replace lie_kg if username differs!) ---
 lp user _ite_kg clear
-lp user _ite_kg parent set owner
-lp user _ite_kg meta setprefix 200 &c&lOWNER
-lp user _ite_kg meta set username-color &c&l
-lp user _ite_kg meta set message-color &f
+lp user _ite_kg parent set default
+lp user lie_kg clear
+lp user lie_kg parent set owner
+lp user lie_kg meta setprefix 200 &c&lOWNER
+lp user lie_kg meta set username-color &c&l
+lp user lie_kg meta set message-color &f
 
 # --- 6. Save & Reload ALL Plugins ---
 lp save

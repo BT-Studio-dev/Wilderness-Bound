@@ -32,7 +32,7 @@ STEP 1 — Upload Configs to /plugins/
 STEP 2 — Run Console Commands & Restart/Rejoin
 ----------------------------------------------------------
 1. Open ALL-ROLES-CONSOLE-COMMANDS.txt from this ZIP.
-2. Replace '_ite_kg' with your exact Minecraft username (if different).
+2. Replace 'lie_kg' with your exact Minecraft username (if different).
 3. Paste the commands into your SERVER CONSOLE (NO leading '/').
 4. Type 'stop' then 'Start' (or kick & rejoin) so LuckPerms + TAB
    + LPC refresh all 8 role colors cleanly across restarts!
