@@ -4,7 +4,7 @@
 # ==========================================================
 pages:
   page1:
-    gui-rows: 3
+    gui-rows: 4
     title: "&#2ECC71&lWilderness Shop &8| &fBuilding Blocks"
     items:
       oak_log:

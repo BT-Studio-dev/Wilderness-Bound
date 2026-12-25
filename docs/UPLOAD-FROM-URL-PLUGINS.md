@@ -46,12 +46,12 @@ If your `plugins/` folder currently shows empty config folders (`Orebfuscator/`,
 | Plugin | Direct `.jar` URL (200 OK) | Notes |
 |---|---|---|
 | **PlaceholderAPI** | `https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar` | Required by TAB, DeluxeMenus, EconomyShopGUI |
-| **NBT-API** *(REQUIRED for SupremeTags!)* | `https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar` | SupremeTags 3.0.4 will not enable without NBT-API (268 KB, MC 26.3 OK; latest 2.16.2 also on Modrinth / SpigotMC `7939`) |
+| **NBT-API** *(REQUIRED for SupremeTags!)* | `https://cdn.modrinth.com/data/nfGCP9fk/versions/h7feK39u/item-nbt-api-plugin-2.16.1.jar` | SupremeTags 3.0.4 will not enable without NBT-API (268 KB, MC 26.3 OK; latest 2.16.2 also on Modrinth / SpigotMC `7939`) |
 | **TAB v6.3.0** | `https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar` | CraftedCroix Tutorial #1 (TAB & Scoreboard) |
 | **SupremeTags 3.0.4** | `https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar` | CraftedCroix Tutorial #2 (Animated Rank Icons) |
 | **OpenEco** | `https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar` | Economy backend for Money Shop |
 | **LibertyBans 1.1.4** | `https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar` | Modern ban plugin (`1.2.0-M1` also available) |
-| **FancyNpcs** *(GitHub Release)* | `https://github.com/FancyMcPlugins/FancyNpcs/releases/download/v2.4.4/FancyNpcs-2.4.4.jar` | Or install newer Paper 26.3 build via host's Modrinth plugin installer |
+| **FancyNpcs** *(GitHub Release)* | `https://cdn.modrinth.com/data/EeyAn23L/versions/LigxTtVw/FancyNpcs-2.12.1.jar` | Or install newer Paper 26.3 build via host's Modrinth plugin installer |
 
 ### 3. Your Existing 16 Plugins (GitHub Direct `.jar` URLs)
 

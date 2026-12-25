@@ -35,7 +35,7 @@ download_jar "orebfuscator-bukkit-5.6.2.jar"    "https://github.com/Imprex-Devel
 download_jar "ViaVersion-5.13.2.jar"            "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar"
 download_jar "ViaBackwards-5.13.2.jar"          "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar"
 download_jar "ViaRewind-4.2.1.jar"              "https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar"
-download_jar "antixray-2.2.0+mc26.4.jar"        "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
+# DISABLED: AntiXRAY has no Paper 26.3 build (all releases are API 26.4) -> download_jar "antixray-2.2.0+mc26.4.jar"        "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
 
 echo ""
 echo "Done! Remember: WildernessBoundCore is custom Java 25 source code in plugins-src/WildernessBoundCore/."

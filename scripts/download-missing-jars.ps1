@@ -13,7 +13,7 @@ $jars = @(
     @{ Name = "ViaVersion-5.13.2.jar";          Url = "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar" },
     @{ Name = "ViaBackwards-5.13.2.jar";        Url = "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar" },
     @{ Name = "ViaRewind-4.2.1.jar";            Url = "https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar" },
-    @{ Name = "antixray-2.2.0+mc26.4.jar";      Url = "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar" }
+# DISABLED: AntiXRAY has no Paper 26.3 build (all releases are API 26.4) -> @{ Name = "antixray-2.2.0+mc26.4.jar";      Url = "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar" }
 )
 
 foreach ($j in $jars) {

@@ -69,3 +69,18 @@ world-change-messages: false
 private-messages:
   enabled: true
   message-format: "&8[&d%from% &8-> &d%to%&8] &7%message%"
+
+# ----------------------------------------------------------
+#  Wilderness Bound — hand bans/mutes/kicks over to LibertyBans
+#  Without this, Essentials steals /ban /mute /kick /unban /unbanip
+#  and LibertyBans refuses to register its own (punishments then
+#  never reach the LibertyBans database).
+# ----------------------------------------------------------
+disabled-commands:
+  - ban
+  - tempban
+  - mute
+  - tempmute
+  - kick
+  - unban
+  - unbanip

@@ -11,7 +11,7 @@ WildernessBoundCore-1.0.0.jar   https://raw.githubusercontent.com/BT-Studio-dev/
 # --- 2. ROLES STACK (REQUIRED for the 8 Roles + Red Bold OWNER + lie_kg) ---
 LuckPerms-Bukkit-5.5.98.jar     https://download.luckperms.net/1685/bukkit/loader/LuckPerms-Bukkit-5.5.98.jar
 LPC-3.7.2.jar                   https://cdn.modrinth.com/data/4o7Lp9aB/versions/aqfFPEOS/LPC-3.7.2.jar
-item-nbt-api-plugin-2.16.0.jar  https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar
+item-nbt-api-plugin-2.16.1.jar  https://cdn.modrinth.com/data/nfGCP9fk/versions/h7feK39u/item-nbt-api-plugin-2.16.1.jar
 TAB.v6.3.0.jar                  https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar
 PlaceholderAPI-2.12.3.jar       https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar
 SupremeTags-3.0.4.jar           https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar
@@ -25,16 +25,17 @@ EconomyShopGUI-7.3.4.jar        https://cdn.modrinth.com/data/khsXZqla/versions/
 LibertyBans_Release-1.1.4.jar   https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar
 
 # --- 5. ANTI-CHESTING-HACKER / ANTICHEAT / X-RAY ---
-grimac-bukkit-2.3.74.jar        https://cdn.modrinth.com/data/LJNGWSvH/versions/baDrVvfo/grimac-bukkit-2.3.74.jar
+grimac-bukkit-2.3.75-9185ebb.jar https://cdn.modrinth.com/data/LJNGWSvH/versions/iWtmfqjp/grimac-bukkit-2.3.75-9185ebb.jar
 CoreProtect-CE-25.0.jar         https://cdn.modrinth.com/data/Lu3KuzdV/versions/PTDli43x/CoreProtect-CE-25.0.jar
-antixray-2.2.0+mc26.4.jar       https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar
+# AntiXRAY is NOT usable on Paper 26.3 — every existing release targets API 26.4 only
+# ("Unsupported API version 26.4" on load). DELETE antixray-*.jar from /plugins/.
 orebfuscator-bukkit-5.6.2.jar   https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar
 StopESP-1.0.0.jar               https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar
 ProtocolLib.jar                 https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar
 packetevents-spigot-2.15.1.jar  https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar
 
 # --- 6. LOBBY / NPCS / MENUS / WORLD ---
-FancyNpcs-2.4.4.jar             https://github.com/FancyMcPlugins/FancyNpcs/releases/download/v2.4.4/FancyNpcs-2.4.4.jar
+FancyNpcs-2.12.1.jar            https://cdn.modrinth.com/data/EeyAn23L/versions/LigxTtVw/FancyNpcs-2.12.1.jar
 DeluxeMenus-1.14.1-Release.jar  https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar
 multiverse-core-5.9.0.jar       https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0/multiverse-core-5.9.0.jar
 multiverse-inventories-5.3.7.jar https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar
@@ -65,3 +66,21 @@ Expansion-Statistic.jar         https://dl.placeholderapi.com/PAPI-Expansion-Sta
 Expansion-LocalTime.jar         https://dl.placeholderapi.com/LocalTime-Expansion-1.2.jar
 Expansion-Server.jar            https://dl.placeholderapi.com/PAPI-Expansion-Server-2.7.3.jar
 Expansion-Player.jar            https://dl.placeholderapi.com/PAPI-Expansion-Player_R5xV754.jar
+
+# ==========================================================
+#  CHANGES AFTER THE 24 DEC 2026 STARTUP LOG (v2 of this list)
+# ==========================================================
+#  REPLACE / DELETE these:
+#   1. NBT-API 2.16.0 -> 2.16.1   (2.16.0 is broken on Paper 26.3: ITEMSTACK_BUKKITMIRROR)
+#   2. GrimAC 2.3.74 -> 2.3.75    (2.3.74's bundled database.yml routes blob -> 'file',
+#                                  a backend that does not exist; 2.3.75 + our database.yml fixes it)
+#   3. FancyNpcs 2.4.4 -> 2.12.1  (2.4.4 hard-caps at MC 1.21.4 and self-disables)
+#   4. DELETE antixray-2.2.0+mc26.4.jar (API 26.4, refuses to load on 26.3)
+#   5. DELETE plugins/Orebfuscator/config.yml (then restart -> regenerated in the new schema)
+#   6. DELETE plugins/FancyNpcs/ folder before first start of 2.12.1 (new config schema)
+#   7. WildernessBoundCore-1.0.0.jar -> re-download (new build now contains config.yml)
+#
+#  world_lobby: no VoidGen plugin is needed (and VoidGen 2.2.1 is from 2022 / too old).
+#   Either leave it (world loads with the default generator, harmless) or recreate it flat:
+#     mv delete world_lobby
+#     mv create world_lobby normal -t flat

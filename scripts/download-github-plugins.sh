@@ -146,7 +146,7 @@ download_github_or_modrinth "GrimAC (26.3)"       "GrimAnticheat/Grim"          
 download_github_or_modrinth "RaycastedAntiESP"    "Cubicake/RaycastedAntiESP"         ""                                     "RaycastedAntiESP.jar"         "modrinth_first:raycasted-anti-esp"
 download_github_or_modrinth "StopESP (26.3)"      "TejasLamba2006/StopESP"            "^StopESP-.*\\.jar$"                    "StopESP.jar"                  "" "https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar"
 download_github_or_modrinth "Orebfuscator (26.3)" "Imprex-Development/orebfuscator"   "^orebfuscator-bukkit-.*\\.jar$"         "Orebfuscator.jar"             "" "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar"
-download_github_or_modrinth "AntiXRAY (26.3)"     "henriquescrrrr/carrageis-antixray" "^antixray-.*\\.jar$"                   "AntiXRAY.jar"                 "modrinth_first:AQCgejcI" "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
+# DISABLED: AntiXRAY has no Paper 26.3 build (all releases are API 26.4) -> download_github_or_modrinth "AntiXRAY (26.3)"     "henriquescrrrr/carrageis-antixray" "^antixray-.*\\.jar$"                   "AntiXRAY.jar"                 "modrinth_first:AQCgejcI" "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
 
 if [ -f "plugins/Vault.jar" ]; then
   echo "  [SKIP] VaultUnlocked — plugins/Vault.jar already installed (keep ONE Vault bridge!)"

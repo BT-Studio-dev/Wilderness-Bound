@@ -88,7 +88,7 @@ Get-DirectJar "StopESP (v1.0.0 Paper 26.3)"       "https://github.com/TejasLamba
 Get-DirectJar "ProtocolLib (Paper 26.3 dev-build)" "https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar" "ProtocolLib.jar"
 Get-DirectJar "PacketEvents (v2.15.1)"            "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar" "packetevents-spigot.jar"
 Get-DirectJar "Orebfuscator (5.6.2 Paper 26.3)"   "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar" "Orebfuscator.jar"
-Get-DirectJar "AntiXRAY (2.2.0 MC 26.4)"         "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar" "AntiXRAY.jar"
+# DISABLED: AntiXRAY has no Paper 26.3 build (all releases are API 26.4) -> Get-DirectJar "AntiXRAY (2.2.0 MC 26.4)"         "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar" "AntiXRAY.jar"
 Get-DirectJar "ViaVersion (5.13.2)"              "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar" "ViaVersion.jar"
 Get-DirectJar "ViaBackwards (5.13.2)"            "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar" "ViaBackwards.jar"
 Get-DirectJar "ViaRewind (4.2.1)"                "https://github.com/ViaVersion/ViaRewind/releases/download/4.2.1/ViaRewind-4.2.1.jar" "ViaRewind.jar"

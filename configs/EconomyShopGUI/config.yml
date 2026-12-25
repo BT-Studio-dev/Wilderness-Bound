@@ -65,7 +65,7 @@ sellgui-commands:
 
 #---------------------------------------Main Menu & Navigation Bars-----------------------------------------
 main-menu:
-  gui-rows: 3
+  gui-rows: 5
   fill-item:
     enable: true
     material: BLACK_STAINED_GLASS_PANE

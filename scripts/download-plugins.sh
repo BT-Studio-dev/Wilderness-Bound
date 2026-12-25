@@ -177,7 +177,7 @@ download_modrinth      "GrimAC"              "grimac"                           
 download_modrinth      "RaycastedAntiESP"    "raycasted-anti-esp"               "RaycastedAntiESP.jar"
 download_github_latest "StopESP"             "TejasLamba2006/StopESP"            "StopESP.jar"           "^StopESP-.*\\.jar$"            "https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar"
 download_github_latest "Orebfuscator (26.3)" "Imprex-Development/orebfuscator"   "Orebfuscator.jar"      "^orebfuscator-bukkit-.*\\.jar$" "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar"
-download_github_latest "AntiXRAY"            "henriquescrrrr/carrageis-antixray" "AntiXRAY.jar"          "^antixray-.*\\.jar$"           "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
+# DISABLED: AntiXRAY has no Paper 26.3 build (all releases are API 26.4) -> download_github_latest "AntiXRAY"            "henriquescrrrr/carrageis-antixray" "AntiXRAY.jar"          "^antixray-.*\\.jar$"           "https://github.com/henriquescrrrr/carrageis-antixray/releases/download/v2.2.0-mc26.4/antixray-2.2.0%2Bmc26.4.jar"
 
 echo ""
 echo "=========================================================="
