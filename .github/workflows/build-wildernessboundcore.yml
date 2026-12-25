@@ -35,10 +35,20 @@ jobs:
           trap 'echo "::error::Gradle build failed at line $LINENO"' ERR
           cd plugins-src/WildernessBoundCore
           if ! gradle --no-daemon --console=plain build > "$GITHUB_WORKSPACE/build-log.txt" 2>&1; then
-            echo "Gradle build failed — surfacing log tail as annotations:"
-            tail -40 "$GITHUB_WORKSPACE/build-log.txt" | sed 's/^/::error::GRADLE: /'
-            echo "----- log tail -----"
-            tail -40 "$GITHUB_WORKSPACE/build-log.txt"
+            LOG="$GITHUB_WORKSPACE/build-log.txt"
+            echo "Gradle build failed - surfacing compiler errors as annotations:"
+            grep -n "error:" "$LOG" | head -50 | sed 's/^/::error::GRADLE: /' || echo "::error::No error lines found in build log"
+            echo "----- last 60 log lines -----"
+            tail -60 "$LOG"
+            cd "$GITHUB_WORKSPACE"
+            mkdir -p build-artifacts
+            cp "$LOG" build-artifacts/last-build-log.txt 2>/dev/null || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add build-artifacts/last-build-log.txt 2>/dev/null || true
+            if ! git diff --cached --quiet 2>/dev/null; then
+              git commit -m "ci: save failed build log [skip ci]" && git push || true
+            fi
             exit 1
           fi
           ls -la build/libs/
