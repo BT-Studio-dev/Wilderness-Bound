@@ -64,11 +64,13 @@ d) EconomyShopGUI/config.yml + EconomyShopGUI/shops/*.yml + sections/*.yml
 --------------------------------------------------------------------------
 STEP 4 — START THE SERVER, THEN THESE 4 ONE-TIME JOBS
 --------------------------------------------------------------------------
-1) BlueMap is missing its terrain resources. Stop the server, open
+1) BlueMap is missing its terrain resources. The ONLY key that matters is
+   accept-download (there is no "accept-run" key in BlueMap 5.31). Open
    /plugins/BlueMap/core.conf and set:
         accept-download: true
-        accept-run: true
-   (or accept the download prompt in the panel), then start again.
+   then restart. The corrected core.conf / webapp.conf / webserver.conf /
+   plugin.conf of this pack already contain it, plus only real BlueMap keys
+   (the old pack had invented keys like webapp-enabled / render / maps).
 2) HLobbySpawn: stand where players should appear and run in-game
         /setspawn
 3) Essentials spawn (AuthMe asked for it):
