@@ -1,0 +1,55 @@
+# ==========================================================
+#  HOW TO INSTALL — Wilderness Bound All Roles Pack
+# ==========================================================
+
+This ZIP contains ALL 8 roles (Owner, Admin, Moderator, Helper,
+Builder, VIP, Explorer, Member) configured cleanly for:
+  - LuckPerms 5.5.98 (prefixes, colors, weights, hierarchy & track)
+  - TAB 6.3.0         (Tablist sorting, colored names, nametags, scoreboard)
+  - LPC 3.7.2         (Colored chat formatting for all 8 roles)
+  - SupremeTags 3.0.4 (Optional role tags)
+
+----------------------------------------------------------
+STEP 1 — Upload Configs to /plugins/
+----------------------------------------------------------
+1. Stop your server in Pelican / Pterodactyl.
+2. Open File Manager -> /plugins/.
+3. Upload the folders inside this ZIP so they land directly at:
+     /plugins/LuckPerms/config.yml
+     /plugins/TAB/config.yml
+     /plugins/TAB/groups.yml
+     /plugins/TAB/animations.yml
+     /plugins/TAB/users.yml
+     /plugins/TAB/messages.yml
+     /plugins/LPC/config.yml
+     /plugins/SupremeTags/tags/roles.yml   (optional)
+   (Do NOT put them inside /plugins/configs/ — they go directly in /plugins/!)
+4. Start your server.
+
+----------------------------------------------------------
+STEP 2 — Create All 8 Roles in Server Console
+----------------------------------------------------------
+1. Open ALL-ROLES-CONSOLE-COMMANDS.txt from this ZIP.
+2. Replace '_ite_kg' on Step 5 with your exact Minecraft username (if different).
+3. Copy and paste the lines (skipping '#' comments) into your SERVER CONSOLE
+   (the black terminal tab — NO leading '/').
+4. Wait for:
+     [Wilderness Bound] TAB reloaded successfully!
+
+----------------------------------------------------------
+STEP 3 — Verify In-Game
+----------------------------------------------------------
+1. Join your server (or rejoin).
+2. You should immediately see:
+   - Tablist:    OWNER _ite_kg    Ping: ...
+   - Tab header: WILDERNESS BOUND / WORLD: world
+   - Scoreboard: 24/12/2026 | HH:mm
+                 RANK: OWNER
+                 WORLD: world
+                 STATS (KILLS / DEATHS / PLAYTIME / BALANCE)
+   - Nametag:    OWNER _ite_kg (NO red UNDEFINED!)
+   - Chat:       OWNER _ite_kg: hello!
+3. To give any other player a role (example VIP or Admin):
+     lp user TheirName parent set vip
+     lp user TheirName parent set admin
+   (See GIVE-ROLE-COMMANDS.txt for all role commands!)

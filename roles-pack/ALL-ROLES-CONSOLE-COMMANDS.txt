@@ -1,0 +1,183 @@
+# ==========================================================
+#  Wilderness Bound — All Roles Pack (LuckPerms 5.5.98)
+#  8 Ranks / Roles with clean colors, prefixes & weights
+#  Zero quotes needed — paste line by line into SERVER CONSOLE
+#  (NO leading '/' — replace _ite_kg if your username differs)
+# ==========================================================
+
+# --- 1. Install required PlaceholderAPI eCloud expansions ---
+papi ecloud download Vault
+papi ecloud download Statistic
+papi reload
+
+# --- 2. Create ALL 8 Roles / Groups (Highest = Highest in Tablist!) ---
+
+# 1) OWNER (Weight 100 — Gold Bold, Full Access)
+lp creategroup owner
+lp group owner setweight 100
+lp group owner meta setprefix 100 &6&lOWNER
+lp group owner meta set username-color &6&l
+lp group owner meta set message-color &f
+lp group owner permission set tab.group.owner true
+lp group owner permission set tab.group.* false
+lp group owner permission set * true
+
+# 2) ADMIN (Weight 90 — Red Bold, Full Admin)
+lp creategroup admin
+lp group admin setweight 90
+lp group admin meta setprefix 90 &c&lADMIN
+lp group admin meta set username-color &c&l
+lp group admin meta set message-color &f
+lp group admin permission set tab.group.admin true
+lp group admin permission set tab.group.* false
+lp group admin permission set wildernessbound.admin true
+lp group admin permission set wildernessbound.chestguard.admin true
+lp group admin permission set wildernessbound.chestguard.alerts true
+lp group admin permission set libertybans.* true
+lp group admin permission set coreprotect.* true
+lp group admin permission set grim.alerts true
+lp group admin permission set luckperms.* true
+lp group admin permission set essentials.* true
+lp group admin permission set worldguard.* true
+lp group admin permission set worldedit.* true
+lp group admin permission set lpc.colorcodes true
+lp group admin permission set lpc.rgbcodes true
+
+# 3) MODERATOR (Weight 80 — Green Bold, Ban/Mute/Kick)
+lp creategroup moderator
+lp group moderator setweight 80
+lp group moderator meta setprefix 80 &2&lMOD
+lp group moderator meta set username-color &2&l
+lp group moderator meta set message-color &f
+lp group moderator permission set tab.group.moderator true
+lp group moderator permission set tab.group.* false
+lp group moderator permission set libertybans.ban true
+lp group moderator permission set libertybans.tempban true
+lp group moderator permission set libertybans.mute true
+lp group moderator permission set libertybans.tempmute true
+lp group moderator permission set libertybans.kick true
+lp group moderator permission set libertybans.warn true
+lp group moderator permission set libertybans.check true
+lp group moderator permission set libertybans.history true
+lp group moderator permission set essentials.kick true
+lp group moderator permission set essentials.mute true
+lp group moderator permission set essentials.tempban true
+lp group moderator permission set essentials.fly true
+lp group moderator permission set essentials.vanish true
+lp group moderator permission set essentials.invsee true
+lp group moderator permission set grim.alerts true
+lp group moderator permission set coreprotect.inspect true
+lp group moderator permission set lpc.colorcodes true
+
+# 4) HELPER (Weight 70 — Aqua, Staff Support)
+lp creategroup helper
+lp group helper setweight 70
+lp group helper meta setprefix 70 &bHELPER
+lp group helper meta set username-color &b
+lp group helper meta set message-color &f
+lp group helper permission set tab.group.helper true
+lp group helper permission set tab.group.* false
+lp group helper permission set essentials.kick true
+lp group helper permission set essentials.mute true
+lp group helper permission set essentials.invsee true
+lp group helper permission set essentials.vanish true
+lp group helper permission set libertybans.check true
+lp group helper permission set libertybans.warn true
+lp group helper permission set lpc.colorcodes true
+
+# 5) BUILDER (Weight 60 — Orange, Build Access)
+lp creategroup builder
+lp group builder setweight 60
+lp group builder meta setprefix 60 &6BUILDER
+lp group builder meta set username-color &6
+lp group builder meta set message-color &f
+lp group builder permission set tab.group.builder true
+lp group builder permission set tab.group.* false
+lp group builder permission set worldedit.* true
+lp group builder permission set essentials.gamemode.creative true
+lp group builder permission set essentials.fly true
+lp group builder permission set essentials.item.* true
+lp group builder permission set lpc.colorcodes true
+
+# 6) VIP (Weight 40 — Yellow Bold, Donor Perks)
+lp creategroup vip
+lp group vip setweight 40
+lp group vip meta setprefix 40 &e&lVIP
+lp group vip meta set username-color &e
+lp group vip meta set message-color &f
+lp group vip permission set tab.group.vip true
+lp group vip permission set tab.group.* false
+lp group vip permission set essentials.fly true
+lp group vip permission set essentials.nick true
+lp group vip permission set essentials.workbench true
+lp group vip permission set essentials.enderchest true
+lp group vip permission set essentials.back true
+lp group vip permission set supremetags.use true
+lp group vip permission set lpc.colorcodes true
+
+# 7) EXPLORER (Weight 20 — Green, Starting Rank)
+lp creategroup explorer
+lp group explorer setweight 20
+lp group explorer meta setprefix 20 &aEXPLORER
+lp group explorer meta set username-color &a
+lp group explorer meta set message-color &f
+lp group explorer permission set tab.group.explorer true
+lp group explorer permission set tab.group.* false
+lp group explorer permission set essentials.home true
+lp group explorer permission set essentials.sethome.multiple.2 true
+lp group explorer permission set essentials.spawn true
+lp group explorer permission set essentials.tpa true
+lp group explorer permission set essentials.back true
+lp group explorer permission set supremetags.use true
+
+# 8) DEFAULT / MEMBER (Weight 10 — Gray, Everyone on Join)
+lp creategroup default
+lp group default setweight 10
+lp group default meta setprefix 10 &7MEMBER
+lp group default meta set username-color &f
+lp group default meta set message-color &7
+lp group default permission set tab.group.default true
+lp group default permission set tab.group.* false
+lp group default permission set essentials.spawn true
+lp group default permission set essentials.home true
+lp group default permission set essentials.sethome true
+lp group default permission set essentials.tpa true
+lp group default permission set essentials.balance true
+lp group default permission set essentials.pay true
+lp group default permission set essentials.help true
+lp group default permission set essentials.rules true
+lp group default permission set essentials.msg true
+lp group default permission set essentials.reply true
+
+# --- 3. Set Parent Inheritance (Lower ranks NEVER inherit higher rank perms!) ---
+lp group owner parent add admin
+lp group admin parent add moderator
+lp group moderator parent add helper
+lp group helper parent add builder
+lp group builder parent add vip
+lp group vip parent add explorer
+lp group explorer parent add default
+
+# --- 4. Create Rank Progression Track (for /lp user <name> promote / demote) ---
+lp deletetrack staff
+lp createtrack staff
+lp track staff append default
+lp track staff append explorer
+lp track staff append vip
+lp track staff append builder
+lp track staff append helper
+lp track staff append moderator
+lp track staff append admin
+lp track staff append owner
+
+# --- 5. Assign YOURSELF as Owner (replace _ite_kg if username differs!) ---
+lp user _ite_kg clear
+lp user _ite_kg parent set owner
+lp user _ite_kg meta setprefix 200 &6&lOWNER
+
+# --- 6. Reload ALL Plugins ---
+lp reload
+papi reload
+lpc reload
+tab reload
+tags reload

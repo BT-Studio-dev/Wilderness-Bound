@@ -1,0 +1,63 @@
+# Wilderness Bound - TAB 6.3.0 groups.yml
+_DEFAULT_:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+owner:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&6&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+admin:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&c&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+moderator:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&2&l%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+helper:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&b%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+builder:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&6%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+vip:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&e%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+explorer:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&a%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"
+
+default:
+  tabprefix: "%luckperms-prefix% &r"
+  tagprefix: "%luckperms-prefix% &r"
+  customtabname: "&f%player%"
+  tabsuffix: "&r"
+  tagsuffix: "&r"

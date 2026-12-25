@@ -1,0 +1,48 @@
+# Wilderness Bound - SupremeTags 3.0.4 Role Tags (optional)
+owner:
+  tag: "<gradient:#D4AF37:#F1C40F><b>OWNER</b></gradient>"
+  description: "Wilderness Bound Server Owner"
+  category: "roles"
+  permission: "supremetags.role.owner"
+
+admin:
+  tag: "<red><b>ADMIN</b></red>"
+  description: "Wilderness Bound Administrator"
+  category: "roles"
+  permission: "supremetags.role.admin"
+
+moderator:
+  tag: "<dark_green><b>MOD</b></dark_green>"
+  description: "Wilderness Bound Moderator"
+  category: "roles"
+  permission: "supremetags.role.moderator"
+
+helper:
+  tag: "<aqua>HELPER</aqua>"
+  description: "Wilderness Bound Helper"
+  category: "roles"
+  permission: "supremetags.role.helper"
+
+builder:
+  tag: "<gold>BUILDER</gold>"
+  description: "Wilderness Bound Builder"
+  category: "roles"
+  permission: "supremetags.role.builder"
+
+vip:
+  tag: "<yellow><b>VIP</b></yellow>"
+  description: "Wilderness Bound VIP"
+  category: "roles"
+  permission: "supremetags.role.vip"
+
+explorer:
+  tag: "<green>EXPLORER</green>"
+  description: "Wilderness Bound Explorer"
+  category: "roles"
+  permission: "supremetags.role.explorer"
+
+member:
+  tag: "<gray>MEMBER</gray>"
+  description: "Wilderness Bound Member"
+  category: "roles"
+  permission: "supremetags.role.member"

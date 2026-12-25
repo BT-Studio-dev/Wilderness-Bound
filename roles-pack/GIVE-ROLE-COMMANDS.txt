@@ -1,0 +1,35 @@
+# ==========================================================
+#  Wilderness Bound — Role Management Commands (Cheat-Sheet)
+#  Run in Server Console (or in-game if you have luckperms.*)
+# ==========================================================
+
+# --- Assign a specific role to any player (replace <player>!) ---
+lp user <player> parent set owner
+lp user <player> parent set admin
+lp user <player> parent set moderator
+lp user <player> parent set helper
+lp user <player> parent set builder
+lp user <player> parent set vip
+lp user <player> parent set explorer
+lp user <player> parent set default
+
+# --- Promote / Demote a player along the 'staff' rank track ---
+# Track order: default -> explorer -> vip -> builder -> helper -> moderator -> admin -> owner
+lp user <player> promote staff
+lp user <player> demote staff
+
+# --- View a player's current rank & prefix ---
+lp user <player> info
+
+# --- Change any role's prefix or color later (no quotes needed!) ---
+lp group vip meta setprefix 40 &e&lVIP
+lp group vip meta set username-color &e
+lp group vip meta set message-color &f
+
+# --- Reload after editing any role ---
+lp reload
+lpc reload
+tab reload
+
+# --- Give starting money to a player (OpenEco / Essentials) ---
+eco give <player> 1000
