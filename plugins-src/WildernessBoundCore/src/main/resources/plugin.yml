@@ -1,3 +1,4 @@
+# Wilderness Bound core plugin — Paper 26.3 / Java 25 (CI rebuild, 24 Dec 2026)
 name: WildernessBoundCore
 version: '${version}'
 main: com.wildernessbound.core.WildernessBoundPlugin
