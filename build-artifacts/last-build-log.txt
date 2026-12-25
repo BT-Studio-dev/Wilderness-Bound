@@ -1,0 +1,70 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:105: warning: [removal] DO_DAYLIGHT_CYCLE in GameRule has been deprecated and marked for removal
+            lobby.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                      ^
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:106: warning: [removal] DO_WEATHER_CYCLE in GameRule has been deprecated and marked for removal
+            lobby.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+                                      ^
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:107: warning: [removal] DO_MOB_SPAWNING in GameRule has been deprecated and marked for removal
+            lobby.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+                                      ^
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:108: warning: [removal] MOB_GRIEFING in GameRule has been deprecated and marked for removal
+            lobby.setGameRule(GameRule.MOB_GRIEFING, false);
+                                      ^
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:362: error: incompatible types: List<TextComponent> cannot be converted to List<Component>
+                    .toList();
+                           ^
+/home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/anticheat/ChestGuardListener.java:112: error: no suitable method found for hasLineOfSight(Block)
+            boolean throughWall = requireLos && !player.hasLineOfSight(block);
+                                                       ^
+    method LivingEntity.hasLineOfSight(@org.jetbrains.annotations.NotNull Entity) is not applicable
+      (argument mismatch; Block cannot be converted to Entity)
+    method LivingEntity.hasLineOfSight(@org.jetbrains.annotations.NotNull Location) is not applicable
+      (argument mismatch; Block cannot be converted to Location)
+2 errors
+4 warnings
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798203105852.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:105: warning: [removal] DO_DAYLIGHT_CYCLE in GameRule has been deprecated and marked for removal
+              lobby.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+                                        ^
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:106: warning: [removal] DO_WEATHER_CYCLE in GameRule has been deprecated and marked for removal
+              lobby.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+                                        ^
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:107: warning: [removal] DO_MOB_SPAWNING in GameRule has been deprecated and marked for removal
+              lobby.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+                                        ^
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:108: warning: [removal] MOB_GRIEFING in GameRule has been deprecated and marked for removal
+              lobby.setGameRule(GameRule.MOB_GRIEFING, false);
+                                        ^
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/lobby/LobbyManager.java:362: error: incompatible types: List<TextComponent> cannot be converted to List<Component>
+                      .toList();
+                             ^
+  /home/runner/work/Wilderness-Bound/Wilderness-Bound/plugins-src/WildernessBoundCore/src/main/java/com/wildernessbound/core/anticheat/ChestGuardListener.java:112: error: no suitable method found for hasLineOfSight(Block)
+              boolean throughWall = requireLos && !player.hasLineOfSight(block);
+                                                         ^
+      method LivingEntity.hasLineOfSight(@org.jetbrains.annotations.NotNull Entity) is not applicable
+        (argument mismatch; Block cannot be converted to Entity)
+      method LivingEntity.hasLineOfSight(@org.jetbrains.annotations.NotNull Location) is not applicable
+        (argument mismatch; Block cannot be converted to Location)
+  2 errors
+  4 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 36s
+1 actionable task: 1 executed
