@@ -1,4 +1,4 @@
-# Wilderness Bound - TAB 6.3.0 groups.yml
+# Wilderness Bound - TAB 6.3.0 groups.yml (Red Bold Owner + Distinct Colors for All 8 Roles)
 _DEFAULT_:
   tabprefix: "%luckperms-prefix% &r"
   tagprefix: "%luckperms-prefix% &r"
@@ -9,14 +9,14 @@ _DEFAULT_:
 owner:
   tabprefix: "%luckperms-prefix% &r"
   tagprefix: "%luckperms-prefix% &r"
-  customtabname: "&6&l%player%"
+  customtabname: "&c&l%player%"
   tabsuffix: "&r"
   tagsuffix: "&r"
 
 admin:
   tabprefix: "%luckperms-prefix% &r"
   tagprefix: "%luckperms-prefix% &r"
-  customtabname: "&c&l%player%"
+  customtabname: "&4&l%player%"
   tabsuffix: "&r"
   tagsuffix: "&r"
 
@@ -44,7 +44,7 @@ builder:
 vip:
   tabprefix: "%luckperms-prefix% &r"
   tagprefix: "%luckperms-prefix% &r"
-  customtabname: "&e%player%"
+  customtabname: "&e&l%player%"
   tabsuffix: "&r"
   tagsuffix: "&r"
 

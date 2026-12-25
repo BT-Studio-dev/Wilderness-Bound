@@ -1,13 +1,13 @@
-# Wilderness Bound - LPC 3.7.2 config.yml
+# Wilderness Bound - LPC 3.7.2 config.yml (Red Bold Owner + Distinct Colors for All 8 Roles)
 chat-format: "{prefix}&r {username-color}{name}&8: {message-color}{message}"
 
 group-formats:
-  owner: "{prefix}&r &6&l{name}&8: {message-color}{message}"
-  admin: "{prefix}&r &c&l{name}&8: {message-color}{message}"
+  owner: "{prefix}&r &c&l{name}&8: {message-color}{message}"
+  admin: "{prefix}&r &4&l{name}&8: {message-color}{message}"
   moderator: "{prefix}&r &2&l{name}&8: {message-color}{message}"
   helper: "{prefix}&r &b{name}&8: {message-color}{message}"
   builder: "{prefix}&r &6{name}&8: {message-color}{message}"
-  vip: "{prefix}&r &e{name}&8: {message-color}{message}"
+  vip: "{prefix}&r &e&l{name}&8: {message-color}{message}"
   explorer: "{prefix}&r &a{name}&8: {message-color}{message}"
   default: "{prefix}&r &f{name}&8: &7{message}"
 

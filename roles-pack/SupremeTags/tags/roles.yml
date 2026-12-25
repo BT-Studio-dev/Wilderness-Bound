@@ -1,12 +1,12 @@
-# Wilderness Bound - SupremeTags 3.0.4 Role Tags (optional)
+# Wilderness Bound - SupremeTags 3.0.4 Role Tags (Red Bold Owner + All 8 Roles)
 owner:
-  tag: "<gradient:#D4AF37:#F1C40F><b>OWNER</b></gradient>"
+  tag: "<red><b>OWNER</b></red>"
   description: "Wilderness Bound Server Owner"
   category: "roles"
   permission: "supremetags.role.owner"
 
 admin:
-  tag: "<red><b>ADMIN</b></red>"
+  tag: "<dark_red><b>ADMIN</b></dark_red>"
   description: "Wilderness Bound Administrator"
   category: "roles"
   permission: "supremetags.role.admin"

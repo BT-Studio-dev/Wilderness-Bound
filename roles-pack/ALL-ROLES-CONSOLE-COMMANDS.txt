@@ -1,8 +1,10 @@
 # ==========================================================
 #  Wilderness Bound — All Roles Pack (LuckPerms 5.5.98)
-#  8 Ranks / Roles with clean colors, prefixes & weights
-#  Zero quotes needed — paste line by line into SERVER CONSOLE
-#  (NO leading '/' — replace _ite_kg if your username differs)
+#  UPDATED COLORS: OWNER = RED BOLD (&c&lOWNER), ADMIN = DARK RED BOLD (&4&lADMIN),
+#  MOD = GREEN BOLD, HELPER = AQUA, BUILDER = ORANGE, VIP = YELLOW BOLD,
+#  EXPLORER = GREEN, MEMBER = GRAY
+#  Paste line-by-line into SERVER CONSOLE (NO leading '/')
+#  Replace '_ite_kg' with your exact Minecraft username if different!
 # ==========================================================
 
 # --- 1. Install required PlaceholderAPI eCloud expansions ---
@@ -10,23 +12,23 @@ papi ecloud download Vault
 papi ecloud download Statistic
 papi reload
 
-# --- 2. Create ALL 8 Roles / Groups (Highest = Highest in Tablist!) ---
+# --- 2. Create & Color ALL 8 Roles (Persists across server restarts!) ---
 
-# 1) OWNER (Weight 100 — Gold Bold, Full Access)
+# 1) OWNER — RED BOLD (Weight 100)
 lp creategroup owner
 lp group owner setweight 100
-lp group owner meta setprefix 100 &6&lOWNER
-lp group owner meta set username-color &6&l
+lp group owner meta setprefix 100 &c&lOWNER
+lp group owner meta set username-color &c&l
 lp group owner meta set message-color &f
 lp group owner permission set tab.group.owner true
 lp group owner permission set tab.group.* false
 lp group owner permission set * true
 
-# 2) ADMIN (Weight 90 — Red Bold, Full Admin)
+# 2) ADMIN — DARK RED BOLD (Weight 90)
 lp creategroup admin
 lp group admin setweight 90
-lp group admin meta setprefix 90 &c&lADMIN
-lp group admin meta set username-color &c&l
+lp group admin meta setprefix 90 &4&lADMIN
+lp group admin meta set username-color &4&l
 lp group admin meta set message-color &f
 lp group admin permission set tab.group.admin true
 lp group admin permission set tab.group.* false
@@ -43,7 +45,7 @@ lp group admin permission set worldedit.* true
 lp group admin permission set lpc.colorcodes true
 lp group admin permission set lpc.rgbcodes true
 
-# 3) MODERATOR (Weight 80 — Green Bold, Ban/Mute/Kick)
+# 3) MODERATOR — GREEN BOLD (Weight 80)
 lp creategroup moderator
 lp group moderator setweight 80
 lp group moderator meta setprefix 80 &2&lMOD
@@ -69,7 +71,7 @@ lp group moderator permission set grim.alerts true
 lp group moderator permission set coreprotect.inspect true
 lp group moderator permission set lpc.colorcodes true
 
-# 4) HELPER (Weight 70 — Aqua, Staff Support)
+# 4) HELPER — AQUA (Weight 70)
 lp creategroup helper
 lp group helper setweight 70
 lp group helper meta setprefix 70 &bHELPER
@@ -85,7 +87,7 @@ lp group helper permission set libertybans.check true
 lp group helper permission set libertybans.warn true
 lp group helper permission set lpc.colorcodes true
 
-# 5) BUILDER (Weight 60 — Orange, Build Access)
+# 5) BUILDER — ORANGE / GOLD (Weight 60)
 lp creategroup builder
 lp group builder setweight 60
 lp group builder meta setprefix 60 &6BUILDER
@@ -99,11 +101,11 @@ lp group builder permission set essentials.fly true
 lp group builder permission set essentials.item.* true
 lp group builder permission set lpc.colorcodes true
 
-# 6) VIP (Weight 40 — Yellow Bold, Donor Perks)
+# 6) VIP — YELLOW BOLD (Weight 40)
 lp creategroup vip
 lp group vip setweight 40
 lp group vip meta setprefix 40 &e&lVIP
-lp group vip meta set username-color &e
+lp group vip meta set username-color &e&l
 lp group vip meta set message-color &f
 lp group vip permission set tab.group.vip true
 lp group vip permission set tab.group.* false
@@ -115,7 +117,7 @@ lp group vip permission set essentials.back true
 lp group vip permission set supremetags.use true
 lp group vip permission set lpc.colorcodes true
 
-# 7) EXPLORER (Weight 20 — Green, Starting Rank)
+# 7) EXPLORER — BRIGHT GREEN (Weight 20)
 lp creategroup explorer
 lp group explorer setweight 20
 lp group explorer meta setprefix 20 &aEXPLORER
@@ -130,7 +132,7 @@ lp group explorer permission set essentials.tpa true
 lp group explorer permission set essentials.back true
 lp group explorer permission set supremetags.use true
 
-# 8) DEFAULT / MEMBER (Weight 10 — Gray, Everyone on Join)
+# 8) DEFAULT / MEMBER — GRAY (Weight 10)
 lp creategroup default
 lp group default setweight 10
 lp group default meta setprefix 10 &7MEMBER
@@ -149,7 +151,7 @@ lp group default permission set essentials.rules true
 lp group default permission set essentials.msg true
 lp group default permission set essentials.reply true
 
-# --- 3. Set Parent Inheritance (Lower ranks NEVER inherit higher rank perms!) ---
+# --- 3. Rank Hierarchy (Lower ranks NEVER inherit higher rank perms!) ---
 lp group owner parent add admin
 lp group admin parent add moderator
 lp group moderator parent add helper
@@ -158,7 +160,7 @@ lp group builder parent add vip
 lp group vip parent add explorer
 lp group explorer parent add default
 
-# --- 4. Create Rank Progression Track (for /lp user <name> promote / demote) ---
+# --- 4. Rank Progression Track (for promote / demote) ---
 lp deletetrack staff
 lp createtrack staff
 lp track staff append default
@@ -170,12 +172,15 @@ lp track staff append moderator
 lp track staff append admin
 lp track staff append owner
 
-# --- 5. Assign YOURSELF as Owner (replace _ite_kg if username differs!) ---
+# --- 5. Assign YOURSELF as RED BOLD OWNER (replace _ite_kg if username differs!) ---
 lp user _ite_kg clear
 lp user _ite_kg parent set owner
-lp user _ite_kg meta setprefix 200 &6&lOWNER
+lp user _ite_kg meta setprefix 200 &c&lOWNER
+lp user _ite_kg meta set username-color &c&l
+lp user _ite_kg meta set message-color &f
 
-# --- 6. Reload ALL Plugins ---
+# --- 6. Save & Reload ALL Plugins ---
+lp save
 lp reload
 papi reload
 lpc reload
