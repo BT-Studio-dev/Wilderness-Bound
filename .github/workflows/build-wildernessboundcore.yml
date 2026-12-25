@@ -5,6 +5,7 @@ on:
     branches: [arena/3e7a7c63-wilderness-bound]
     paths:
       - "plugins-src/WildernessBoundCore/**"
+      - ".github/workflows/build-wildernessboundcore.yml"
   workflow_dispatch:
 
 permissions:
@@ -23,40 +24,33 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Resolve and download paper-api
-        run: |
-          set -euo pipefail
-          BASE="https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api"
-          VER="$(grep -oE 'paper-api:[0-9][^"]*' plugins-src/WildernessBoundCore/build.gradle.kts | head -1 | cut -d: -f2)"
-          echo "Declared paper-api version: $VER"
-          if ! curl -fsSL -o paper-api.jar "$BASE/$VER/paper-api-$VER.jar"; then
-            echo "Declared version not found, falling back to maven-metadata.xml ..."
-            VER="$(curl -fsSL "$BASE/maven-metadata.xml" | grep -o '<version>26\.3[^<]*</version>' | tail -1 | sed 's/<[^>]*>//g')"
-            echo "Fallback paper-api version: $VER"
-            test -n "$VER"
-            curl -fsSL -o paper-api.jar "$BASE/$VER/paper-api-$VER.jar"
-          fi
-          ls -la paper-api.jar
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: latest
 
-      - name: Compile and package plugin JAR
+      - name: Build with Gradle
         run: |
           set -euo pipefail
+          trap 'echo "::error::Gradle build failed at line $LINENO"' ERR
           cd plugins-src/WildernessBoundCore
-          mkdir -p build/classes build/jar
-          find src/main/java -name "*.java" > build/sources.txt
-          javac -encoding UTF-8 --release 25 -cp "$GITHUB_WORKSPACE/paper-api.jar" -d build/classes @build/sources.txt
-          cp -r build/classes/. build/jar/
-          cp -r src/main/resources/. build/jar/
-          sed -i 's/${version}/1.0.0/g' build/jar/plugin.yml
-          (cd build/jar && jar cf ../WildernessBoundCore-1.0.0.jar .)
-          ls -la build/WildernessBoundCore-1.0.0.jar
-          unzip -l build/WildernessBoundCore-1.0.0.jar | head -20
+          if ! gradle --no-daemon --console=plain build > "$GITHUB_WORKSPACE/build-log.txt" 2>&1; then
+            echo "Gradle build failed — surfacing log tail as annotations:"
+            tail -40 "$GITHUB_WORKSPACE/build-log.txt" | sed 's/^/::error::GRADLE: /'
+            echo "----- log tail -----"
+            tail -40 "$GITHUB_WORKSPACE/build-log.txt"
+            exit 1
+          fi
+          ls -la build/libs/
 
       - name: Commit built JAR to branch
         run: |
           set -euo pipefail
+          trap 'echo "::error::Commit step failed at line $LINENO"' ERR
           mkdir -p build-artifacts
-          cp plugins-src/WildernessBoundCore/build/WildernessBoundCore-1.0.0.jar build-artifacts/WildernessBoundCore-1.0.0.jar
+          JAR="$(ls plugins-src/WildernessBoundCore/build/libs/*.jar | head -1)"
+          echo "Built JAR: $JAR"
+          cp "$JAR" build-artifacts/WildernessBoundCore-1.0.0.jar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add build-artifacts/WildernessBoundCore-1.0.0.jar

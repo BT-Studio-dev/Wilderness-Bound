@@ -12,10 +12,10 @@ The JAR is built automatically by GitHub Actions
 (`.github/workflows/build-wildernessboundcore.yml`) on every push that
 changes this folder:
 
-1. Resolves `paper-api` from `build.gradle.kts` (falls back to the newest
-   `26.3.*` on `repo.papermc.io`)
-2. Compiles with JDK 25 (`javac --release 25`)
-3. Packages `build-artifacts/WildernessBoundCore-1.0.0.jar` back onto the
+1. Installs JDK 25 (Temurin) + latest Gradle
+2. Runs `gradle build` (resolves `paper-api` and Adventure from
+   `repo.papermc.io` / Maven Central)
+3. Commits `build-artifacts/WildernessBoundCore-1.0.0.jar` back onto the
    branch — download it via:
 
 ```
