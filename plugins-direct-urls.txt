@@ -41,6 +41,11 @@ multiverse-core-5.9.0.jar       https://github.com/Multiverse/Multiverse-Core/re
 multiverse-inventories-5.3.7.jar https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar
 GriefPrevention.jar             https://cdn.modrinth.com/data/O4o4mKaq/versions/dGfCZHqk/GriefPrevention.jar
 Chunky-Paper-1.5.66.jar         https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar
+worldedit-bukkit-7.4.7-beta-01.jar https://cdn.modrinth.com/data/1u6JkXh5/versions/zKJ4fmA9/worldedit-bukkit-7.4.7-beta-01.jar
+worldguard-bukkit-7.0.22.jar    https://cdn.modrinth.com/data/DKY9btbd/versions/dsmlZDF4/worldguard-bukkit-7.0.22.jar
+# RaycastedAntiESP 0.8.0-Paper-0.11.0 has no public direct link (GitHub release has no assets,
+# Modrinth only lists 0.7.2). Keep the jar you already have. Older fallback if you ever lose it:
+#   https://cdn.modrinth.com/data/bCjNZu0C/versions/rhtqEgK7/RaycastedAntiESP-0.7.2-Paper-0.10.2-RELEASE.jar
 # HLobbySpawn has no direct CDN file link — open the page and click Download (top-right), then Upload from computer:
 #   https://modrinth.com/plugin/hlobbyspawn
 

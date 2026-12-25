@@ -33,3 +33,32 @@ HOW TO INSTALL (3 SIMPLE STEPS)
    replace 'lie_kg' only if playing from another account, and paste the
    lines (skipping '#' lines) into your SERVER CONSOLE (NO leading '/').
 4. Type 'stop' -> 'Start' (or rejoin) and you are 100% DONE!
+
+----------------------------------------------------------
+PART B — GET ALL 36 PLUGIN JARS IN ONE SHOT (no 36 clicks)
+----------------------------------------------------------
+The 34 folders in this ZIP are CONFIGS, not plugins. The plugins themselves
+are .jar FILES that must sit directly in /plugins/ (next to the folders).
+
+Everything you need is inside this ZIP:
+
+  ALL-JAR-URLS.txt          every jar: filename <TAB> direct URL (verified)
+  GET-ALL-JARS-WINDOWS.ps1  one command, downloads all of them on your PC
+  GET-ALL-JARS-LINUX.sh     one command, downloads all of them on a VPS/SSH
+
+Windows (easiest, no SSH needed):
+  1. Download wb-jars.zip? No - download THIS pack, unzip it on your PC.
+  2. Right click GET-ALL-JARS-WINDOWS.ps1 -> "Run with PowerShell"
+     (if Windows blocks it:  powershell -ExecutionPolicy Bypass -File .\GET-ALL-JARS-WINDOWS.ps1)
+  3. It creates Desktop\wb-jars\ with all 36 jars + wb-jars.zip
+  4. In the panel: /plugins/ -> Upload wb-jars.zip -> UNZIP  -> every jar
+     lands in /plugins/ at once. Done.
+
+Linux / SSH into the container:
+  bash GET-ALL-JARS-LINUX.sh /home/container/plugins
+
+No shell at all? Then use ALL-JAR-URLS.txt: /plugins/ -> Upload from URL,
+one line at a time (Save As = the filename on the left). 34 links, ~5 min.
+
+Expect 36 plugins loaded. RaycastedAntiESP and HLobbySpawn have no public
+direct link - they are already on your server, keep them.
