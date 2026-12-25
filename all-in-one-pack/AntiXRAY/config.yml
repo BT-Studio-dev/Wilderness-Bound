@@ -1,0 +1,170 @@
+# ==========================================================
+#  Wilderness Bound — AntiXRAY 2.1.0 (Paper 26.3 / Java 25)
+#  Ghost-Ore Decoy Veins & Fake Amethyst Geodes (Zero Dependencies!)
+#  Verified exact schema against henriquescrrrr/carrageis-antixray v2.1.0
+# ==========================================================
+locale: en_US
+
+general:
+  enabled: true
+  debug: false
+
+radius:
+  mode: "CHUNKS"               # CHUNKS or BLOCKS
+  chunks: 4                    # 4 chunks = 9x9 = 81 chunks around player
+  blocks: 64
+
+updates:
+  refresh-interval-ticks: 60
+  max-chunks-per-tick: 4
+  max-blockchanges-per-tick: 8000
+  async-compute: true
+
+visibility:
+  consider-water-exposed: true
+  consider-lava-exposed: true
+  consider-leaves-exposed: false
+
+randomization:
+  seed-mode: "PER_PLAYER"     # PER_PLAYER gives unique decoys per player
+  per-player-salt: true
+
+overworld:
+  enabled: true
+  base-blocks:
+    - STONE
+    - DEEPSLATE
+  deepslate-y-threshold: 0
+  fake-ores:
+    DIAMOND_ORE:
+      stone-variant: DIAMOND_ORE
+      deepslate-variant: DEEPSLATE_DIAMOND_ORE
+      weight: 2
+      min-vein-size: 2
+      max-vein-size: 8
+      min-y: -64
+      max-y: 16
+    IRON_ORE:
+      stone-variant: IRON_ORE
+      deepslate-variant: DEEPSLATE_IRON_ORE
+      weight: 5
+      min-vein-size: 3
+      max-vein-size: 9
+      min-y: -64
+      max-y: 72
+    GOLD_ORE:
+      stone-variant: GOLD_ORE
+      deepslate-variant: DEEPSLATE_GOLD_ORE
+      weight: 3
+      min-vein-size: 2
+      max-vein-size: 9
+      min-y: -64
+      max-y: 32
+    LAPIS_ORE:
+      stone-variant: LAPIS_ORE
+      deepslate-variant: DEEPSLATE_LAPIS_ORE
+      weight: 3
+      min-vein-size: 2
+      max-vein-size: 7
+      min-y: -64
+      max-y: 64
+    COAL_ORE:
+      stone-variant: COAL_ORE
+      deepslate-variant: DEEPSLATE_COAL_ORE
+      weight: 5
+      min-vein-size: 4
+      max-vein-size: 17
+      min-y: 0
+      max-y: 192
+    COPPER_ORE:
+      stone-variant: COPPER_ORE
+      deepslate-variant: DEEPSLATE_COPPER_ORE
+      weight: 4
+      min-vein-size: 4
+      max-vein-size: 10
+      min-y: -16
+      max-y: 112
+    REDSTONE_ORE:
+      stone-variant: REDSTONE_ORE
+      deepslate-variant: DEEPSLATE_REDSTONE_ORE
+      weight: 3
+      min-vein-size: 3
+      max-vein-size: 8
+      min-y: -64
+      max-y: 16
+    EMERALD_ORE:
+      stone-variant: EMERALD_ORE
+      deepslate-variant: DEEPSLATE_EMERALD_ORE
+      weight: 1
+      min-vein-size: 1
+      max-vein-size: 2
+      min-y: -16
+      max-y: 320
+  placement:
+    mode: "VEINS"              # DENSITY, PERCENT, or VEINS
+    density-per-chunk: 800
+    percent: 8.0
+    veins-per-chunk: 60
+  fake-geodes:
+    enabled: true
+    chance-per-chunk: 0.10
+    min-y: -64
+    max-y: 30
+    min-radius: 3
+    max-radius: 5
+    outer-shell: SMOOTH_BASALT
+    middle-layer: CALCITE
+    inner-block: AMETHYST_BLOCK
+    budding-block: BUDDING_AMETHYST
+    budding-chance: 0.15
+    place-clusters: true
+    cluster-block: AMETHYST_CLUSTER
+
+nether:
+  enabled: true
+  base-blocks:
+    - NETHERRACK
+  fake-ores:
+    ANCIENT_DEBRIS:
+      variant: ANCIENT_DEBRIS
+      weight: 2
+      min-vein-size: 1
+      max-vein-size: 3
+      min-y: 8
+      max-y: 119
+    NETHER_GOLD_ORE:
+      variant: NETHER_GOLD_ORE
+      weight: 3
+      min-vein-size: 2
+      max-vein-size: 6
+      min-y: 10
+      max-y: 117
+    NETHER_QUARTZ_ORE:
+      variant: NETHER_QUARTZ_ORE
+      weight: 4
+      min-vein-size: 3
+      max-vein-size: 8
+      min-y: 10
+      max-y: 117
+  placement:
+    mode: "VEINS"
+    density-per-chunk: 300
+    percent: 6.0
+    veins-per-chunk: 8
+
+worlds:
+  enabled-worlds:
+    - "world"
+    - "world_nether"
+  disabled-worlds:
+    - "world_the_end"
+    - "world_lobby"
+
+permissions:
+  bypass: "antixray.bypass"
+
+triggers:
+  on-block-place: true
+  on-explosion: true
+  on-piston: true
+  on-block-update: true

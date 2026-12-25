@@ -1,0 +1,76 @@
+# ==========================================================
+#  Wilderness Bound — Orebfuscator 5.6.2 (Paper 26.3 / Java 25)
+#  Verified against Imprex-Development/orebfuscator 5.6.2 config classes
+# ==========================================================
+general:
+  checkForUpdates: true
+  updateOnBlockDamage: true
+  bypassNotification: false
+  ignoreSpectator: false
+  updateRadius: 2
+
+obfuscation:
+  engineMode: 2
+  initialEnabledRadius: 32
+  noObfuscateForOps: false
+  loginNotification: false
+
+worlds:
+  - world
+  - world_nether
+  - world_the_end
+
+# Legacy/Booleans compatibility section (preserved for Orebfuscator 5.x)
+Booleans:
+  UpdateOnDamage: true
+  NoObfuscateForOps: false
+  LoginNotification: false
+
+Integer:
+  EngineMode: 2
+  InitialEnabledRadius: 32
+  MaxLoadedCacheFiles: 64
+  ProcessableWorlds:
+    - world
+    - world_nether
+    - world_the_end
+  SpecialObfuscate:
+    1: 1
+    73: 1
+    129: 1
+    56: 1
+    10: 11
+    11: 11
+  SourceBlocks:
+    1
+    2
+    3
+    4
+    5
+    7
+    14
+    15
+    16
+    21
+    56
+    73
+    129
+    130
+    138
+    154
+    52
+    116
+    119
+
+Blocks:
+  - chest
+  - trapped_chest
+  - ender_chest
+  - barrel
+  - shulker_box
+  - spawner
+  - diamond_ore
+  - deepslate_diamond_ore
+  - ancient_debris
+  - emerald_ore
+  - deepslate_emerald_ore

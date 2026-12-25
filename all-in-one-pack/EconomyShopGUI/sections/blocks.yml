@@ -1,0 +1,22 @@
+# ==========================================================
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Section: Blocks
+#  Verified exact v6/v7 sections/*.yml schema (REQUIRED in 7.4.0!)
+# ==========================================================
+enable: true
+slot: 10
+title: "&#2ECC71&lWilderness Shop &8| &fBuilding Blocks"
+sub-section: false
+hidden: false
+economy: VAULT
+fill-item:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+item:
+  material: GRASS_BLOCK
+  name: "&#2ECC71&lBuilding Blocks"
+  enchantment-glint: true
+  lore:
+    - "&8&m------------------------"
+    - "&7Wood, stone, glass & building supplies."
+    - ""
+    - "&e➜ Click to Browse"

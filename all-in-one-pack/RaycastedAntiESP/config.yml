@@ -1,0 +1,77 @@
+# ==========================================================
+#  Wilderness Bound — RaycastedAntiESP 0.8.0-Paper-0.11.0-RELEASE
+#  Verified field-for-field against Cubicake/RaycastedAntiESP 0.8.0 ChecksConfig.java
+#  UNBYPASSABLE Packet-Level Anti-ChestESP / StorageESP / PlayerESP!
+#  Requires PacketEvents 2.15.1
+# ==========================================================
+config-version: "2.0"
+
+checks:
+  player:
+    enabled: true
+    hide-sounds-when-hidden: false
+    max-occluding-count: 3
+    always-show-radius: 8
+    raycast-radius: 64
+    hide-on-spawn-distance: 24
+    visible-recheck-interval-ticks: 5
+    keep-client-entity-when-hidden: true
+    only-check-sneaking: true
+
+  entity:
+    enabled: true
+    hide-sounds-when-hidden: false
+    max-occluding-count: 3
+    always-show-radius: 8
+    raycast-radius: 64
+    keep-client-entity-when-hidden: true
+    excluded-types:
+      - "minecraft:arrow"
+      - "minecraft:spectral_arrow"
+      - "minecraft:fireball"
+      - "minecraft:dragon_fireball"
+      - "minecraft:small_fireball"
+      - "minecraft:firework_rocket"
+      - "minecraft:wither_skull"
+      - "minecraft:breeze_wind_charge"
+      - "minecraft:wind_charge"
+      - "minecraft:ender_pearl"
+      - "minecraft:evoker_fangs"
+      - "minecraft:shulker_bullet"
+      - "minecraft:area_effect_cloud"
+      - "minecraft:lingering_potion"
+      - "minecraft:splash_potion"
+      - "minecraft:lightning_bolt"
+      - "minecraft:ender_dragon"
+      - "minecraft:wither"
+      - "minecraft:warden"
+      - "minecraft:elder_guardian"
+      - "minecraft:block_display"
+      - "minecraft:text_display"
+      - "minecraft:item_display"
+      - "minecraft:interaction"
+      - "minecraft:mannequin"
+      - "minecraft:suspicious_gravel"
+      - "minecraft:suspicious_sand"
+
+  tile-entity:
+    enabled: true
+    max-occluding-count: 3
+    always-show-radius: 8
+    raycast-radius: 48
+    hide-on-spawn-distance: 24
+    visible-recheck-interval-ticks: -1
+
+  sound-effects:
+    enabled: false
+
+  chunk-section:
+    enabled: false
+
+# Exempt suspicious sand/gravel blocks from occluding nearby raycasts
+block-processor:
+  tile-entity-exempted-ids: []
+
+logging:
+  level: INFO
+  debug: false

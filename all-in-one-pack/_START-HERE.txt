@@ -1,0 +1,35 @@
+# ==========================================================
+#  WILDERNESS BOUND — ALL-IN-ONE CONFIGS & ROLES PACK (1 ZIP!)
+#  Includes ALL 34 plugin configs + All 8 Roles + Red Bold Owner + lie_kg
+# ==========================================================
+
+EVERYTHING IS IN THIS SINGLE ZIP — NO SECOND ZIP NEEDED!
+
+WHAT IS INSIDE THIS 1 ZIP:
+  - ALL 34 plugin config folders ready for /plugins/:
+      AntiXRAY, AuthMe, BlueMap, Chunky, CoreProtect, DeluxeMenus,
+      EconomyShopGUI, Essentials, FancyNpcs, Geyser-Spigot, GriefPrevention,
+      GrimAC, HLobbySpawn, LPC, LibertyBans, LuckPerms, NBTAPI, Orebfuscator,
+      PlaceholderAPI, ProtocolLib, RaycastedAntiESP, SkinsRestorer, StopESP,
+      SupremeTags (with roles.yml), TAB, Vault, ViaBackwards, ViaVersion,
+      WildernessBoundCore, WorldEdit, WorldGuard, floodgate, openeco, packetevents
+  - TAB/config.yml, TAB/groups.yml, TAB/animations.yml, TAB/users.yml, TAB/messages.yml
+  - LPC/config.yml
+  - LuckPerms/config.yml
+  - CONSOLE-COMMANDS.txt  (all 8 roles + Red Bold OWNER + lie_kg + PAPI + reloads)
+  - ROLE-CHEATSHEET.txt   (how to give roles to any player later)
+
+----------------------------------------------------------
+HOW TO INSTALL (3 SIMPLE STEPS)
+----------------------------------------------------------
+1. Stop your server in Pelican / Pterodactyl.
+2. Go to File Manager -> /plugins/ -> Upload THIS 1 ZIP -> Click UNZIP
+   directly inside /plugins/ (overwrite existing files when asked).
+   -> Every config lands directly in /plugins/TAB/, /plugins/LPC/,
+      /plugins/LuckPerms/, /plugins/SupremeTags/, etc.!
+   -> (Optional: after unzipping, you can delete the 3 .txt files in /plugins/
+      or move them into /plugins/TAB/ so /plugins/ stays spotless!)
+3. Start your server, then open CONSOLE-COMMANDS.txt from this ZIP,
+   replace 'lie_kg' only if playing from another account, and paste the
+   lines (skipping '#' lines) into your SERVER CONSOLE (NO leading '/').
+4. Type 'stop' -> 'Start' (or rejoin) and you are 100% DONE!

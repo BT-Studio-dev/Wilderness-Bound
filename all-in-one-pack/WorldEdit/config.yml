@@ -1,0 +1,48 @@
+# ==========================================================
+#  Wilderness Bound — WorldEdit 7.4.7-beta-01 (Paper 26.3 / Java 25)
+#  Verified against EngineHub/WorldEdit 7.4.7 worldedit-bukkit/config.yml
+# ==========================================================
+limits:
+  max-blocks-changed:
+    default: -1
+    maximum: 500000
+  vertical-height:
+    default: 384
+  max-polygonal-points:
+    default: -1
+    maximum: 20
+  max-radius: -1
+  max-super-pickaxe-size: 5
+  max-brush-radius: 5
+  butcher-radius:
+    default: -1
+    maximum: -1
+  disallowed-blocks: []
+
+use-inventory:
+  creative-overrides: false
+  creative-mode: false
+  enable: false
+
+logging:
+  log-commands: true
+  console: true
+  file: worldedit.log
+
+wand-item: minecraft:wooden_axe
+navigation-wand:
+  item: minecraft:compass
+  max-distance: 100.0
+  use-all-materials: false
+
+scripting:
+  timeout: 3000
+  max-memory: 8388608
+
+calculation:
+  timeout: 100
+  max-items: 10000
+
+web-ui:
+  enable: true
+  url: https://athionmx.github.io/tradition/ui/

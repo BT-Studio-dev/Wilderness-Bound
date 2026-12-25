@@ -1,0 +1,20 @@
+# ==========================================================
+#  Wilderness Bound — ViaBackwards 5.13.2 (Paper 26.3 / Java 25)
+#  Verified field-for-field against ViaVersion/ViaBackwards 5.13.2 config.yml
+#  Works alongside ViaVersion 5.13.2 so 1.20.x–1.21.x players can join Paper 26.3
+# ==========================================================
+check-for-updates: true
+send-supported-versions: false
+pass-original-item-name-to-resource-packs: true
+always-show-original-mob-name: true
+add-custom-enchants-into-lore: true
+add-teamcolor-to-prefix: true
+fix-1_13-face-player: false
+fix-formatted-inventory-titles: true
+handle-pings-as-inv-acknowledgements: false
+bedrock-at-y-0: false
+sculk-shriekers-to-crying-obsidian: true
+scaffolding-to-water: false
+map-darkness-effect: true
+map-custom-model-data: true
+map-display-entities: true

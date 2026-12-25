@@ -1,0 +1,67 @@
+# ==========================================================
+#  Wilderness Bound — Staff Moderation & Anti-Cheat Panel
+# ==========================================================
+menu_title: "&#2ECC71&lWilderness Bound &8| &cStaff Panel"
+open_command:
+  - staffpanel
+  - wbadmin
+size: 27
+
+items:
+  ban_list:
+    material: IRON_DOOR
+    slot: 10
+    priority: 1
+    display_name: "&c&lBan List (LibertyBans)"
+    lore:
+      - "&7View active bans and punishments."
+      - "&e➜ Click to run /banlist"
+    left_click_commands:
+      - "[player] banlist"
+      - "[close]"
+
+  chestguard_status:
+    material: TRAPPED_CHEST
+    slot: 12
+    priority: 2
+    display_name: "&#2ECC71&lChestGuard Anti-Cheat"
+    lore:
+      - "&7Toggle live Chesting-Hacker alerts"
+      - "&7(ChestStealer, ChestESP, Illegal Reach, Honeypots)."
+      - "&7Backed by RaycastedAntiESP, StopESP & AntiXRAY."
+      - "&e➜ Click to toggle /wb ac alerts"
+    left_click_commands:
+      - "[player] wb ac alerts"
+      - "[close]"
+
+  grim_alerts:
+    material: DIAMOND_SWORD
+    slot: 14
+    priority: 3
+    display_name: "&#E67E22&lGrimAC Alerts"
+    lore:
+      - "&7Toggle live GrimAC combat/movement alerts."
+      - "&e➜ Click to run /grim alerts"
+    left_click_commands:
+      - "[player] grim alerts"
+      - "[close]"
+
+  coreprotect_inspect:
+    material: WOODEN_AXE
+    slot: 16
+    priority: 4
+    display_name: "&a&lCoreProtect Inspect"
+    lore:
+      - "&7Toggle block & chest transaction inspector."
+      - "&e➜ Click to run /co inspect"
+    left_click_commands:
+      - "[player] co inspect"
+      - "[close]"
+
+  close:
+    material: BARRIER
+    slot: 22
+    priority: 5
+    display_name: "&c&lClose"
+    left_click_commands:
+      - "[close]"

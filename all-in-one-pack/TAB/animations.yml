@@ -1,0 +1,48 @@
+# Wilderness Bound - TAB 6.3.0 animations.yml
+scoreboard_logo:
+  interval: 150
+  texts:
+    - "&#2ECC71&lWILDERNESS BOUND"
+    - "&#4AD284&lWILDERNESS BOUND"
+    - "&#D4AF37&lWILDERNESS BOUND"
+    - "&#82E0AA&lWILDERNESS BOUND"
+
+tab_logo:
+  interval: 150
+  texts:
+    - "&#2ECC71&lWILDERNESS BOUND"
+    - "&#4AD284&lWILDERNESS BOUND"
+    - "&#D4AF37&lWILDERNESS BOUND"
+    - "&#82E0AA&lWILDERNESS BOUND"
+
+bar:
+  interval: 180
+  texts:
+    - "&8&m                                &r"
+
+server_info:
+  interval: 3000
+  texts:
+    - "&7PLAY &8» &fplay.wildernessbound.gg"
+    - "&7DISCORD &8» &fdiscord.gg/wildernessbound"
+    - "&7STORE &8» &fstore.wildernessbound.gg"
+    - "&7EDITION &8» &aPaper 26.3"
+
+top_info:
+  interval: 3000
+  texts:
+    - "&7PING &8: &#2ECC71%ping%ms"
+    - "&7ONLINE &8: &#2ECC71%online%&8/&7100"
+    - "&7WORLD &8: &#2ECC71%world%"
+
+webstore_link:
+  interval: 200
+  texts:
+    - "&#2ECC71store.wildernessbound.gg"
+    - "&#D4AF37store.wildernessbound.gg"
+
+discord_link:
+  interval: 200
+  texts:
+    - "&#34D399discord.gg/wildernessbound"
+    - "&#38BDF8discord.gg/wildernessbound"

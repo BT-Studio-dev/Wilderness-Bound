@@ -1,0 +1,284 @@
+# ==========================================================
+#  Wilderness Bound — EconomyShopGUI 7.4.0 (Paper 26.3 / Java 25)
+#  Verified against EconomyShopGUI v7 official wiki (wiki.gpplugins.com)
+#  CRITICAL: config-version MUST remain 2.0.0.0 so shops are not reset!
+# ==========================================================
+config-version: 2.0.0.0
+
+#---------------------------------------General Settings----------------------------------------------------
+language-file: lang-en.yml
+per-player-languages: false
+locale: en-US
+currency-format: "#,##0.##"
+
+abbreviations:
+  enabled: true
+  formats:
+    - 'k'
+    - 'm'
+    - 'b'
+    - 't'
+
+update-checking: true
+debug: false
+
+#---------------------------------------Economy & Transactions----------------------------------------------
+economy-provider: VAULT
+
+currency-formats:
+  vault:
+    singular: "$"
+    plural: "$"
+    friendly: "money"
+
+transaction-log: true
+log-player-transactions: true
+drop-remaining-items-on-ground: false
+shop-stands: false
+
+banned-gamemodes:
+  - CREATIVE
+  - SPECTATOR
+
+enable-disabled-worlds: false
+disabled-worlds-per-command:
+  shop: []
+  sellall:
+    - 'world_lobby'
+  sellgui:
+    - 'world_lobby'
+
+#---------------------------------------Commands-----------------------------------------------------------
+commands:
+  sellall: true
+  shop: true
+  sreload: true
+  editshop: true
+  sellgui: true
+
+shop-commands:
+  - "shop"
+sellall-commands:
+  - "sellall"
+sellgui-commands:
+  - "sellgui"
+
+#---------------------------------------Main Menu & Navigation Bars-----------------------------------------
+main-menu:
+  gui-rows: 3
+  fill-item:
+    enable: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+
+main-menu-nav-bar:
+  enabled: true
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    player_profile:
+      material: PLAYER_HEAD
+      slot: 1
+      skullowner: "%player_name%"
+      name: "&#2ECC71&l%player_name%"
+      lore:
+        - "&7Balance: &a$%player_balance%"
+    close_button:
+      material: BARRIER
+      slot: 9
+      name: "&c&lClose Shop"
+      action: BACK
+
+shops-nav-bar:
+  enabled: true
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    player_profile:
+      material: PLAYER_HEAD
+      slot: 1
+      skullowner: "%player_name%"
+      name: "&#2ECC71&l%player_name%"
+      lore:
+        - "&7Balance: &a$%player_balance%"
+    page_back_button:
+      material: RED_STAINED_GLASS_PANE
+      slot: 4
+      name: "&c« Previous Page"
+      action: PAGE_BACK
+      paginated:
+        enabled: true
+        orElse:
+          material: STRUCTURE_VOID
+          name: "&8No previous page"
+          action: NONE
+    current_page:
+      material: PAPER
+      slot: 5
+      name: "&ePage %page%"
+    page_next_button:
+      material: LIME_STAINED_GLASS_PANE
+      slot: 6
+      name: "&aNext Page »"
+      action: PAGE_NEXT
+      paginated:
+        enabled: true
+        orElse:
+          material: STRUCTURE_VOID
+          name: "&8No next page"
+          action: NONE
+    back_button:
+      material: BARRIER
+      slot: 9
+      name: "&c&lBack to Shop"
+      action: BACK
+
+transaction-screen-nav-bar:
+  enabled: true
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    player_profile:
+      material: PLAYER_HEAD
+      slot: 1
+      skullowner: "%player_name%"
+      name: "&#2ECC71&l%player_name%"
+    back_button:
+      material: BARRIER
+      slot: 9
+      name: "&c&lAbort"
+      action: BACK
+
+sellgui-nav-bar:
+  enabled: true
+  fill-item:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  items:
+    info_item:
+      material: NETHER_STAR
+      slot: 5
+      name: "&#2ECC71&lWilderness SellGUI"
+      lore:
+        - "&7Drop items in to sell them."
+        - "&7Everything will be sold upon closing."
+        - "&7Unsellable items will be returned."
+
+#---------------------------------------Buy / Sell Screens------------------------------------------------
+buy-screen:
+  menu-size: 3
+  items:
+    1:
+      material: RED_STAINED_GLASS_PANE
+      name: "&c-32"
+      stack-size: 32
+      action: REMOVE32
+      slot: 10
+    2:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: "&6-1"
+      action: REMOVE1
+      slot: 11
+    3:
+      material: EMERALD
+      name: "&a&lConfirm Purchase"
+      lore:
+        - "&7Total Price: &a$%price%"
+      action: CONFIRM_TRANSACTION
+      slot: 13
+      type: CONFIRM
+    4:
+      material: LIME_STAINED_GLASS_PANE
+      name: "&a+1"
+      action: ADD1
+      slot: 15
+    5:
+      material: GREEN_STAINED_GLASS_PANE
+      name: "&a+32"
+      stack-size: 32
+      action: ADD32
+      slot: 16
+    6:
+      slot: 4
+      type: SELECTED_ITEM
+      lore:
+        - "&7Amount: &f%amount%"
+    7:
+      material: BARRIER
+      name: "&c&lCancel"
+      slot: 22
+      action: BACK
+
+sell-screen:
+  menu-size: 3
+  items:
+    1:
+      material: RED_STAINED_GLASS_PANE
+      name: "&c-32"
+      stack-size: 32
+      action: REMOVE32
+      slot: 10
+    2:
+      material: ORANGE_STAINED_GLASS_PANE
+      name: "&6-1"
+      action: REMOVE1
+      slot: 11
+    3:
+      material: GOLD_INGOT
+      name: "&6&lConfirm Sale"
+      lore:
+        - "&7Total Earnings: &a$%price%"
+      action: CONFIRM_TRANSACTION
+      slot: 13
+      type: CONFIRM
+    4:
+      material: LIME_STAINED_GLASS_PANE
+      name: "&a+1"
+      action: ADD1
+      slot: 15
+    5:
+      material: GREEN_STAINED_GLASS_PANE
+      name: "&a+32"
+      stack-size: 32
+      action: ADD32
+      slot: 16
+    6:
+      slot: 4
+      type: SELECTED_ITEM
+      lore:
+        - "&7Amount: &f%amount%"
+    7:
+      material: BARRIER
+      name: "&c&lCancel"
+      slot: 22
+      action: BACK
+
+#---------------------------------------Discounts & Sell Multipliers----------------------------------------
+enable-discounts: true
+discounts:
+  all:
+    vip: 5
+    explorer: 2
+
+enable-sell-multipliers: true
+sell-multipliers:
+  all:
+    vip: 10
+    explorer: 5
+
+#---------------------------------------Lore & Item Handling----------------------------------------------
+lore-arrangement:
+  - 'special-lore'
+  - 'buy-prices'
+  - 'sell-prices'
+  - 'decoration-lore'
+  - 'item-lore'
+
+damaged-items:
+  enabled: true
+  price-difference: 0.85
+
+max-page-size: 50
