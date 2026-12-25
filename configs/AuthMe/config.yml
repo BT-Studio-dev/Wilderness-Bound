@@ -1,0 +1,76 @@
+# ==========================================================
+#  Wilderness Bound — AuthMe Reloaded 6.1.0 (Paper 26.3 / Java 25)
+#  Verified field-for-field against AuthMe/AuthMeReloaded 6.1.0 source
+#  Custom messages in plugins/AuthMe/messages/messages_en.yml
+# ==========================================================
+DataSource:
+  backend: SQLITE
+  caching: true
+  mySQLHost: "127.0.0.1"
+  mySQLPort: 3306
+  mySQLUseSSL: true
+  mySQLCheckServerCertificate: true
+  mySQLAllowPublicKeyRetrieval: true
+  mySQLUsername: "authme"
+  mySQLPassword: ""
+  mySQLDatabase: "authme"
+  mySQLTablename: "authme"
+  poolSize: 10
+  maxLifetime: 1800
+
+Security:
+  SQLProblem:
+    stopServer: true
+  console:
+    logConsole: true
+  captcha:
+    useCaptcha: true
+    maxLoginTry: 4
+    captchaLength: 5
+    captchaCountReset: 60
+    requireForRegistration: false
+  tempban:
+    enableTempban: true
+    maxLoginTries: 6
+    tempbanLength: 30
+    minutesBeforeCounterReset: 15
+
+settings:
+  messagesLanguage: "en"
+  perPlayerLocale: false
+  sessions:
+    enabled: true
+    timeout: 10
+  registration:
+    enabled: true
+    messageInterval: 5
+    force: true
+    type: PASSWORD
+    secondArg: CONFIRMATION
+    forceKickAfterRegister: false
+    forceLoginAfterRegister: true
+  restrictions:
+    allowChat: false
+    hideChat: false
+    allowMovement: false
+    maxRegPerIp: 2
+    minNicknameLength: 3
+    maxNicknameLength: 16
+    ForceSingleSession: true
+    ForceSpawnLocOnJoin:
+      enabled: false
+    SaveQuitLocation: true
+    teleportUnAuthedToSpawn: true
+    loginTimeout: 45
+    registerTimeout: 60
+    ProtectInventoryBeforeLogIn: true
+    DenyTabCompleteBeforeLogin: true
+    displayOtherAccounts: true
+  security:
+    minPasswordLength: 6
+    passwordMaxLength: 32
+    passwordHash: SHA256
+  useWelcomeMessage: true
+  broadcastWelcomeMessage: false
+  applyBlindEffect: true
+  preventOtherCase: true

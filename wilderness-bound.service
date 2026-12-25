@@ -1,0 +1,17 @@
+[Unit]
+Description=Wilderness Bound — Minecraft Paper 26.3 Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minecraft
+WorkingDirectory=/opt/minecraft/wilderness-bound
+ExecStart=/usr/bin/java @user_jvm_args.txt -jar paper.jar --nogui
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=0 130 143
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,192 @@
+# Wilderness Bound - TAB 6.3.0 config.yml (Paper 26.3 / Java 25)
+header-footer:
+  enabled: true
+  designs:
+    lobby:
+      display-condition: "%world%=world_lobby"
+      header:
+        - "&8&m                                        &r"
+        - "%animation:tab_logo%"
+        - "&7WORLD: &#2ECC71%world%"
+        - "&r"
+      footer:
+        - "&r"
+        - "&7WEBSTORE: %animation:webstore_link%"
+        - "&7DISCORD: %animation:discord_link%"
+        - "&8&m                                        &r"
+    default:
+      header:
+        - "&8&m                                        &r"
+        - "%animation:tab_logo%"
+        - "&7WORLD: &#2ECC71%world%"
+        - "&r"
+      footer:
+        - "&r"
+        - "&7WEBSTORE: %animation:webstore_link%"
+        - "&7DISCORD: %animation:discord_link%"
+        - "&8&m                                        &r"
+
+tablist-name-formatting:
+  enabled: true
+  disable-condition: "%world%=disabledworld"
+
+scoreboard-teams:
+  enabled: true
+  enable-collision: false
+  invisible-nametags: false
+  sorting-types:
+    - "GROUPS:owner,admin,moderator,helper,builder,vip,explorer,default"
+    - "PLACEHOLDER_A_TO_Z:%player%"
+  case-sensitive-sorting: false
+  can-see-friendly-invisibles: true
+  disable-condition: "%world%=disabledworld"
+
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "&7Ping: %ping%ms"
+  title: "Wilderness Bound"
+  render-type: INTEGER
+  disable-condition: "%world%=disabledworld"
+
+belowname-objective:
+  enabled: false
+  value: "%health%"
+  fancy-value: "&c%health%"
+  fancy-value-default: "20"
+  title: "&cHealth"
+  disable-condition: "%world%=disabledworld"
+  view-distance: 10
+
+prevent-spectator-effect:
+  enabled: false
+
+bossbar:
+  enabled: false
+  toggle-command: /bossbar
+  remember-toggle-choice: false
+  hidden-by-default: false
+  bars: {}
+
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    wilderness_survival:
+      title: "%animation:scoreboard_logo%"
+      display-condition: "%world%!=world_lobby"
+      lines:
+        - "&7%date% &8| &f%time%"
+        - "&r"
+        - "&7RANK: %luckperms-prefix%"
+        - "&7WORLD: &#2ECC71%world%"
+        - "&r"
+        - "&#2ECC71&lSTATS"
+        - "&8» &f⚔ &7KILLS: &#FF5555%statistic_player_kills%"
+        - "&8» &f☠ &7DEATHS: &#C678DD%statistic_deaths%"
+        - "&8» &f⌚ &7PLAYTIME: &#D4AF37%statistic_days_played%d %statistic_hours_played%h"
+        - "&8» &f✦ &7BALANCE: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&r"
+        - "%animation:server_info%"
+    wilderness_lobby:
+      title: "%animation:scoreboard_logo%"
+      display-condition: "%world%=world_lobby"
+      lines:
+        - "&7%date% &8| &f%time%"
+        - "&r"
+        - "&7RANK: %luckperms-prefix%"
+        - "&7WORLD: &#2ECC71%world%"
+        - "&r"
+        - "&#2ECC71&lSERVER"
+        - "&8» &7ONLINE: &#2ECC71%online%&8/&7100"
+        - "&8» &7PING: &#2ECC71%ping%ms"
+        - "&8» &f✦ &7BALANCE: &#2ECC71$%vault_eco_balance_fixed%"
+        - "&r"
+        - "&7PLAY &8» &#2ECC71/navigator"
+
+layout:
+  enabled: false
+  direction: COLUMNS
+  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
+  enable-remaining-players-text: true
+  remaining-players-text: "... and %s more"
+  empty-slot-ping-value: 1000
+  layouts: {}
+
+ping-spoof:
+  enabled: false
+  value: 0
+
+global-playerlist:
+  enabled: false
+  display-others-as-spectators: false
+  display-vanished-players-as-spectators: true
+  isolate-unlisted-servers: false
+  update-latency: false
+  spy-servers: []
+  server-groups: {}
+
+placeholders:
+  date-format: "dd/MM/yyyy"
+  time-format: "HH:mm"
+  time-offset: 0
+  register-tab-expansion: false
+  locale: en-US
+
+placeholder-output-replacements:
+  "%essentials_vanished%":
+    "yes": "&7[V] &r"
+    "no": ""
+
+conditions: {}
+
+placeholder-refresh-intervals:
+  default-refresh-interval: 1000
+  "%player_ping%": 1000
+  "%vault_eco_balance_fixed%": 2000
+  "%statistic_player_kills%": 3000
+  "%statistic_deaths%": 3000
+  "%online%": 1000
+
+assign-groups-by-permissions: false
+primary-group-finding-list:
+  - owner
+  - admin
+  - moderator
+  - helper
+  - builder
+  - vip
+  - explorer
+  - default
+
+permission-refresh-interval: 1000
+debug: false
+
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: password
+  useSSL: true
+
+proxy-support:
+  enabled: false
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+config-version: 8
+
+per-world-playerlist:
+  enabled: false
+  disable-condition: "%world%=disabledworld"
+  allow-bypass-permission: false
+  shared-playerlist-world-groups: {}
+
+compensate-for-packetevents-bug: false

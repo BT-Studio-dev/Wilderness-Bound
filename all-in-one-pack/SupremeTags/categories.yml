@@ -1,0 +1,69 @@
+# ==========================================================
+#  Wilderness Bound — SupremeTags 3.0.4 Categories (MiniMessage)
+#  Verified against ScapeCodes/SupremeTags 3.0.4 categories.yml
+# ==========================================================
+categories-menu-fill-empty: true
+
+categories:
+  default:
+    title: '<reset><gradient:#2ECC71:#D4AF37><bold>Wilderness Tags</bold></gradient> <reset><dark_gray>(%page%/%max_pages%)'
+    material: 'NAME_TAG'
+    custom-model-data: 0
+    cost-category: false
+    glow: true
+    id_display: '<reset><gradient:#2ECC71:#D4AF37><bold>Wilderness Tags</bold></gradient>'
+    slot: 11
+    lore:
+      - '<reset><dark_gray>-----------------------------'
+      - '<reset><gray>Available tags: <white>%tags_amount%'
+      - ''
+      - '<reset><yellow>Click to browse tags!'
+      - '<reset><dark_gray>-----------------------------'
+    filter-labels:
+      selected: '<reset><green><bold>WILDERNESS'
+      unselected: '<reset><gray>Wilderness'
+    permission: 'supremetags.category.default'
+    permission-see-category: false
+    no-permission-message: '<reset><red>You do not have permission to open Wilderness Tags!'
+
+  premium:
+    title: '<reset><gold><bold>Premium & Animated Tags</bold> <reset><dark_gray>(%page%/%max_pages%)'
+    material: 'EMERALD'
+    custom-model-data: 0
+    cost-category: false
+    glow: true
+    id_display: '<reset><gold><bold>Premium & Animated Tags</bold>'
+    slot: 13
+    lore:
+      - '<reset><dark_gray>-----------------------------'
+      - '<reset><gray>Available tags: <white>%tags_amount%'
+      - ''
+      - '<reset><yellow>Click to browse premium tags!'
+      - '<reset><dark_gray>-----------------------------'
+    filter-labels:
+      selected: '<reset><gold><bold>PREMIUM'
+      unselected: '<reset><gray>Premium'
+    permission: 'supremetags.category.premium'
+    permission-see-category: false
+    no-permission-message: '<reset><red>You do not have permission to open Premium Tags!'
+
+  staff:
+    title: '<reset><green><bold>Staff Tags</bold> <reset><dark_gray>(%page%/%max_pages%)'
+    material: 'NETHER_STAR'
+    custom-model-data: 0
+    cost-category: false
+    glow: true
+    id_display: '<reset><green><bold>Staff Tags</bold>'
+    slot: 15
+    lore:
+      - '<reset><dark_gray>-----------------------------'
+      - '<reset><gray>Available tags: <white>%tags_amount%'
+      - ''
+      - '<reset><yellow>Click to browse staff tags!'
+      - '<reset><dark_gray>-----------------------------'
+    filter-labels:
+      selected: '<reset><green><bold>STAFF'
+      unselected: '<reset><gray>Staff'
+    permission: 'supremetags.category.staff'
+    permission-see-category: true
+    no-permission-message: '<reset><red>You do not have permission to open Staff Tags!'

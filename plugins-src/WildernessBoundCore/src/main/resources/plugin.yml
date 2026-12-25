@@ -1,0 +1,69 @@
+# Wilderness Bound core plugin — Paper 26.3 / Java 25 (CI rebuild, 24 Dec 2026)
+name: WildernessBoundCore
+version: '${version}'
+main: com.wildernessbound.core.WildernessBoundPlugin
+api-version: '26.3'
+author: WildernessBoundTeam
+description: Official Wilderness Bound Paper 26.3 Core Plugin — ChestGuard Anti-Chesting-Hacker Engine & Lobby Hub System.
+
+softdepend:
+  - LuckPerms
+  - Vault
+  - VaultUnlocked
+  - OpenEco
+  - PlaceholderAPI
+  - TAB
+  - LPC
+  - SupremeTags
+  - FancyNpcs
+  - HLobbySpawn
+  - DeluxeMenus
+  - EconomyShopGUI
+  - Essentials
+  - LibertyBans
+  - CoreProtect
+  - GrimAC
+  - PacketEvents
+  - ProtocolLib
+  - RaycastedAntiESP
+  - StopESP
+  - AntiXRAY
+  - AuthMe
+  - BlueMap
+  - Geyser
+  - Floodgate
+  - GriefPrevention
+  - SkinsRestorer
+
+commands:
+  wildernessbound:
+    description: Main Wilderness Bound admin & anti-chest-hacker command
+    aliases: [wb, wbcore]
+    usage: /wb <status|ac|honeypot|setlobbyspawn|reload>
+  lobby:
+    description: Teleport to or configure the Wilderness Bound Lobby Hub
+    aliases: [hub, l]
+    usage: /lobby [setspawn]
+
+permissions:
+  wildernessbound.admin:
+    description: Full administrative access to WildernessBoundCore
+    default: op
+  wildernessbound.lobby.use:
+    description: Teleport to the Wilderness Bound lobby
+    default: true
+  wildernessbound.lobby.setspawn:
+    description: Set the Wilderness Bound lobby spawn point (/lobby setspawn)
+    default: op
+  wildernessbound.lobby.build:
+    description: Bypass lobby build, break, and hotbar movement protections
+    default: op
+  wildernessbound.chestguard.alerts:
+    description: Receive live ChestGuard anti-chest-hacker alerts
+    default: op
+  wildernessbound.chestguard.admin:
+    description: Manage ChestGuard VLs, inspection, and honeypot decoy chests
+    default: op
+  wildernessbound.chestguard.bypass:
+    description: Bypass ChestGuard reach and stealer checks
+    default: false

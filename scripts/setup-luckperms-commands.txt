@@ -1,0 +1,183 @@
+# ==========================================================
+#  Wilderness Bound — LuckPerms 5.5.98 Ranks, Rank Icons & TAB Sorting
+#  Implements CraftedCroix Video 2 (Rank Icons + LPC Colors) & Video 5 (TAB Sorting)
+#  Run in Server Console (or automatically via ./scripts/post-boot-setup.sh)
+#
+#  FIXED:
+#   1. Proper hierarchy (owner -> admin -> moderator -> helper, NO upward OP leak!)
+#   2. Added username-color & message-color meta for LPC 3.7.2!
+#   3. Added exact HLobbySpawn, DeluxeMenus, EconomyShopGUI, SupremeTags & LPC permissions!
+# ==========================================================
+
+# --- 1. Create Staff & Player Ranks with Weights (Higher = Higher in Tab!) ---
+lp creategroup owner
+lp group owner setweight 100
+lp group owner setprefix 100 "\uE001 &#2ECC71&lOwner&r "
+lp group owner meta set username-color "&#2ECC71&l"
+lp group owner meta set message-color "&f"
+lp group owner permission set tab.group.owner true
+lp group owner permission set tab.group.* false
+lp group owner permission set * true
+
+lp creategroup admin
+lp group admin setweight 90
+lp group admin setprefix 90 "\uE002 &#E74C3C&lAdmin&r "
+lp group admin meta set username-color "&#E74C3C&l"
+lp group admin meta set message-color "&f"
+lp group admin permission set tab.group.admin true
+lp group admin permission set tab.group.* false
+lp group admin permission set wildernessbound.admin true
+lp group admin permission set wildernessbound.chestguard.admin true
+lp group admin permission set wildernessbound.chestguard.alerts true
+lp group admin permission set libertybans.* true
+lp group admin permission set libertybans.addon.layout.command true
+lp group admin permission set libertybans.addon.layout.use.chest_hack.target.* true
+lp group admin permission set libertybans.addon.layout.use.xray.target.* true
+lp group admin permission set libertybans.addon.layout.use.killaura.target.* true
+lp group admin permission set libertybans.addon.layout.use.griefing.target.* true
+lp group admin permission set coreprotect.* true
+lp group admin permission set grim.alerts true
+lp group admin permission set wbadmin true
+lp group admin permission set staffpanel true
+lp group admin permission set luckperms.* true
+lp group admin permission set essentials.* true
+lp group admin permission set worldguard.* true
+lp group admin permission set worldedit.* true
+lp group admin permission set raycastedantiesp.command true
+lp group admin permission set stopesp.admin true
+lp group admin permission set antixray.admin true
+lp group admin permission set lpc.colorcodes true
+lp group admin permission set lpc.rgbcodes true
+
+lp group owner parent add admin
+
+lp creategroup moderator
+lp group moderator setweight 80
+lp group moderator parent add helper
+lp group moderator setprefix 80 "\uE003 &#27AE60&lMod&r "
+lp group moderator meta set username-color "&#27AE60&l"
+lp group moderator meta set message-color "&f"
+lp group moderator permission set tab.group.moderator true
+lp group moderator permission set tab.group.* false
+lp group moderator permission set wildernessbound.chestguard.alerts true
+lp group moderator permission set wildernessbound.chestguard.admin true
+lp group moderator permission set libertybans.ban true
+lp group moderator permission set libertybans.tempban true
+lp group moderator permission set libertybans.mute true
+lp group moderator permission set libertybans.kick true
+lp group moderator permission set libertybans.warn true
+lp group moderator permission set libertybans.history true
+lp group moderator permission set libertybans.banlist true
+lp group moderator permission set libertybans.alts true
+lp group moderator permission set grim.alerts true
+lp group moderator permission set coreprotect.inspect true
+lp group moderator permission set coreprotect.lookup true
+lp group moderator permission set coreprotect.rollback true
+lp group moderator permission set staffpanel true
+lp group moderator permission set essentials.kick true
+lp group moderator permission set essentials.mute true
+lp group moderator permission set essentials.tempban true
+lp group moderator permission set essentials.vanish true
+
+lp group admin parent add moderator
+
+lp creategroup helper
+lp group helper setweight 70
+lp group helper parent add default
+lp group helper setprefix 70 "\uE004 &#34D399Helper&r "
+lp group helper meta set username-color "&#34D399"
+lp group helper meta set message-color "&f"
+lp group helper permission set tab.group.helper true
+lp group helper permission set tab.group.* false
+lp group helper permission set wildernessbound.chestguard.alerts true
+lp group helper permission set libertybans.kick true
+lp group helper permission set libertybans.mute true
+lp group helper permission set libertybans.warn true
+lp group helper permission set libertybans.history true
+lp group helper permission set libertybans.banlist true
+lp group helper permission set essentials.kick true
+lp group helper permission set essentials.mute true
+
+lp creategroup builder
+lp group builder setweight 60
+lp group builder parent add default
+lp group builder setprefix 60 "\uE005 &#E67E22Builder&r "
+lp group builder meta set username-color "&#E67E22"
+lp group builder meta set message-color "&f"
+lp group builder permission set tab.group.builder true
+lp group builder permission set tab.group.* false
+lp group builder permission set wildernessbound.lobby.build true
+lp group builder permission set worldedit.* true
+lp group builder permission set worldguard.region.claim.wilderness_claims true
+
+lp creategroup vip
+lp group vip setweight 40
+lp group vip parent add explorer
+lp group vip setprefix 40 "\uE006 &#F1C40F&lVIP&r "
+lp group vip meta set username-color "&#F1C40F"
+lp group vip meta set message-color "&f"
+lp group vip permission set tab.group.vip true
+lp group vip permission set tab.group.* false
+lp group vip permission set essentials.fly true
+lp group vip permission set essentials.nick.color true
+lp group vip permission set supremetags.tag.trailblazer true
+lp group vip permission set supremetags.tag.wildfire true
+lp group vip permission set economyshopgui.discounts.vip true
+lp group vip permission set economyshopgui.sell-multipliers.vip true
+lp group vip permission set lpc.colorcodes true
+
+lp creategroup explorer
+lp group explorer setweight 20
+lp group explorer parent add default
+lp group explorer setprefix 20 "\uE007 &#82E0AAExplorer&r "
+lp group explorer meta set username-color "&#82E0AA"
+lp group explorer meta set message-color "&f"
+lp group explorer permission set tab.group.explorer true
+lp group explorer permission set tab.group.* false
+lp group explorer permission set essentials.sethome.multiple.explorer true
+lp group explorer permission set economyshopgui.discounts.explorer true
+lp group explorer permission set economyshopgui.sell-multipliers.explorer true
+
+# --- 2. Default Player Permissions (Economy, Shop, Lobby, Tags, TAB, LPC!) ---
+lp group default setweight 10
+lp group default setprefix 10 "\uE008 &7Member&r "
+lp group default meta set username-color "&f"
+lp group default meta set message-color "&7"
+lp group default permission set tab.group.default true
+lp group default permission set tab.group.* false
+lp group default permission set wildernessbound.lobby.use true
+lp group default permission set hlobbyspawn.spawn true
+lp group default permission set hlobbyspawn.navigator true
+lp group default permission set hlobbyspawn.hideplayers true
+lp group default permission set essentials.home true
+lp group default permission set essentials.sethome true
+lp group default permission set essentials.delhome true
+lp group default permission set essentials.tpa true
+lp group default permission set essentials.tpaccept true
+lp group default permission set essentials.tpdeny true
+lp group default permission set essentials.back true
+lp group default permission set essentials.msg true
+lp group default permission set essentials.reply true
+lp group default permission set essentials.pay true
+lp group default permission set essentials.balance true
+lp group default permission set essentials.balancetop true
+lp group default permission set essentials.warp true
+lp group default permission set essentials.kit.starter true
+lp group default permission set essentials.help true
+lp group default permission set essentials.rules true
+lp group default permission set essentials.suicide true
+lp group default permission set essentials.tptoggle true
+lp group default permission set essentials.ignore true
+lp group default permission set essentials.spawn true
+lp group default permission set deluxemenus.open true
+lp group default permission set deluxemenus.menu.lobby_navigator true
+lp group default permission set deluxemenus.menu.profile true
+lp group default permission set economyshopgui.shop.* true
+lp group default permission set economyshopgui.sellall true
+lp group default permission set economyshopgui.sellgui true
+lp group default permission set supremetags.player true
+lp group default permission set supremetags.tag.wanderer true
+lp group default permission set supremetags.mytags true
+lp group default permission set tab.scoreboard.toggle true
+lp group default permission set lpc.colorcodes false
+lp group default permission set lpc.rgbcodes false

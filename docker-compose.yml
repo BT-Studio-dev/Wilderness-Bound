@@ -1,0 +1,25 @@
+services:
+  wilderness-bound:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wilderness-bound-paper263
+    restart: unless-stopped
+    ports:
+      - "25565:25565/tcp"
+      - "25565:25565/udp"
+      - "127.0.0.1:25575:25575/tcp"
+    environment:
+      MEMORY: "4G"
+      PAPER_VERSION: "26.3"
+      EULA: "TRUE"
+      MOTD: "§2🌿 §lWilderness Bound §8» §7Survival, Lobby & Economy §8[§aPaper 26.3§8]"
+      ICON: "/data/server-icon.png"
+      USE_AIKAR_FLAGS: "true"
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: "${RCON_PASSWORD:-CHANGE_ME_WILDERNESS_RCON}"
+      TZ: "UTC"
+    volumes:
+      - ./:/data
+    stdin_open: true
+    tty: true

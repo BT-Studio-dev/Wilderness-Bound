@@ -1,0 +1,26 @@
+# ==========================================================
+#  Wilderness Bound — Quick Role Commands Cheat-Sheet
+# ==========================================================
+
+# Assign a role to any player (replace <player> with their Minecraft name!):
+lp user <player> parent set owner
+lp user <player> parent set admin
+lp user <player> parent set moderator
+lp user <player> parent set helper
+lp user <player> parent set builder
+lp user <player> parent set vip
+lp user <player> parent set explorer
+lp user <player> parent set default
+
+# Promote / Demote along the staff track:
+lp user <player> promote staff
+lp user <player> demote staff
+
+# Give starting money:
+eco give <player> 1000
+
+# Reload all role plugins anytime:
+lp reload
+lpc reload
+tab reload
+tags reload

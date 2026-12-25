@@ -1,0 +1,91 @@
+# ==========================================================
+#  Wilderness Bound — One-Shot Fix for Tab, Scoreboard, Chat & Nametags
+#  Paste line-by-line (without '#' lines) into your Server Console!
+#  Fixes ALL issues seen in screenshot:
+#   - Literal %luckperms_prefix% (double prefix in Chat, Tab, Scoreboard)
+#   - Red UNDEFINED floating above player's head (Nametag)
+#   - Literal %server_name%, %localtime_time_...%, %vault_eco_balance_fixed%
+#   - Wrong playtime placeholders (%statistic_time_played_hours%)
+# ==========================================================
+
+# --- 1. Install ALL required PlaceholderAPI eCloud expansions! ---
+papi ecloud download LuckPerms
+papi ecloud download Vault
+papi ecloud download Statistic
+papi ecloud download LocalTime
+papi ecloud download Server
+papi ecloud download Player
+papi reload
+
+# --- 2. Clear broken prefixes & set clean Rank prefixes (RUN IN SERVER CONSOLE, NO leading /) ---
+# Replace 'lie_kg' with your exact Minecraft username if different!
+lp user lie_kg clear
+lp group owner setweight 100
+lp group owner meta setprefix 100 &6&lOWNER
+lp user lie_kg parent add owner
+lp user lie_kg meta setprefix 200 &6&lOWNER
+lp group owner permission set tab.group.owner true
+lp group owner permission set tab.group.* false
+lp group owner meta set username-color &6&l
+lp group owner meta set message-color &f
+
+lp group admin setweight 90
+lp group admin meta setprefix 90 &c&lADMIN
+lp group admin permission set tab.group.admin true
+lp group admin permission set tab.group.* false
+lp group admin meta set username-color &c&l
+lp group admin meta set message-color &f
+
+lp group moderator setweight 80
+lp group moderator setprefix 80 "&2&lMod&r "
+lp group moderator permission set tab.group.moderator true
+lp group moderator permission set tab.group.* false
+lp group moderator meta set username-color "&2&l"
+lp group moderator meta set message-color "&f"
+
+lp group helper setweight 70
+lp group helper setprefix 70 "&bHelper&r "
+lp group helper permission set tab.group.helper true
+lp group helper permission set tab.group.* false
+lp group helper meta set username-color "&b"
+lp group helper meta set message-color "&f"
+
+lp group builder setweight 60
+lp group builder setprefix 60 "&6Builder&r "
+lp group builder permission set tab.group.builder true
+lp group builder permission set tab.group.* false
+lp group builder meta set username-color "&6"
+lp group builder meta set message-color "&f"
+
+lp group vip setweight 40
+lp group vip setprefix 40 "&e&lVIP&r "
+lp group vip permission set tab.group.vip true
+lp group vip permission set tab.group.* false
+lp group vip meta set username-color "&e"
+lp group vip meta set message-color "&f"
+
+lp group explorer setweight 20
+lp group explorer setprefix 20 "&aExplorer&r "
+lp group explorer permission set tab.group.explorer true
+lp group explorer permission set tab.group.* false
+lp group explorer meta set username-color "&a"
+lp group explorer meta set message-color "&f"
+
+lp group default setweight 10
+lp group default setprefix 10 "&7Member&r "
+lp group default permission set tab.group.default true
+lp group default permission set tab.group.* false
+lp group default meta set username-color "&f"
+lp group default meta set message-color "&7"
+
+# --- 4. Reload ALL formatting plugins! ---
+papi reload
+lpc reload
+tab reload
+tags reload
+
+# --- 5. If red 'UNDEFINED' STILL floats above your head after uploading fixed TAB configs & running above ---
+# Run this diagnostic in console (shows the exact source of your nametag!):
+tab dump lie_kg
+# And to reset TAB nametags cleanly if an old team is cached:
+tab nametag show

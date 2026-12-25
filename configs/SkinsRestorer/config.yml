@@ -1,0 +1,64 @@
+# ==========================================================
+#  Wilderness Bound — SkinsRestorer 15.12.7 (Paper 26.3 / Java 25)
+#  Verified field-for-field against SkinsRestorer/SkinsRestorer 15.12.7 ConfigMe classes
+# ==========================================================
+server:
+  resourcePackFix: true
+  dismountPlayerOnSkinUpdate: true
+  remountPlayerOnSkinUpdate: true
+  applyForOfflineMode: true
+  applyForOnlineMode: true
+
+login:
+  noSkinIfLoginCanceled: true
+  alwaysApplyPremium: true
+  offlineModeWarning:
+    enabled: false
+
+storage:
+  defaultSkins:
+    enabled: true
+    applyForPremium: false
+  disallowAutoUpdateSkin: false
+
+commands:
+  forceDefaultPermissions: true
+  restrictSkinUrls:
+    enabled: false
+  disabledSkins:
+    enabled: false
+  perSkinPermissionsConsent: ""
+  perSkinPermissions: false
+  customHelp:
+    enabled: false
+  disableSkinCommand: false
+  disableSkullCommand: false
+  disableGUICommand: false
+
+advanced:
+  disableOnJoinSkins: false
+  enablePaperJoinListener: true
+  teleportRefresh: false
+  noConnections: false
+  playerHeadChatObjects: false
+
+gui:
+  custom:
+    enabled: true
+    onlyShowList: false
+  players:
+    enabled: false
+    onlyShowList: false
+  recommendations:
+    enabled: true
+    onlyShowList: false
+
+api:
+  fetchRecommendedSkins: true
+  elyByEnabled: true
+
+updater:
+  checkForUpdates: true
+
+metrics:
+  enabled: true

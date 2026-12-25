@@ -1,0 +1,23 @@
+{
+  "pack": {
+    "description": [
+      {
+        "text": "Wilderness Bound ",
+        "color": "green",
+        "bold": true
+      },
+      {
+        "text": "Rank Icons Pack (26.3)",
+        "color": "gray"
+      }
+    ],
+    "min_format": [
+      97,
+      0
+    ],
+    "max_format": [
+      97,
+      1
+    ]
+  }
+}

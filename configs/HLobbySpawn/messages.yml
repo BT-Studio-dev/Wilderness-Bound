@@ -1,0 +1,12 @@
+# ==========================================================
+#  Wilderness Bound — HLobbySpawn 1.0.0 Messages (Paper 26.3)
+#  Supports MiniMessage, & codes, and {player}/{world}/{online}
+# ==========================================================
+prefix: "&#2ECC71🌿 &7"
+spawn-teleported: "&#2ECC71🌿 &7Teleported to the &aWilderness Bound Lobby&7!"
+spawn-set: "&#2ECC71🌿 &aWilderness Bound Lobby spawn set successfully!"
+spawn-deleted: "&cLobby spawn has been deleted."
+spawn-not-set: "&cLobby spawn has not been set yet! Ask an admin to run /setspawn."
+cooldown: "&cPlease wait &e{time}s &cbefore using /spawn again."
+no-permission: "&cYou do not have permission to do that."
+reload: "&#2ECC71🌿 &aHLobbySpawn configuration reloaded!"

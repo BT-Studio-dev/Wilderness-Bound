@@ -1,0 +1,5 @@
+# ==========================================================
+#  Wilderness Bound — Bukkit Permissions Fallback (LuckPerms Primary)
+#  Use LuckPerms for all rank & permission management!
+# ==========================================================
+default: default

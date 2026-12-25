@@ -1,0 +1,10 @@
+# ==========================================================
+#  Wilderness Bound — Chunky 1.5.123 Configuration (Paper 26.3)
+#  Verified exact schema against pop4959/Chunky 1.5.123
+# ==========================================================
+version: 2
+language: en
+continue-on-restart: false
+force-load-existing-chunks: false
+silent: false
+update-interval: 1

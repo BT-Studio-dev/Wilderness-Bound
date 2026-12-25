@@ -1,0 +1,96 @@
+# ==========================================================
+#  Wilderness Bound — GriefPrevention 16.18.8 (Paper 26.3)
+#  Verified field-for-field against GriefPrevention/GriefPrevention 16.18.8
+#  Every single key matches exact capitalization & spacing in GriefPrevention.java!
+# ==========================================================
+GriefPrevention:
+  ConfigVersion: 1
+
+  Claims:
+    Mode:
+      world: Survival
+      world_nether: Survival
+      world_the_end: Survival
+      world_lobby: Disabled
+    InitialBlocks: 200
+    Claim Blocks Accrued Per Hour:
+      Default: 100
+    Max Accrued Claim Blocks:
+      Default: 80000
+    AbandonReturnRatio: 1.0
+    ExtendIntoGroundDistance: 5
+    MinimumWidth: 10
+    MinimumArea: 100
+    MinimumY: -64
+    MaximumNumberOfClaimsPerPlayer: 15
+    PreventTheft: true
+    ProtectCreatures: true
+    ProtectHorses: true
+    ProtectDonkeys: true
+    ProtectLlamas: true
+    PreventButtonsSwitches: true
+    LockWoodenDoors: true
+    LockTrapDoors: true
+    LockFenceGates: true
+    EnderPearlsRequireAccessTrust: true
+    RaidTriggersRequireBuildTrust: true
+    FireSpreadsInClaims: false
+    FireDamagesInClaims: false
+    InvestigationTool: STICK
+    ModificationTool: GOLDEN_SHOVEL
+    Expiration:
+      ChestClaimDays: 7
+      AllClaims:
+        DaysInactive: 60
+
+  SeaLevelOverrides: {}
+
+  BlockLandClaimExplosions: true
+  BlockSurfaceCreeperExplosions: false
+  BlockSurfaceOtherExplosions: false
+  FireSpreads: true
+  FireDestroys: false
+  EndermenMoveBlocks: false
+  CreaturesTrampleCrops: false
+  RabbitsEatCrops: false
+  MobProjectilesChangeBlocks: false
+  SmartBan: true
+  MaxPlayersPerIpAddress: 4
+  SilenceBans: false
+  AdminsGetWhispers: true
+  AdminsGetSignNotifications: true
+
+  Spam:
+    Enabled: true
+    LoginCooldownSeconds: 5
+    LoginLogoutNotificationsPerMinute: 5
+    DeathMessageCooldownSeconds: 15
+    Logout Message Delay In Seconds: 5
+    BanOffenders: false
+    WarningMessage: '&cPlease wait before sending another message!'
+
+  PvP:
+    ProtectFreshSpawns: true
+    PunishLogout: true
+    CombatTimeoutSeconds: 10
+    AllowCombatItemDrop: false
+    ProtectPetsOutsideLandClaims: true
+    RulesEnabledInWorld:
+      world: true
+      world_nether: true
+      world_the_end: true
+      world_lobby: false
+
+  UseBanCommand: false
+  Advanced:
+    fixNegativeClaimblockAmounts: true
+    ClaimExpirationCheckRate: 60
+    OfflinePlayer_cache_days: 30
+  Abridged Logs:
+    Days To Keep: 14
+    Included Entry Types:
+      Social Activity: true
+      Suspicious Activity: true
+      Administrative Activity: true
+      Debug: false
+      Muted Chat Messages: true

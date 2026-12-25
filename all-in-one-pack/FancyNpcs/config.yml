@@ -1,0 +1,18 @@
+# ==========================================================
+#  Wilderness Bound — FancyNpcs 2.13.0 Configuration (Paper 26.3)
+#  Verified against FancyMcPlugins/FancyNpcs 2.13.0 FancyNpcsConfigImpl.java
+# ==========================================================
+language: default
+skip_invisible_npcs: true
+disable_interaction_cooldown_message: false
+mute_version_notification: false
+enable_auto_save: true
+auto_save_interval: 5
+npc_update_interval: 20
+npc_update_visibility_interval: 40
+register_commands: true
+turn_to_player_distance: 10
+turn_to_player_reset_to_initial_direction: true
+visibility_distance: 50
+remove_npcs_from_playerlist_delay: 10
+mineskin_api_key: ""

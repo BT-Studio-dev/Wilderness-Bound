@@ -1,0 +1,119 @@
+# ==========================================================
+#  WildernessBoundCore — Custom Paper 26.3 Plugin Config
+#  1. ChestGuard: Anti-Chesting-Hacker Defense Engine
+#     - Blocks illegal chest reach & through-wall chest opening
+#     - Detects & cancels ChestStealer / Auto-Loot click hacks
+#     - Blocks chest-open flicker / dupe spam exploits
+#     - Hidden ChestESP / X-Ray Honeypot Decoy Chests!
+#     - Auto-kick / auto-ban via LibertyBans!
+#  2. LobbyGuard: Wilderness Bound Lobby Hub Protection & Hotbar
+# ==========================================================
+
+server-name: "Wilderness Bound"
+
+# ----------------------------------------------------------
+#  CHESTGUARD — Dedicated Anti-Chesting-Hacker Protection
+# ----------------------------------------------------------
+chest-guard:
+  enabled: true
+  protected-worlds:
+    - world
+    - world_nether
+    - world_the_end
+  bypass-permission: "wildernessbound.chestguard.bypass"
+  alert-permission: "wildernessbound.chestguard.alerts"
+  alert-prefix: "&#2ECC71&lWB-ChestGuard &8» &r"
+  # Also alert staff online (permission-based alerts stay on either way)
+  alert-staff: true
+
+  # 1. Block opening chests through walls or from illegal distance (ChestAura / ChestReach)
+  illegal-reach-check:
+    enabled: true
+    max-reach-blocks: 4.6
+    require-line-of-sight: true
+    cancel-open: true
+    vl-per-flag: 5
+    alert-staff: true
+    notify-player: true
+    player-message: "&c&lAnti-Cheat &8» &7Blocked illegal container access (through-wall / reach)."
+
+  # 2. Detect ChestStealer / Auto-Loot / InvManager instant chest looting
+  chest-stealer:
+    enabled: true
+    # Human click intervals are typically 90ms-220ms; ChestStealer runs 10ms-45ms!
+    min-safe-interval-ms: 45
+    burst-item-threshold: 8
+    burst-window-ms: 450
+    robotic-streak-threshold: 6
+    vl-per-flag: 3
+    cancel-suspicious-loot: false
+    alert-staff: true
+
+  # 3. Anti-Chest-Open Spam / Desync Dupe Exploit Guard
+  open-spam-guard:
+    enabled: true
+    max-opens-per-second: 6
+    vl-per-flag: 2
+
+  # 4. Hidden ChestESP / X-Ray Honeypot Decoy Traps!
+  # Staff run /wb honeypot add in-game and right-click any buried decoy chest.
+  # Legit players never target them; ChestESP / X-Ray hackers who open or break
+  # them are INSTANTLY caught red-handed!
+  honeypot-traps:
+    enabled: true
+    auto-ban: true
+    ban-command: "libertybans ban %player% 30d [ChestGuard] Caught using ChestESP/X-Ray (Honeypot Decoy Triggered)"
+    alert-staff: true
+    alert-message: "&c&lHIGH CONFIDENCE &8| &f%player% &7triggered a hidden &cChestESP/X-Ray Honeypot &7at &e%world% %x%, %y%, %z%&7!"
+
+  # 5. Automated Escalating Punishments (Hooks directly into LibertyBans!)
+  punishments:
+    enabled: true
+    kick-vl: 18
+    kick-command: "kick %player% [ChestGuard] Suspicious chest hacking (ChestStealer / Illegal Chest Reach)"
+    ban-vl: 32
+    ban-command: "libertybans ban %player% 7d [ChestGuard] Automated Anti-Cheat: Chest Hacking Detected (VL %vl%)"
+    vl-decay-per-minute: 2
+
+# ----------------------------------------------------------
+#  LOBBYGUARD — Wilderness Bound Lobby Hub & Hotbar
+# ----------------------------------------------------------
+lobby:
+  enabled: true
+  lobby-world: "world_lobby"
+  spawn-coordinates:
+    x: 0.5
+    y: 65.0
+    z: 0.5
+    yaw: 180.0
+    pitch: 0.0
+  survival-world: "world"
+
+  protections:
+    prevent-damage: true
+    prevent-hunger: true
+    prevent-void-fall-rescue: true
+    void-y-level: 0.0
+    prevent-item-drop: true
+    prevent-block-break: true
+    prevent-block-place: true
+    prevent-weather: true
+    permanent-noon: true
+    enforce-adventure-mode: true
+    build-bypass-permission: "wildernessbound.lobby.build"
+
+  welcome:
+    enabled: true
+    title: "WILDERNESS BOUND"
+    subtitle: "Welcome, %player%!"
+    actionbar: "Use your Navigator Compass or /warp survival to begin!"
+
+  hotbar:
+    enabled: true
+    preserve-survival-inventory: true
+    prevent-item-move: true
+    navigator-slot: 0
+    shop-slot: 2
+    tags-slot: 4
+    hide-players-slot: 6
+    survival-slot: 8

@@ -1,0 +1,13 @@
+# ==========================================================
+#  Wilderness Bound — LibertyBans 1.2.0-M1 Database Config (SQLite)
+#  Standalone single-server SQLite (zero external DB required)
+# ==========================================================
+vendor: sqlite
+
+sqlite:
+  url: "jdbc:sqlite:plugins/LibertyBans/bans.db"
+  initialize: ""
+  pool-size: 4
+
+address-strategy: basic
+transaction-isolation: serializable

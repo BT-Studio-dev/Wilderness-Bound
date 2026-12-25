@@ -1,0 +1,73 @@
+# ==========================================================
+#  Wilderness Bound — TAB Plugin Messages (Paper 26.3)
+#  Styled for Wilderness Bound Emerald Theme & /sb toggle (Video 1)
+# ==========================================================
+scoreboard-toggle-on: "&#2ECC71🌿 Wilderness Bound Scoreboard enabled!"
+scoreboard-toggle-off: "&7Wilderness Bound Scoreboard disabled."
+
+bossbar-toggle-on: "&#2ECC71🌿 Wilderness Bound Bossbar is now visible."
+bossbar-toggle-off: "&7Wilderness Bound Bossbar is now hidden."
+
+reload-success: "&#2ECC71[Wilderness Bound] TAB reloaded successfully!"
+reload-fail-file: "&c[Wilderness Bound] Failed to reload %file% — check console for YAML syntax errors."
+
+no-permission: "&cYou do not have permission to use this command on Wilderness Bound."
+command-only-from-game: "&cThis command can only be run in-game."
+player-not-online: "&cNo online player found named &f%player%&c."
+invalid-number: "&c\"%input%\" is not a valid number."
+scoreboard-feature-not-enabled: "&cThis command requires the scoreboard feature to be enabled."
+scoreboard-not-found: "&cNo scoreboard found named \"%name%\"."
+bossbar-feature-not-enabled: "&cThis command requires the bossbar feature to be enabled."
+bossbar-not-found: "&cNo bossbar found named \"%name%\"."
+bossbar-already-announced: "&cThis bossbar is already being announced."
+bossbar-not-marked-as-announcement: "&cThis bossbar is already displayed permanently."
+bossbar-announcement-success: "&aAnnouncing bossbar &6%bossbar% &afor &e%length% &aseconds."
+bossbar-send-success: "&aSending bossbar &6%bossbar% &ato &f%player%&a."
+group-data-removed: "&#2ECC71[TAB] All data removed from group &e%group%&a."
+group-value-assigned: "&#2ECC71[TAB] Set &f%property%&7='&r%value%&r&7' for group &e%group%&a."
+group-value-removed: "&#2ECC71[TAB] Removed &f%property%&a from group &e%group%&a."
+user-data-removed: "&#2ECC71[TAB] All data removed from player &e%player%&a."
+user-value-assigned: "&#2ECC71[TAB] Set &f%property%&7='&r%value%&r&7' for player &e%player%&a."
+user-value-removed: "&#2ECC71[TAB] Removed &f%property%&a from player &e%player%&a."
+parse-command-usage: "&eUsage: /tab parse <player> <placeholder>"
+send-command-usage: "&eUsage: /tab send <type> <player> <bar name> <length>\nCurrently supported: &lbar"
+send-bar-command-usage: "&eUsage: /tab send bar <player> <bar name> <length>"
+team-feature-required: "&cEnable scoreboard-teams in TAB config.yml to use this command."
+collision-command-usage: "&eUsage: /tab setcollision <player> <true/false>"
+scoreboard-announce-command-usage: "&eUsage: /tab scoreboard announce <scoreboard name> <length>"
+scoreboard-show-usage: "&eUsage: /tab scoreboard show <scoreboard> [player]"
+scoreboard-help-menu:
+  - "&e/tab scoreboard [on/off/toggle] [player]"
+  - "&e/tab scoreboard show <name> [player]"
+  - "&e/tab scoreboard announce <name> <length>"
+bossbar-help-menu:
+  - "&e/tab bossbar [on/off/toggle] [player]"
+  - "&e/tab bossbar send <name> [player]"
+  - "&e/tab bossbar announce <name> <length>"
+mysql-help-menu:
+  - "&6/tab mysql upload &7- upload local files to MySQL"
+  - "&6/tab mysql download &7- download MySQL to local files"
+mysql-fail-not-enabled: "&cMySQL is not enabled in TAB config.yml."
+mysql-fail-error: "&cMySQL operation failed — check console."
+mysql-download-success: "&#2ECC71MySQL data downloaded successfully."
+mysql-upload-success: "&#2ECC71MySQL data uploaded successfully."
+help-menu:
+  - "&8&m                                                                "
+  - " &8>> &#2ECC71&l/tab reload &7— Reload TAB config"
+  - " &8>> &#2ECC71&l/tab group/player <name> <property> <value>"
+  - " &8>> &#2ECC71&l/tab parse <player> <placeholder>"
+  - " &8>> &#2ECC71&l/tab dump <player>"
+  - " &8>> &#2ECC71&l/tab cpu"
+  - "&8&m                                                                "
+nametag:
+  help-menu:
+    - "&e/tab nametag <show/opaque/hide/toggle> [player] [viewer] [-s]"
+    - "&e/tab nametag <showview/opaqueview/hideview/toggleview> [viewer] [-s]"
+  feature-not-enabled: "&cEnable nametag-format in TAB config.yml first."
+  view-hidden: "&aNametags of all players are now hidden."
+  view-shown: "&aNametags of all players are now visible."
+  player-hidden: "&aYour nametag is now hidden."
+  player-shown: "&aYour nametag is now visible."
+  opaque-player-enabled: "&aYour nametag is now hidden behind walls."
+  opaque-view-enabled: "&aNametags behind walls are now hidden."
+  no-arg-from-console: "&cSpecify a player name when running from console."

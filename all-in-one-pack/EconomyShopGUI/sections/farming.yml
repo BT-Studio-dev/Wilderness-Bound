@@ -1,0 +1,21 @@
+# ==========================================================
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Section: Farming
+# ==========================================================
+enable: true
+slot: 11
+title: "&#2ECC71&lWilderness Shop &8| &fFarming & Drops"
+sub-section: false
+hidden: false
+economy: VAULT
+fill-item:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+item:
+  material: GOLDEN_CARROT
+  name: "&#2ECC71&lFarming & Drops"
+  enchantment-glint: true
+  lore:
+    - "&8&m------------------------"
+    - "&7Crops, food & mob loot."
+    - ""
+    - "&e➜ Click to Browse"

@@ -1,0 +1,137 @@
+# ==========================================================
+#  Wilderness Bound — FancyNpcs 2.13.0 NPCs Config (Paper 26.3)
+#  Lobby NPCs: Survival, Money Shop, Player Tags & Server Guide
+#  Tip: You can also spawn/move them in-game with scripts/setup-npcs-commands.txt
+# ==========================================================
+npcs:
+  lobby_survival:
+    name: "lobby_survival"
+    displayName: "&#2ECC71&lPLAY SURVIVAL"
+    world: "world_lobby"
+    location:
+      x: 3.5
+      y: 65.0
+      z: 3.5
+      yaw: -135.0
+      pitch: 0.0
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Alex"
+    glowing: true
+    glowColor: "GREEN"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
+    attributes:
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "warp survival"
+        messages:
+          - ""
+          - "&#2ECC71🌿 &lEntering the Wilderness Survival World..."
+          - ""
+        thought: ""
+
+  lobby_shopkeeper:
+    name: "lobby_shopkeeper"
+    displayName: "&#D4AF37&lMONEY SHOP"
+    world: "world_lobby"
+    location:
+      x: -3.5
+      y: 65.0
+      z: 3.5
+      yaw: 135.0
+      pitch: 0.0
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Villager"
+    glowing: true
+    glowColor: "GOLD"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
+    attributes:
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "shop"
+        messages:
+          - "&#D4AF37✦ &7Welcome to the &6Wilderness Bound Market&7!"
+        thought: ""
+
+  lobby_tags:
+    name: "lobby_tags"
+    displayName: "&#27AE60&lPLAYER TAGS"
+    world: "world_lobby"
+    location:
+      x: 3.5
+      y: 65.0
+      z: -3.5
+      yaw: -45.0
+      pitch: 0.0
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Steve"
+    glowing: true
+    glowColor: "GREEN"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
+    attributes:
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "tags"
+        messages: []
+        thought: ""
+
+  lobby_guide:
+    name: "lobby_guide"
+    displayName: "&#3498DB&lSERVER GUIDE"
+    world: "world_lobby"
+    location:
+      x: -3.5
+      y: 65.0
+      z: -3.5
+      yaw: 45.0
+      pitch: 0.0
+    type: "minecraft:player"
+    skin:
+      type: "USERNAME"
+      value: "MHF_Librarian"
+    glowing: true
+    glowColor: "AQUA"
+    turnToPlayer: true
+    showInTab: false
+    showInLayers: true
+    attributes:
+      show_in_tab: "false"
+      show_in_layers: "true"
+    actions:
+      - trigger: "ANY_CLICK"
+        consoleCommands: []
+        playerCommands:
+          - "navigator"
+        messages:
+          - ""
+          - "&#2ECC71&l🌿 WILDERNESS BOUND — SERVER GUIDE"
+          - "&7• &f/navigator &7— Open the Lobby Navigator Menu"
+          - "&7• &f/spawn &7— Return to the Hub Lobby"
+          - "&7• &f/shop &7— Open the Wilderness Money Shop"
+          - "&7• &f/tags &7— Equip your Player Tag"
+          - "&7• &f/sb &7— Toggle your Animated Scoreboard"
+          - ""
+        thought: ""

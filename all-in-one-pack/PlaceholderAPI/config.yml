@@ -1,0 +1,23 @@
+# ==========================================================
+#  Wilderness Bound — PlaceholderAPI 2.12.3 (Paper 26.3 / Java 25)
+#  Verified field-for-field against PlaceholderAPI/PlaceholderAPI 2.12.3
+# ==========================================================
+check_updates: true
+cloud_enabled: true
+cloud_sorting: "name"
+boolean:
+  'true': 'yes'
+  'false': 'no'
+date_format: MM/dd/yy HH:mm:ss
+detect_malicious_expansions: true
+use_adventure_provided_replacer: false
+debug: false
+
+# Required eCloud expansions (installed automatically by scripts/post-boot-setup.sh):
+#   /papi ecloud download Vault
+#   /papi ecloud download LuckPerms
+#   /papi ecloud download Statistic
+#   /papi ecloud download Server
+#   /papi ecloud download LocalTime
+#   /papi ecloud download Player
+#   /papi reload

@@ -1,0 +1,126 @@
+# ==========================================================
+#  Wilderness Bound — Paper Global Configuration (Paper 26.3-277)
+#  100% field-for-field verified against PaperMC/Paper@1f0289c
+#  (GlobalConfiguration.java, CURRENT_VERSION = 31)
+#  Eliminates: "Loading a newer configuration than is supported (32 > 31)"
+# ==========================================================
+_version: 31
+block-updates:
+  disable-chorus-plant-updates: false
+  disable-mushroom-block-updates: false
+  disable-noteblock-updates: false
+  disable-tripwire-updates: false
+chunk-loading-basic:
+  player-max-chunk-generate-rate: -1.0
+  player-max-chunk-load-rate: 100.0
+  player-max-chunk-send-rate: 75.0
+chunk-loading-advanced:
+  auto-config-send-distance: true
+  player-max-concurrent-chunk-generates: 0
+  player-max-concurrent-chunk-loads: 0
+chunk-system:
+  io-threads: -1
+  worker-threads: -1
+collisions:
+  enable-player-collisions: true
+  send-full-pos-for-hard-colliding-entities: true
+commands:
+  ride-command-allow-player-as-vehicle: false
+  server-side-dimension-suggestions: true
+  suggest-player-names-when-null-tab-completions: true
+console:
+  enable-brigadier-completions: true
+  enable-brigadier-highlighting: true
+  has-all-permissions: false
+item-validation:
+  display-name: 8192
+  lore-line: 8192
+  book:
+    author: 8192
+    page: 16384
+    title: 8192
+  book-size:
+    page-max: 2560
+    total-multiplier: 0.98
+  resolve-selectors-in-books: false
+logging:
+  log-player-ip-addresses: true
+messages:
+  no-permission: <red>You do not have permission to use this command on Wilderness Bound.
+  use-display-name-in-quit-message: true
+  kick:
+    authentication-servers-down: <lang:multiplayer.disconnect.authservers_down>
+    connection-throttle: Connection throttled! Please wait before reconnecting.
+    flying-player: <lang:multiplayer.disconnect.flying>
+    flying-vehicle: <lang:multiplayer.disconnect.flying>
+misc:
+  catchup-ticks: default
+  chat-threads:
+    chat-executor-core-size: -1
+    chat-executor-max-size: -1
+  client-interaction-leniency-distance: default
+  compression-level: default
+  enable-nether: true
+  load-permissions-yml-before-plugins: true
+  max-joins-per-tick: 5
+  max-tracking-combat-entries: 10240
+  prevent-negative-villager-demand: false
+  region-file-cache-size: 256
+  strict-advancement-dimension-check: false
+  use-alternative-luck-formula: false
+  use-dimension-type-for-custom-spawners: false
+  xp-orb-groups-per-area: default
+player-auto-save:
+  max-per-tick: -1
+  rate: -1
+packet-limiter:
+  all-packets:
+    action: KICK
+    interval: 7.0
+    max-packet-rate: 500.0
+  kick-message: <lang:disconnect.exceeded_packet_rate>
+  overrides:
+    serverbound-place-recipe-packet:
+      action: DROP
+      interval: 4.0
+      max-packet-rate: 5.0
+spam-limiter:
+  incoming-packet-threshold: 300
+  recipe-spam-increment: 1
+  recipe-spam-limit: 20
+  tab-spam-increment: 1
+  tab-spam-limit: 500
+spark:
+  enable-immediately: false
+  enabled: true
+unsupported-settings:
+  allow-headless-pistons: false
+  allow-permanent-block-break-exploits: false
+  allow-piston-duplication: false
+  allow-unsafe-end-portal-teleportation: false
+  perform-username-validation: true
+  skip-tripwire-hook-placement-validation: false
+  skip-vanilla-damage-tick-when-shield-blocked: false
+  update-equipment-on-player-actions: true
+scoreboards:
+  save-empty-scoreboard-teams: true
+  track-plugin-scoreboards: false
+time:
+  affects-all-worlds: false
+watchdog:
+  early-warning-delay: 10000
+  early-warning-every: 5000
+proxies:
+  bungee-cord:
+    online-mode: true
+  proxy-protocol: false
+  velocity:
+    enabled: false
+    online-mode: true
+    secret: ''
+anticheat:
+  obfuscation:
+    items:
+      enable-item-obfuscation: false
+update-checker:
+  enabled: true

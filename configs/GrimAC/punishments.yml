@@ -1,0 +1,46 @@
+# ==========================================================
+#  Wilderness Bound — GrimAC 2.3.75 Punishments (Paper 26.3)
+#  Verified against GrimAnticheat/Grim 2.3.75 punishments/en.yml
+#  Placeholders: %player%, %check_name%, %vl%, %verbose%, [alert], [log]
+# ==========================================================
+Punishments:
+  Simulation:
+    remove-violations-after: 300
+    checks:
+      - "Simulation"
+      - "GroundSpoof"
+      - "Timer"
+      - "TimerLimit"
+      - "NoFall"
+    commands:
+      - "60:30 [alert]"
+      - "100:60 kick %player% [Wilderness Bound] Unfair movement modifications detected!"
+
+  Reach:
+    remove-violations-after: 300
+    checks:
+      - "Reach"
+    commands:
+      - "5:5 [alert]"
+      - "20:15 kick %player% [Wilderness Bound] Unfair combat reach detected!"
+      - "60:0 libertybans ban %player% 3d [GrimAC] Persistent Reach Hacks"
+
+  Hitboxes:
+    remove-violations-after: 300
+    checks:
+      - "Hitboxes"
+      - "KillAura"
+    commands:
+      - "10:10 [alert]"
+      - "40:30 kick %player% [Wilderness Bound] Unfair combat modifications detected!"
+      - "100:0 libertybans ban %player% 3d [GrimAC] Persistent KillAura/Hitbox Hacks"
+
+  BadPackets:
+    remove-violations-after: 300
+    checks:
+      - "BadPackets"
+      - "PacketOrder"
+      - "Crash"
+    commands:
+      - "15:15 [alert]"
+      - "25:15 kick %player% [Wilderness Bound] Invalid client packets detected!"

@@ -1,0 +1,35 @@
+# ===========================================================================
+#  Wilderness Bound — GrimAC 2.3.x datastore (database.yml)
+#
+#  Why this file exists: Grim 2.3.74 ships a bundled default that routes the
+#  `blob` category to a backend id called `file`, but the jar registers only
+#  [memory, sqlite, redis, postgres, mongo, mysql]. Result on startup:
+#     database.yml rejected - storage disabled
+#     IllegalArgumentException: no backend provider registered for id 'file'
+#  Setting blob to `none` and every structured route to `sqlite` removes the
+#  error and keeps violation history on disk.
+# ===========================================================================
+database:
+  enabled: true
+
+  routing:
+    violation: sqlite
+    session: sqlite
+    player-identity: sqlite
+    setting: sqlite
+    # `file` is NOT a registered backend in 2.3.74 -> use `none`
+    blob: none
+
+  max-blob-bytes: 0
+
+  session:
+    gap-ms: 600000
+    scope-per-server: true
+    heartbeat-interval-ms: 30000
+
+  write-path:
+    queue-capacity: 16384
+    batch-size: 256
+    flush-interval-ms: 1000
+    warn-rate-ms: 10000
+    shutdown-drain-timeout-ms: 5000

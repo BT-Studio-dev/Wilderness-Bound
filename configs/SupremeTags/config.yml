@@ -1,0 +1,119 @@
+# ==========================================================
+#  Wilderness Bound — SupremeTags 3.0.4 (Paper 26.3 / Java 25)
+#  Verified field-for-field against ScapeCodes/SupremeTags 3.0.4 source
+#  REQUIRES: NBT-API 2.16.0 + PlaceholderAPI 2.12.3 + Vault 1.7.3
+#
+#  IMPORTANT (CraftedCroix Video 3):
+#   auto-apply.displayname: false & auto-apply.tab: false
+#   so SupremeTags does NOT duplicate tags alongside LPC 3.7.2 & TAB 6.3.0!
+# ==========================================================
+settings:
+  commands:
+    main-command: 'tags'
+    aliases:
+      - tag
+  no-permission-menu-action: true
+  proxy-file-syncing: false
+  db-only-tags: false
+  db-tags-refresh-interval: 5
+  default-tag: 'none'
+  forced-tag: false
+  categories: true
+  default-category: 'default'
+  default-tag-file: 'default.yml'
+  update-check: true
+  auto-merge: false
+  active-tag-glow: true
+  tag-command-in-disabled-worlds: true
+  disabled-worlds: []
+  cost-system: true
+  use-global-lore: false
+  auto-apply:
+    displayname: false
+    tab: false
+    displayname-format: '%displayname% %tag%'
+    tab-format: '%playerlistname% %tag%'
+  gui-messages: true
+  locked-view: true
+  personal-tags:
+    enable: true
+    use-creation-dialogs: false
+    credits:
+      enable: true
+      starting-balance: 5
+      creation-cost: 5
+      how-to-earn:
+        - '<reset><gray>You can earn Tag Credits by playing on Wilderness Bound.'
+    limits:
+      default: 5
+      explorer: 8
+      vip: 15
+    format-replace: '%tag%'
+    create-requirements:
+      min-server-age: 0m
+      min-playtime: 30m
+  layout-type: 'BORDER'
+  animated-tag-speed: 10
+  tag-vouchers: true
+  prioritise-selected-tag: true
+  voucher-redeem-permission: false
+  voucher-redeem-confirmation: false
+  tag-purchase-confirmation: true
+  tag-select-confirmation: false
+  deactivate-click: true
+  only-show-player-access-tags: false
+  search-type: 'SIGN'
+  update-unlocked-cache: 300
+
+statistics:
+  enabled: true
+
+placeholders:
+  tag:
+    none-output: ''
+    format: '%tag%'
+    output: 'minimessage'
+  chat:
+    none-output: ''
+    format: '%tag%'
+    output: 'minimessage'
+  scoreboard:
+    none-output: ''
+    format: '%tag%'
+    output: 'minimessage'
+  tab:
+    none-output: ''
+    format: '%tag%'
+    output: 'minimessage'
+
+sounds:
+  open-menus:
+    enable: true
+    sound: 'item.book.page_turn'
+    volume: 1.0
+    pitch: 1.0
+  selected-tag:
+    enable: true
+    sound: 'entity.player.levelup'
+    volume: 0.6
+    pitch: 1.2
+  reset-tag:
+    enable: true
+    sound: 'block.composter.fill_success'
+    volume: 0.9
+    pitch: 1.0
+  error-message:
+    enable: true
+    sound: 'entity.villager.no'
+    volume: 1.0
+    pitch: 0.9
+  favourite-added:
+    enable: true
+    sound: 'entity.player.levelup'
+    volume: 0.6
+    pitch: 1.2
+  favourite-removed:
+    enable: true
+    sound: 'block.composter.fill_success'
+    volume: 0.9
+    pitch: 1.0

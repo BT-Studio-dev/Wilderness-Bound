@@ -1,0 +1,93 @@
+# ==========================================================
+#  Wilderness Bound — LibertyBans 1.2.0-M1 Layouts Escalation Tracks
+#  Verified against A248/LibertyBans 1.2.0-M1 LayoutsConfig.java
+#  Run via: /libertybans punish <player> <track>
+#  (Standard ban screens & messages are in plugins/LibertyBans/messages_en.yml)
+# ==========================================================
+enabled: true
+
+usage: "&cUsage: /libertybans punish <player> <chest_hack|xray|killaura|griefing>"
+
+permission:
+  base: "libertybans.addon.layout"
+  victim:
+    uuid: "target.uuid"
+    ip: "target.ip"
+    both: "target.both"
+
+additions:
+  standard:
+    permission:
+      base: "libertybans.addon.layout"
+      victim:
+        uuid: "target.uuid"
+        ip: "target.ip"
+        both: "target.both"
+
+tracks:
+  chest_hack:
+    layout:
+      progression:
+        - pun: BAN
+          duration: 7d
+          reason: "Chest Hacking (ChestESP / ChestStealer / Illegal Chest Reach)"
+        - pun: BAN
+          duration: permanent
+          reason: "Repeated Chest Hacking (ChestESP / ChestStealer)"
+    permission:
+      base: "libertybans.addon.layout.use.chest_hack"
+      victim:
+        uuid: "target.uuid"
+        ip: "target.ip"
+        both: "target.both"
+
+  xray:
+    layout:
+      progression:
+        - pun: BAN
+          duration: 14d
+          reason: "X-Ray / Illegal Storage ESP Modification"
+        - pun: BAN
+          duration: permanent
+          reason: "Repeated X-Ray / Illegal Storage ESP"
+    permission:
+      base: "libertybans.addon.layout.use.xray"
+      victim:
+        uuid: "target.uuid"
+        ip: "target.ip"
+        both: "target.both"
+
+  killaura:
+    layout:
+      progression:
+        - pun: WARN
+          duration: 30d
+          reason: "Unfair Combat Modifications (GrimAC Flag)"
+        - pun: BAN
+          duration: 3d
+          reason: "Persistent Combat Hacks (KillAura / Reach)"
+        - pun: BAN
+          duration: permanent
+          reason: "Repeated Combat Hacks"
+    permission:
+      base: "libertybans.addon.layout.use.killaura"
+      victim:
+        uuid: "target.uuid"
+        ip: "target.ip"
+        both: "target.both"
+
+  griefing:
+    layout:
+      progression:
+        - pun: BAN
+          duration: 3d
+          reason: "Griefing / Theft (Rolled back via CoreProtect)"
+        - pun: BAN
+          duration: permanent
+          reason: "Repeated Griefing / Theft"
+    permission:
+      base: "libertybans.addon.layout.use.griefing"
+      victim:
+        uuid: "target.uuid"
+        ip: "target.ip"
+        both: "target.both"

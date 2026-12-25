@@ -1,0 +1,370 @@
+{
+  "server": {
+    "name": "Wilderness Bound",
+    "software": "Paper",
+    "minecraftVersion": "26.3",
+    "paperBuild": "26.3-277-ver/26.3@1f0289c",
+    "paperConfigVersion": 31,
+    "javaVersion": 25,
+    "icon": "server-icon.png",
+    "iconSize": "64x64 PNG",
+    "resourcePack": "resource-pack/wilderness-bound-ranks.zip",
+    "resourcePackFormat": "97.1",
+    "eula": "eula.txt"
+  },
+  "categories": {
+    "existing_16_plugins": [
+      {
+        "name": "AuthMe",
+        "provider": "github",
+        "repo": "AuthMe/AuthMeReloaded",
+        "directJar": "https://github.com/AuthMe/AuthMeReloaded/releases/download/6.1.0/AuthMe-6.1.0-Paper.jar",
+        "configDir": "configs/AuthMe",
+        "mc26_3Verified": true,
+        "purpose": "Secure login & registration (6.1.0 Paper) for Wilderness Bound"
+      },
+      {
+        "name": "BlueMap",
+        "provider": "github",
+        "repo": "BlueMap-Minecraft/BlueMap",
+        "directJar": "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v5.31/bluemap-5.31-paper.jar",
+        "configDir": "configs/BlueMap",
+        "mc26_3Verified": true,
+        "purpose": "Live 3D web map on port 8100 (v5.31 Paper)"
+      },
+      {
+        "name": "Chunky",
+        "provider": "modrinth",
+        "slug": "chunky",
+        "githubRepo": "pop4959/Chunky",
+        "configDir": "configs/Chunky",
+        "mc26_3Verified": true,
+        "purpose": "World pre-generation for Survival & Lobby worlds"
+      },
+      {
+        "name": "CoreProtect",
+        "provider": "modrinth",
+        "slug": "coreprotect",
+        "githubRepo": "PlayPro/CoreProtect",
+        "configDir": "configs/CoreProtect",
+        "mc26_3Verified": true,
+        "purpose": "Chest transaction & block logging with DuckDB (v25.0) and instant theft rollback"
+      },
+      {
+        "name": "EssentialsX",
+        "provider": "github",
+        "repo": "EssentialsX/Essentials",
+        "directJar": "https://github.com/EssentialsX/Essentials/releases/download/2.22.1/EssentialsX-2.22.1.jar",
+        "configDir": "configs/Essentials",
+        "mc26_3Verified": true,
+        "purpose": "Core player commands (/home, /tpa, /warp, /spawn, /back, /msg, /pay, /bal)"
+      },
+      {
+        "name": "Floodgate",
+        "provider": "geysermc",
+        "downloadUrl": "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot",
+        "githubRepo": "GeyserMC/Floodgate",
+        "configDir": "configs/floodgate",
+        "mc26_3Verified": true,
+        "purpose": "Bedrock player authentication & prefix bridge for Geyser"
+      },
+      {
+        "name": "Geyser",
+        "provider": "geysermc",
+        "downloadUrl": "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot",
+        "githubRepo": "GeyserMC/Geyser",
+        "configDir": "configs/Geyser-Spigot",
+        "mc26_3Verified": true,
+        "purpose": "Bedrock Edition crossplay on port 19132 (2.12.0+ required for Paper 26.3)"
+      },
+      {
+        "name": "GriefPrevention",
+        "provider": "modrinth",
+        "slug": "griefprevention",
+        "githubRepo": "GriefPrevention/GriefPrevention",
+        "configDir": "configs/GriefPrevention",
+        "mc26_3Verified": true,
+        "purpose": "Golden shovel land claims & anti-griefing protection"
+      },
+      {
+        "name": "LPC",
+        "provider": "modrinth",
+        "slug": "4o7Lp9aB",
+        "githubRepo": "ThePM2/LPC",
+        "configDir": "configs/LPC",
+        "mc26_3Verified": true,
+        "purpose": "LuckPermsChatFormatter for Rank Icons & SupremeTags in chat (Videos 2 & 3)"
+      },
+      {
+        "name": "LuckPerms",
+        "provider": "luckperms",
+        "slug": "luckperms",
+        "githubRepo": "LuckPerms/LuckPerms",
+        "configDir": "configs/LuckPerms",
+        "mc26_3Verified": true,
+        "purpose": "Rank hierarchy, Rank Icons prefixes (Video 2), TAB sorting (Video 5) & staff tracks"
+      },
+      {
+        "name": "PlaceholderAPI",
+        "provider": "github",
+        "repo": "PlaceholderAPI/PlaceholderAPI",
+        "directJar": "https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar",
+        "configDir": "configs/PlaceholderAPI",
+        "mc26_3Verified": true,
+        "purpose": "Placeholders for TAB scoreboard/tablist, LPC chat, SupremeTags & GUIs (Videos 1-4)"
+      },
+      {
+        "name": "SkinsRestorer",
+        "provider": "github",
+        "repo": "SkinsRestorer/SkinsRestorer",
+        "directJar": "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar",
+        "configDir": "configs/SkinsRestorer",
+        "mc26_3Verified": true,
+        "purpose": "Restores skins for offline/cracked and online players"
+      },
+      {
+        "name": "TAB",
+        "provider": "github",
+        "repo": "NEZNAMY/TAB",
+        "directJar": "https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar",
+        "configDir": "configs/TAB",
+        "mc26_3Verified": true,
+        "purpose": "Animated Tablist (Video 4), Animated Scoreboard (Video 1) & Rank Sorting (Video 5)"
+      },
+      {
+        "name": "Vault",
+        "provider": "github",
+        "repo": "MilkBowl/Vault",
+        "directJar": "https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Standard economy/permissions API bridge (keep EITHER Vault.jar OR VaultUnlocked, not both)"
+      },
+      {
+        "name": "WorldEdit",
+        "provider": "modrinth",
+        "slug": "worldedit",
+        "githubRepo": "EngineHub/WorldEdit",
+        "configDir": "configs/WorldEdit",
+        "mc26_3Verified": true,
+        "purpose": "World building & lobby hub construction"
+      },
+      {
+        "name": "WorldGuard",
+        "provider": "modrinth",
+        "slug": "worldguard",
+        "githubRepo": "EngineHub/WorldGuard",
+        "configDir": "configs/WorldGuard",
+        "mc26_3Verified": true,
+        "purpose": "Lobby spawn region protection & survival anti-griefing flags"
+      }
+    ],
+    "core_and_libraries": [
+      {
+        "name": "VaultUnlocked",
+        "provider": "modrinth",
+        "slug": "vaultunlocked",
+        "modrinthUrl": "https://modrinth.com/project/ayRaM8J7",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Modern Paper 26.3 Vault API bridge (skip if keeping existing Vault.jar)"
+      },
+      {
+        "name": "PacketEvents",
+        "provider": "github",
+        "repo": "retrooper/packetevents",
+        "directJar": "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar",
+        "configDir": "configs/packetevents",
+        "mc26_3Verified": true,
+        "purpose": "Packet protocol library (v2.15.1 for 26.3) required by GrimAC & RaycastedAntiESP"
+      },
+      {
+        "name": "ProtocolLib",
+        "provider": "github",
+        "repo": "dmulloy2/ProtocolLib",
+        "modrinthSlug": "protocollib",
+        "directJar": "https://github.com/dmulloy2/ProtocolLib/releases/download/dev-build/ProtocolLib.jar",
+        "configDir": "configs/ProtocolLib",
+        "mc26_3Verified": true,
+        "purpose": "Packet protocol library required by StopESP & Orebfuscator (dev-build includes Paper 26.3 play packet mappings & api-version 26.3)"
+      },
+      {
+        "name": "ViaVersion",
+        "provider": "github",
+        "repo": "ViaVersion/ViaVersion",
+        "directJar": "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar",
+        "modrinthUrl": "https://modrinth.com/plugin/viaversion",
+        "configDir": "configs/ViaVersion",
+        "mc26_3Verified": true,
+        "purpose": "Allows players on older/newer client versions to connect smoothly (5.13.2, 200 OK verified)"
+      },
+      {
+        "name": "ViaBackwards",
+        "provider": "github",
+        "repo": "ViaVersion/ViaBackwards",
+        "directJar": "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar",
+        "modrinthUrl": "https://modrinth.com/plugin/viabackwards",
+        "configDir": "configs/ViaBackwards",
+        "mc26_3Verified": true,
+        "purpose": "Allows players on 1.10-26.3 clients to join Paper 26.3 (5.13.2, 200 OK verified; requires ViaVersion)"
+      }
+    ],
+    "npcs": [
+      {
+        "name": "FancyNpcs",
+        "provider": "modrinth",
+        "slug": "fancynpcs",
+        "githubRepo": "FancyMcPlugins/FancyNpcs",
+        "configDir": "configs/FancyNpcs",
+        "mc26_3Verified": true,
+        "purpose": "Best zero-lag packet-based NPCs for Paper 26.3 (Survival, Shopkeeper, Tags, Guide NPCs)"
+      }
+    ],
+    "lobby": [
+      {
+        "name": "HLobbySpawn",
+        "provider": "modrinth",
+        "slug": "hlobbyspawn",
+        "modrinthUrl": "https://modrinth.com/plugin/hlobbyspawn",
+        "configDir": "configs/HLobbySpawn",
+        "mc26_3Verified": true,
+        "purpose": "Dedicated Lobby/Hub spawn, welcome titles, actionbar, bossbar, join/quit"
+      },
+      {
+        "name": "DeluxeMenus",
+        "provider": "modrinth",
+        "slug": "deluxemenus",
+        "githubRepo": "HelpChat/DeluxeMenus",
+        "configDir": "configs/DeluxeMenus",
+        "mc26_3Verified": true,
+        "purpose": "Lobby Navigator GUI, Player Profile GUI & Staff Moderation Panel"
+      },
+      {
+        "name": "Multiverse-Core",
+        "provider": "github",
+        "repo": "Multiverse/Multiverse-Core",
+        "directJar": "https://github.com/Multiverse/Multiverse-Core/releases/download/5.9.0/multiverse-core-5.9.0.jar",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Create & manage separate Lobby world via /mv create world_lobby normal -t flat (v5.9.0, Dec 2026, Paper 26.3)"
+      },
+      {
+        "name": "Multiverse-Inventories",
+        "provider": "github",
+        "repo": "Multiverse/Multiverse-Inventories",
+        "directJar": "https://github.com/Multiverse/Multiverse-Inventories/releases/download/5.3.7/multiverse-inventories-5.3.7.jar",
+        "configDir": null,
+        "mc26_3Verified": true,
+        "purpose": "Separate Survival vs Lobby inventories & gamemodes cleanly (v5.3.7, Dec 2026, Paper 26.3)"
+      }
+    ],
+    "player_tags": [
+      {
+        "name": "SupremeTags",
+        "provider": "github",
+        "repo": "ScapeCodes/SupremeTags",
+        "directJar": "https://github.com/ScapeCodes/SupremeTags/releases/download/3.0.4/SupremeTags-3.0.4.jar",
+        "configDir": "configs/SupremeTags",
+        "mc26_3Verified": true,
+        "purpose": "Free GUI Player Tags plugin (%supremetags_tag%) (Video 3)"
+      },
+      {
+        "name": "NBT-API",
+        "provider": "github",
+        "repo": "tr7zw/Item-NBT-API",
+        "directJar": "https://github.com/tr7zw/Item-NBT-API/releases/download/2.16.0/item-nbt-api-plugin-2.16.0.jar",
+        "configDir": "configs/NBTAPI",
+        "mc26_3Verified": true,
+        "purpose": "Required dependency for SupremeTags 3.0.4 (Video 3; MC 26.3 compatible, 200 OK verified)"
+      }
+    ],
+    "money_shop": [
+      {
+        "name": "OpenEco",
+        "provider": "modrinth",
+        "slug": "openeco",
+        "githubRepo": "Alexteens24/OpenEco",
+        "directJar": "https://github.com/Alexteens24/OpenEco/releases/download/dev-snapshot/OpenEco-1.8.0-snapshot.jar",
+        "configDir": "configs/openeco",
+        "mc26_3Verified": true,
+        "purpose": "Fast Apache-2.0 Paper 26.3 Vault/VaultUnlocked multi-currency economy"
+      },
+      {
+        "name": "EconomyShopGUI",
+        "provider": "modrinth",
+        "slug": "economyshopgui",
+        "githubRepo": "Gypopo/EconomyShopGUI-API",
+        "configDir": "configs/EconomyShopGUI",
+        "mc26_3Verified": true,
+        "purpose": "Best free Paper 26.3 GUI Money Shop with 5 categories, sell-all & NPC shopkeeper"
+      }
+    ],
+    "ban": [
+      {
+        "name": "LibertyBans",
+        "provider": "github",
+        "repo": "A248/LibertyBans",
+        "directJar": "https://github.com/A248/LibertyBans/releases/download/1.1.4/LibertyBans_Release-1.1.4.jar",
+        "configDir": "configs/LibertyBans",
+        "mc26_3Verified": true,
+        "purpose": "Best open-source Paper 26.3 Ban, TempBan, IPBan, Mute, Warn & Alt-Block plugin"
+      }
+    ],
+    "chesting_hacker": [
+      {
+        "name": "GrimAC",
+        "provider": "modrinth",
+        "slug": "grimac",
+        "githubRepo": "GrimAnticheat/Grim",
+        "configDir": "configs/GrimAC",
+        "mc26_3Verified": true,
+        "purpose": "Predictive packet anticheat (Reach, KillAura, Hitbox, Speed, Fly, Timer)"
+      },
+      {
+        "name": "RaycastedAntiESP",
+        "provider": "modrinth",
+        "slug": "raycasted-anti-esp",
+        "githubRepo": "Cubicake/RaycastedAntiESP",
+        "configDir": "configs/RaycastedAntiESP",
+        "mc26_3Verified": true,
+        "purpose": "Unbypassable packet-level hiding of chests, barrels, shulkers & entities through walls"
+      },
+      {
+        "name": "StopESP",
+        "provider": "github",
+        "repo": "TejasLamba2006/StopESP",
+        "directJar": "https://github.com/TejasLamba2006/StopESP/releases/download/v1.0.0/StopESP-1.0.0.jar",
+        "configDir": "configs/StopESP",
+        "mc26_3Verified": true,
+        "purpose": "Server-side anti-XRay, anti-ChestESP & anti-PlayerESP (Java 25 / MC 26.1.2-26.3, 200 OK verified; requires ProtocolLib)"
+      },
+      {
+        "name": "AntiXRAY",
+        "provider": "modrinth",
+        "slug": "AQCgejcI",
+        "githubRepo": "henriquescrrrr/carrageis-antixray",
+        "configDir": "configs/AntiXRAY",
+        "mc26_3Verified": true,
+        "purpose": "Ghost-ore decoy veins & fake amethyst geodes for Paper 26.3 (Java 25, zero dependencies)"
+      },
+      {
+        "name": "Orebfuscator",
+        "provider": "github",
+        "repo": "Imprex-Development/orebfuscator",
+        "directJar": "https://github.com/Imprex-Development/orebfuscator/releases/download/5.6.2/orebfuscator-bukkit-5.6.2.jar",
+        "modrinthUrl": "https://modrinth.com/plugin/orebfuscator",
+        "configDir": "configs/Orebfuscator",
+        "mc26_3Verified": true,
+        "purpose": "Packet-level ore & chest obfuscation layer for Paper 26.3 (5.6.2 adds native 26.3 support, 200 OK verified; requires ProtocolLib)"
+      },
+      {
+        "name": "WildernessBoundCore",
+        "provider": "local_gradle",
+        "path": "plugins-src/WildernessBoundCore",
+        "configDir": "configs/WildernessBoundCore",
+        "mc26_3Verified": true,
+        "purpose": "Custom Paper 26.3 ChestGuard (ChestStealer, Illegal Chest Reach/LoS, Hidden ChestESP Honeypots, LibertyBans auto-ban) + Lobby Guard (safe survival inventory preservation) & Hub Hotbar"
+      }
+    ]
+  }
+}

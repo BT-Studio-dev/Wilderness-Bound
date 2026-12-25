@@ -1,0 +1,120 @@
+# ==========================================================================
+#  WILDERNESS BOUND — STARTUP-LOG FIXES (24 DEC 2026)
+#  Paper 26.3-277 @ 1f0289c / Java 25 / 36 plugins / Done (46.000s)
+#  Do these in order. Nothing below needs a new plugin except 3 replacements.
+# ==========================================================================
+
+STEP 0 — STOP THE SERVER FIRST (Pelican: Console -> "stop", wait for
+         "All dimensions are saved" / the process to exit).
+
+--------------------------------------------------------------------------
+STEP 1 — DELETE THESE FILES (File Manager -> /plugins/, right click -> Delete)
+--------------------------------------------------------------------------
+1) antixray-2.2.0+mc26.4.jar     -> every AntiXRAY release is API 26.4,
+                                   Paper 26.3 refuses it ("Unsupported API
+                                   version 26.4"). X-ray is still covered by
+                                   RaycastedAntiESP + StopESP + Orebfuscator
+                                   + Paper's own anti-xray (config/paper-
+                                   world-defaults.yml).
+2) item-nbt-api-plugin-2.16.0.jar -> broken on 26.3 (ITEMSTACK_BUKKITMIRROR).
+3) FancyNpcs-2.4.4.jar          -> only supports 1.19.4 - 1.21.4.
+4) grimac-bukkit-2.3.74.jar     -> its bundled database.yml asks for a
+                                   backend called "file" that does not exist.
+5) /plugins/Orebfuscator/config.yml -> old schema, plugin refuses to start.
+6) /plugins/FancyNpcs/          -> whole folder (old 2.4.4 config schema).
+7) /plugins/WildernessBoundCore/config.yml -> it was never created (the old
+                                   jar had no config.yml inside). Not fatal,
+                                   the new jar writes it.
+
+--------------------------------------------------------------------------
+STEP 2 — UPLOAD THESE 4 JARS (Upload from URL -> paste URL -> Save as name)
+--------------------------------------------------------------------------
+item-nbt-api-plugin-2.16.1.jar
+  https://cdn.modrinth.com/data/nfGCP9fk/versions/h7feK39u/item-nbt-api-plugin-2.16.1.jar
+
+FancyNpcs-2.12.1.jar
+  https://cdn.modrinth.com/data/EeyAn23L/versions/LigxTtVw/FancyNpcs-2.12.1.jar
+
+grimac-bukkit-2.3.75-9185ebb.jar
+  https://cdn.modrinth.com/data/LJNGWSvH/versions/iWtmfqjp/grimac-bukkit-2.3.75-9185ebb.jar
+
+WildernessBoundCore-1.0.0.jar   (RE-DOWNLOAD: new build embeds config.yml)
+  https://raw.githubusercontent.com/BT-Studio-dev/Wilderness-Bound/arena/3e7a7c63-wilderness-bound/build-artifacts/WildernessBoundCore-1.0.0.jar
+
+--------------------------------------------------------------------------
+STEP 3 — COPY 3 FIXED CONFIG FILES FROM THIS ZIP (overwrite existing)
+--------------------------------------------------------------------------
+a) TAB/animations.yml
+     -> root cause of the 14 TAB warnings; the key is "change-interval",
+        not "interval" (TAB 6.3.0).
+b) Essentials/config.yml
+     -> now contains disabled-commands: ban/tempban/mute/tempmute/kick/
+        unban/unbanip, so LibertyBans stops losing /ban /mute /kick
+        /unban /unbanip to Essentials.
+c) GrimAC/database.yml   (NEW file)
+     -> routes violation/session/player-identity/setting to sqlite and
+        sets blob: none (the "file" backend does not exist), which kills
+        "database.yml rejected - storage disabled".
+d) EconomyShopGUI/config.yml + EconomyShopGUI/shops/*.yml + sections/*.yml
+     -> main menu raised to 5 rows and shop pages to 4 rows, so every
+        section slot (0-18) and every item slot (e.g. 22) is legal again:
+        no more "slot needs to be in a range from 0 - 18" / "out of range
+        for page size 18".
+
+--------------------------------------------------------------------------
+STEP 4 — START THE SERVER, THEN THESE 4 ONE-TIME JOBS
+--------------------------------------------------------------------------
+1) BlueMap is missing its terrain resources. The ONLY key that matters is
+   accept-download (there is no "accept-run" key in BlueMap 5.31). Open
+   /plugins/BlueMap/core.conf and set:
+        accept-download: true
+   then restart. The corrected core.conf / webapp.conf / webserver.conf /
+   plugin.conf of this pack already contain it, plus only real BlueMap keys
+   (the old pack had invented keys like webapp-enabled / render / maps).
+2) HLobbySpawn: stand where players should appear and run in-game
+        /setspawn
+3) Essentials spawn (AuthMe asked for it):
+        /setspawn      (Essentials version, in the lobby)
+4) world_lobby was created with a generator plugin called "VoidGen" that
+   was never installed. Harmless, but for a clean void/flat lobby world:
+        mv delete world_lobby
+        mv create world_lobby normal -t flat
+   Then re-set the lobby spawn:  /mv tp world_lobby  ->  /setspawn
+   (Server Console: no leading "/"; in-game: with leading "/".)
+
+--------------------------------------------------------------------------
+STEP 5 — THEN /reload FREE
+--------------------------------------------------------------------------
+        tab reload
+        lpc reload
+        tags reload
+        papi reload
+        lp reload
+   (EconomyShopGUI, GrimAC, Orebfuscator, FancyNpcs, BlueMap and the core
+    plugin must be restarted, not reloaded.)
+
+==========================================================================
+WHAT IS *NOT* A PROBLEM (ignore these lines in the log)
+==========================================================================
+- "Currently you are 1 build behind" (Paper) — normal, optional update.
+- "New GrimAC version found 2.3.75" — you are installing it in STEP 2.
+- "ViaBackwards on a 1.21.2+ server ... vehicles" — normal when you let old
+  clients + Bedrock join; Grim only warns.
+- "SupremeTags ... HikariCP unrelocated" (LibertyBans warn) — cosmetic,
+  LibertyBans keeps working.
+- "Added 149 missing keys to messages_xx.yml" (AuthMe) — AuthMe migrated an
+  old messages file, nothing to fix.
+- "HLobbySpawn Updated config.yml (68 new options)" — auto-migration.
+- "No MaxMind credentials ... GeoIp disabled" (AuthMe) — GeoIP is optional.
+- "DeluxeMenus could not setup a NMS hook ... nbt_int/nbt_string" — only
+  affects NBT menu items; our 3 menus do not use them.
+- "Could not set generator for default world 'world'" — the worlds.yml of
+  Multiverse still names a generator. Optional cleanup: in
+  /plugins/Multiverse-Core/worlds.yml delete the "generator:" lines.
+- EconomyShopGUI "RepairCost -> repair_cost" — a single item in the shop
+  yml uses the old name; the shop still loads. Patch it when you edit
+  prices, or ignore it.
+- "No pages found for shop mainshop, adding empty page" — that is the
+  section-based main /shop menu, not a broken shop; it is rebuilt from
+  sections on first open.
+- AuthMe "Could not download GeoLiteAPI database" — no MaxMind key.

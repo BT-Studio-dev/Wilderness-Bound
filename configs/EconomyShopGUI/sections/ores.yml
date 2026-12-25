@@ -1,0 +1,21 @@
+# ==========================================================
+#  Wilderness Bound — EconomyShopGUI 7.4.0 Section: Ores
+# ==========================================================
+enable: true
+slot: 12
+title: "&#2ECC71&lWilderness Shop &8| &fOres & Minerals"
+sub-section: false
+hidden: false
+economy: VAULT
+fill-item:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+item:
+  material: DIAMOND
+  name: "&#2ECC71&lOres & Minerals"
+  enchantment-glint: true
+  lore:
+    - "&8&m------------------------"
+    - "&7Coal, iron, gold, diamonds & emeralds."
+    - ""
+    - "&e➜ Click to Browse"

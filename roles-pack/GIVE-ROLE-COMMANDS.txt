@@ -1,0 +1,31 @@
+# ==========================================================
+#  Wilderness Bound — Role Management Commands (Updated Colors)
+#  OWNER = RED BOLD (&c&l), ADMIN = DARK RED BOLD (&4&l), etc.
+# ==========================================================
+
+# --- Assign any role to a player (replace <player>!) ---
+lp user <player> parent set owner
+lp user <player> parent set admin
+lp user <player> parent set moderator
+lp user <player> parent set helper
+lp user <player> parent set builder
+lp user <player> parent set vip
+lp user <player> parent set explorer
+lp user <player> parent set default
+
+# --- Promote / Demote along the 'staff' track ---
+lp user <player> promote staff
+lp user <player> demote staff
+
+# --- Change Owner to Red Bold (quick update!) ---
+lp group owner meta setprefix 100 &c&lOWNER
+lp group owner meta set username-color &c&l
+lp user <player> meta setprefix 200 &c&lOWNER
+lp user <player> meta set username-color &c&l
+lp save
+lp reload
+lpc reload
+tab reload
+
+# --- Give starting money ---
+eco give <player> 1000

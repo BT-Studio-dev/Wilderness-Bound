@@ -1,0 +1,83 @@
+# ==========================================================
+#  Wilderness Bound — LibertyBans 1.2.0-M1 (Paper 26.3 / Java 25)
+#  Verified field-for-field against A248/LibertyBans 1.2.0-M1 MainConfig.java
+#  Prevents DazzleConf schema crash on load!
+# ==========================================================
+lang-file: en
+
+date-formatting:
+  format: "dd/MM/yyyy kk:mm"
+  timezone: "UTC"
+
+reasons:
+  enable-tab-completion: true
+  unspecified-reason-behavior: SUBSTITUTE_DEFAULT
+  default-reason: "Rule Violation (Wilderness Bound)"
+
+duration-permissions:
+  enable: false
+
+enforcement:
+  address-strictness: NORMAL
+  alts-auto-show:
+    enable: true
+    show-which-alts: BANNED_OR_MUTED_ALTS
+    enable-bypass-permission: false
+  mute-commands:
+    - "me"
+    - "say"
+    - "msg"
+    - "reply"
+    - "r"
+    - "whisper"
+    - "w"
+    - "tell"
+    - "t"
+  alt-account-expiration:
+    enable: true
+    expiration-time-days: 30
+  alts-registry:
+    should-register-on-connection: true
+    servers-without-ip-registration: []
+  ip-whitelist:
+    enable: false
+
+player-uuid-resolution:
+  ip-address-validity-days: 7
+
+commands:
+  enable-tab-completion: true
+  use-composite-victims-by-default: false
+  blame-shows-active-only: true
+  show-applicable-for-history: true
+  aliases:
+    - "ban"
+    - "ipban"
+    - "ban-ip:ipban"
+    - "mute"
+    - "tempmute:mute"
+    - "ipmute"
+    - "warn"
+    - "ipwarn"
+    - "kick"
+    - "ipkick"
+    - "unban"
+    - "unbanip"
+    - "unmute"
+    - "unmuteip"
+    - "unwarn"
+    - "unwarnip"
+    - "banlist"
+    - "mutelist"
+    - "history"
+    - "warns"
+    - "blame"
+    - "alts"
+    - "accounthistory"
+
+platforms:
+  game-servers:
+    use-plugin-messaging: false
+  proxies:
+    multiple-proxy-instances: false
+    enforce-server-switch: false

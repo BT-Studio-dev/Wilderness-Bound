@@ -1,0 +1,53 @@
+# ==========================================================
+#  Wilderness Bound — GrimAC 2.3.75-eb5671f (Paper 26.3 / Java 25)
+#  Verified against GrimAnticheat/Grim 2.3.75 config/en.yml
+#  Punishments configured in plugins/GrimAC/punishments.yml
+# ==========================================================
+alerts:
+  print-to-console: true
+  proxy:
+    send: false
+    receive: false
+
+verbose:
+  print-to-console: false
+
+check-for-updates: true
+
+client-brand:
+  ignored-clients:
+    - "^vanilla$"
+    - "^fabric$"
+    - "^quilt$"
+    - "^lunarclient:v\\d+\\.\\d+\\.\\d+-\\d{4},(?:fabric|forge)$"
+    - "^Feather Fabric$"
+    - "^labymod$"
+  disconnect-blacklisted-forge-versions: true
+
+spectators:
+  hide-regardless: false
+  allowed-worlds:
+    - ""
+
+max-transaction-time: 60
+disable-pong-cancelling: false
+disable-default-resync-handler: false
+cancel-duplicate-packet: true
+ignore-duplicate-packet-rotation: false
+
+Simulation:
+  setback-decay-multiplier: 0.999
+
+messages:
+  alerts:
+    enabled: true
+    message: "&#2ECC71&lWB-Grim &8» &f%player% &7failed &c%check_name% &8(&7VL: %vl%&8)"
+    hover:
+      - "&7Check: &f%check_name%"
+      - "&7Description: &f%description%"
+      - "&7Verbose: &f%verbose%"
+      - "&7Client Version: &f%player_version%"
+      - "&7Brand: &f%brand%"
+      - "&7Ping: &a%ping%ms"
+      - ""
+      - "&eClick to teleport to player!"
