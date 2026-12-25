@@ -28,3 +28,5 @@ Local build (needs JDK 25):
 cd plugins-src/WildernessBoundCore
 gradle build   # or: ./gradlew build
 ```
+
+> CI output is committed to `build-artifacts/` on this branch.

@@ -17,6 +17,9 @@ paper.jar
 *.jar
 *.jar.original
 
+# CI-built plugin JAR (uploaded to the server via raw URL)
+!build-artifacts/*.jar
+
 # Keep our tracked Wilderness Bound resource pack zip & emblem assets!
 !resource-pack/wilderness-bound-ranks.zip
 !assets/*.png
